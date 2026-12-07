@@ -1,0 +1,25 @@
+...@"chessboard.d2"
+a8: {...${blackpiece}; ...${rook}}
+e8: {...${blackpiece}; ...${rook}}
+f8: {...${blackpiece}; ...${knight}}
+g8: {...${blackpiece}; ...${king}}
+a7: {...${blackpiece}; ...${pawn}}
+b7: {...${blackpiece}; ...${bishop}}
+f7: {...${blackpiece}; ...${pawn}}
+g7: {...${blackpiece}; ...${pawn}}
+d6: {...${blackpiece}; ...${pawn}}
+e6: {...${blackpiece}; ...${pawn}}
+h6: {...${blackpiece}; ...${pawn}}
+b5: {...${blackpiece}; ...${queen}}
+g5: {...${whitepiece}; ...${bishop}}
+h5: {...${whitepiece}; ...${queen}}
+b4: {...${whitepiece}; ...${pawn}}
+d4: {...${whitepiece}; ...${pawn}}
+e3: {...${whitepiece}; ...${knight}}
+g3: {...${whitepiece}; ...${rook}}
+a2: {...${whitepiece}; ...${pawn}}
+f2: {...${whitepiece}; ...${pawn}}
+g2: {...${whitepiece}; ...${pawn}}
+h2: {...${whitepiece}; ...${pawn}}
+e1: {...${whitepiece}; ...${rook}}
+g1: {...${whitepiece}; ...${king}}

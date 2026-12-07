@@ -6,6 +6,7 @@ vars: {
   }
 }
 classes: @"../story_classes"
+classes: @"../classes"
 classes: @"../tags"
 
 layers: {
@@ -16,6 +17,7 @@ layers: {
       wiki: {
         label: Wiki page
         link: https://en.wikipedia.org/wiki/Balarama
+        class: _link
       }
     }
   }

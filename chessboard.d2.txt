@@ -1,0 +1,332 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+    theme-id: 201
+    dark-theme-id: 201
+  }
+}
+classes: {
+  blacksquare: {
+    label: ""
+    style: {
+      fill: DarkSlateGray
+      font-size: 65
+    }
+    height: 100
+    width: 100
+  }
+  whitesquare: {
+    label: ""
+    style: {
+      fill: DimGray
+      font-size: 65
+    }
+    height: 100
+    width: 100
+  }
+  rank: {
+    width: 30
+    style: {
+      fill: Black
+      font-color: LightGray
+    }
+  }
+  file: {
+    height: 30
+    style: {
+      fill: Black
+      font-color: LightGray
+    }
+  }
+  edge_attack: {
+    style: {
+      stroke: Crimson
+      stroke-width: 5
+    }
+  }
+}
+# Pieces are vars, not classes: a second `class:` on a square would replace its
+# whitesquare/blacksquare, but spreading a var map only adds fields to it.
+#   a8: {...${blackpiece}; ...${rook}}
+vars: {
+  whitepiece: {
+    style: {
+      font-color: White
+    }
+  }
+  blackpiece: {
+    style: {
+      font-color: Black
+    }
+  }
+  king: {
+    label: ♚
+  }
+  queen: {label: ♛}
+  rook: {label: ♜}
+  bishop: {label: ♝}
+  knight: {label: ♞}
+  pawn: {label: ♟}
+}
+# Every square gets an invisible centre dot, so arrows can run centre to centre:
+#   b5.c -> h5.c
+# d2 clips an arrow at the border of the shape it targets; the dot's border is
+# the centre. Holding a child makes a square a container, which would move its
+# label (the piece) to the top, hence label.near.
+*: {
+  &class: whitesquare
+  c: {label: ""; shape: circle; width: 4; height: 4; style.opacity: 0}
+  label.near: center-center
+}
+*: {
+  &class: blacksquare
+  c: {label: ""; shape: circle; width: 4; height: 4; style.opacity: 0}
+  label.near: center-center
+}
+grid-rows: 9
+grid-columns: 9
+grid-gap: 10
+8: {
+  class: [rank]
+}
+a8: {
+  class: [whitesquare]
+}
+b8: {
+  class: [blacksquare]
+}
+c8: {
+  class: [whitesquare]
+}
+d8: {
+  class: [blacksquare]
+}
+e8: {
+  class: [whitesquare]
+}
+f8: {
+  class: [blacksquare]
+}
+g8: {
+  class: [whitesquare]
+}
+h8: {
+  class: [blacksquare]
+}
+7: {
+  class: [rank]
+}
+a7: {
+  class: [blacksquare]
+}
+b7: {
+  class: [whitesquare]
+}
+c7: {
+  class: [blacksquare]
+}
+d7: {
+  class: [whitesquare]
+}
+e7: {
+  class: [blacksquare]
+}
+f7: {
+  class: [whitesquare]
+}
+g7: {
+  class: [blacksquare]
+}
+h7: {
+  class: [whitesquare]
+}
+6: {
+  class: [rank]
+}
+a6: {
+  class: [whitesquare]
+}
+b6: {
+  class: [blacksquare]
+}
+c6: {
+  class: [whitesquare]
+}
+d6: {
+  class: [blacksquare]
+}
+e6: {
+  class: [whitesquare]
+}
+f6: {
+  class: [blacksquare]
+}
+g6: {
+  class: [whitesquare]
+}
+h6: {
+  class: [blacksquare]
+}
+5: {
+  class: [rank]
+}
+a5: {
+  class: [blacksquare]
+}
+b5: {
+  class: [whitesquare]
+}
+c5: {
+  class: [blacksquare]
+}
+d5: {
+  class: [whitesquare]
+}
+e5: {
+  class: [blacksquare]
+}
+f5: {
+  class: [whitesquare]
+}
+g5: {
+  class: [blacksquare]
+}
+h5: {
+  class: [whitesquare]
+}
+4: {
+  class: [rank]
+}
+a4: {
+  class: [whitesquare]
+}
+b4: {
+  class: [blacksquare]
+}
+c4: {
+  class: [whitesquare]
+}
+d4: {
+  class: [blacksquare]
+}
+e4: {
+  class: [whitesquare]
+}
+f4: {
+  class: [blacksquare]
+}
+g4: {
+  class: [whitesquare]
+}
+h4: {
+  class: [blacksquare]
+}
+3: {
+  class: [rank]
+}
+a3: {
+  class: [blacksquare]
+}
+b3: {
+  class: [whitesquare]
+}
+c3: {
+  class: [blacksquare]
+}
+d3: {
+  class: [whitesquare]
+}
+e3: {
+  class: [blacksquare]
+}
+f3: {
+  class: [whitesquare]
+}
+g3: {
+  class: [blacksquare]
+}
+h3: {
+  class: [whitesquare]
+}
+2: {
+  class: [rank]
+}
+a2: {
+  class: [whitesquare]
+}
+b2: {
+  class: [blacksquare]
+}
+c2: {
+  class: [whitesquare]
+}
+d2: {
+  class: [blacksquare]
+}
+e2: {
+  class: [whitesquare]
+}
+f2: {
+  class: [blacksquare]
+}
+g2: {
+  class: [whitesquare]
+}
+h2: {
+  class: [blacksquare]
+}
+1: {
+  class: [rank]
+}
+a1: {
+  class: [blacksquare]
+}
+b1: {
+  class: [whitesquare]
+}
+c1: {
+  class: [blacksquare]
+}
+d1: {
+  class: [whitesquare]
+}
+e1: {
+  class: [blacksquare]
+}
+f1: {
+  class: [whitesquare]
+}
+g1: {
+  class: [blacksquare]
+}
+h1: {
+  class: [whitesquare]
+}
+corner: {
+  label: ""
+  class: [rank; file]
+}
+a: {
+  class: [file]
+}
+b: {
+  class: [file]
+}
+c: {
+  class: [file]
+}
+d: {
+  class: [file]
+}
+e: {
+  class: [file]
+}
+f: {
+  class: [file]
+}
+g: {
+  class: [file]
+}
+h: {
+  class: [file]
+}

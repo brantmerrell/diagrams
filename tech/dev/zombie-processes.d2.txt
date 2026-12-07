@@ -4,11 +4,6 @@ classes: @"../../tags"
 
 layers: {
   0_spawn: {
-    design_pattern: {
-      label: "design pattern: none"
-      link: ../design-patterns/none.d2
-      class: _link
-    }
     label: "1. How bun run start spins these up"
     direction: down
     _quality: {class: compiles}

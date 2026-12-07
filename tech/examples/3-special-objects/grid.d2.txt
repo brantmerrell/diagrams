@@ -4,11 +4,6 @@ layers: {
   **.style.text-transform: none
   0_base: {
     links: {
-      design_pattern: {
-        label: "design pattern: none"
-        link: ../../design-patterns/none.d2
-        class: _link
-      }
       documentation: {
         label: d2 documentation
         link: https://d2lang.com/tour/grid-diagrams/
