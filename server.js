@@ -438,6 +438,138 @@ app.get('/api/mmd/events/:mmdPath(*)', (req, res) => {
   })
 })
 
+// ── Markdown (.md) with embedded d2 ───────────────────────────────────────────
+//
+// A .md file is rendered client-side (marked); each ```render d2 fence in it is
+// compiled here by piping the snippet into `d2 - -` with cwd set to the .md's
+// own directory, so imports like `...@"./Vyasa.d2".layers.0_base` resolve
+// relative to the markdown file — exactly as they would from a .d2 beside it.
+// Nothing is written to disk, so the directory watcher below never sees
+// its own output.
+
+function resolveRepoPath(rel) {
+  const clean = rel.replace(/^\.?\//, '')
+  const full = path.join(__dirname, clean)
+  return full.startsWith(__dirname + path.sep) ? full : null
+}
+
+app.get('/api/md/source/:mdPath(*)', (req, res) => {
+  const fullPath = resolveRepoPath(req.params.mdPath)
+  if (!fullPath || !fullPath.endsWith('.md')) return res.status(400).json({ error: 'Invalid path' })
+  fs.readFile(fullPath, 'utf-8', (err, data) => {
+    if (err) return res.status(err.code === 'ENOENT' ? 404 : 500).json({ error: err.message })
+    res.type('text/plain').send(data)
+  })
+})
+
+app.post('/api/md/render', (req, res) => {
+  const { mdPath, code } = req.body
+  if (typeof mdPath !== 'string' || typeof code !== 'string') {
+    return res.status(400).json({ error: 'mdPath and code are required' })
+  }
+  const fullPath = resolveRepoPath(mdPath)
+  if (!fullPath) return res.status(400).json({ error: 'Invalid path' })
+
+  // Same PORT/HOST stripping as the watcher spawn above.
+  const { PORT: _PORT, HOST: _HOST, ...d2Env } = process.env
+  const d2 = spawn('d2', ['-', '-'], { cwd: path.dirname(fullPath), env: d2Env })
+
+  let stdout = ''
+  let stderr = ''
+  d2.stdout.on('data', d => { stdout += d })
+  d2.stderr.on('data', d => { stderr += d })
+  d2.on('error', err => res.headersSent || res.status(500).json({ error: err.message }))
+  d2.on('close', exitCode => {
+    if (res.headersSent) return
+    if (exitCode !== 0 || !stdout.includes('<svg')) {
+      // d2 names stdin "-" in its messages ("failed to compile -: -:1:1: …");
+      // relabel it so line numbers read as positions within the snippet.
+      const msg = stderr
+        .replace(/failed to compile -: /g, '')
+        .replace(/(^|\s)-:(\d)/g, '$1snippet:$2')
+        .trim()
+      return res.json({ error: msg || `d2 exited with code ${exitCode}` })
+    }
+    res.json({ svg: stdout })
+  })
+  d2.stdin.end(code)
+})
+
+// SSE: fires {type:'change'} when the .md, or any .d2 in a directory its
+// snippets import from, changes. The import directories are re-derived from
+// the .md on every change, so adding an `@"../other/x"` starts watching ../other.
+const IMPORT_RE = /@"([^"]+)"|@([^\s".;{}]+)/g
+
+function importDirsOf(mdFullPath) {
+  const dirs = new Set([path.dirname(mdFullPath)])
+  let text = ''
+  try { text = fs.readFileSync(mdFullPath, 'utf-8') } catch { return dirs }
+  for (const m of text.matchAll(IMPORT_RE)) {
+    const target = path.resolve(path.dirname(mdFullPath), m[1] ?? m[2])
+    if (target.startsWith(__dirname + path.sep)) dirs.add(path.dirname(target))
+  }
+  return dirs
+}
+
+const mdWatchClients = new Map()  // fullPath → Set<res>
+const mdWatchers = new Map()      // fullPath → { watchers: Map<dir, FSWatcher>, timer }
+
+function refreshMdWatchers(fullPath) {
+  const entry = mdWatchers.get(fullPath)
+  if (!entry) return
+  const wanted = importDirsOf(fullPath)
+  for (const [dir, w] of entry.watchers) {
+    if (!wanted.has(dir)) { w.close(); entry.watchers.delete(dir) }
+  }
+  for (const dir of wanted) {
+    if (entry.watchers.has(dir) || !fs.existsSync(dir)) continue
+    try {
+      entry.watchers.set(dir, fs.watch(dir, (_event, filename) => {
+        if (!filename) return
+        const changed = path.join(dir, filename)
+        if (changed !== fullPath && !filename.endsWith('.d2')) return
+        if (entry.timer) clearTimeout(entry.timer)
+        entry.timer = setTimeout(() => {
+          refreshMdWatchers(fullPath)
+          for (const c of mdWatchClients.get(fullPath) || []) {
+            c.write(`data: ${JSON.stringify({ type: 'change' })}\n\n`)
+          }
+        }, 150)
+      }))
+    } catch { /* directory vanished between existsSync and watch */ }
+  }
+}
+
+app.get('/api/md/events/:mdPath(*)', (req, res) => {
+  const fullPath = resolveRepoPath(req.params.mdPath)
+  if (!fullPath) return res.status(400).end()
+
+  res.setHeader('Content-Type', 'text/event-stream')
+  res.setHeader('Cache-Control', 'no-cache')
+  res.setHeader('Connection', 'keep-alive')
+
+  if (!mdWatchClients.has(fullPath)) mdWatchClients.set(fullPath, new Set())
+  mdWatchClients.get(fullPath).add(res)
+  if (!mdWatchers.has(fullPath)) {
+    mdWatchers.set(fullPath, { watchers: new Map(), timer: null })
+    refreshMdWatchers(fullPath)
+  }
+
+  req.on('close', () => {
+    const clients = mdWatchClients.get(fullPath)
+    if (!clients) return
+    clients.delete(res)
+    if (clients.size > 0) return
+    mdWatchClients.delete(fullPath)
+    const entry = mdWatchers.get(fullPath)
+    if (entry) {
+      if (entry.timer) clearTimeout(entry.timer)
+      entry.watchers.forEach(w => w.close())
+      mdWatchers.delete(fullPath)
+    }
+  })
+})
+
 // ── Batch file-existence check (shared for .d2 and .mmd) ──────────────────────
 
 // Quality-tag index — { vocabulary: string[], tags: { '/tech/foo.d2': string[] } }.

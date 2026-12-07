@@ -222,7 +222,7 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
     }
   }, [searchResults, highlightedIndex, diagramStatus, handleDiagramClick])
 
-  // ── Keyboard navigation (j / k / gg / G / /) ─────────────────────────────
+  // ── Keyboard navigation (j / k / gg / G / / / N) ─────────────────────────
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -230,7 +230,7 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
       // of this handler ignores or when focus is inside an input.
       if (e.key !== 'g') lastKeyRef.current = null
 
-      if (!['j', 'k', 'g', 'G', '/'].includes(e.key)) return
+      if (!['j', 'k', 'g', 'G', '/', 'N'].includes(e.key)) return
       if (e.ctrlKey || e.metaKey || e.altKey) return
       const target = e.target as HTMLElement
       if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) return
@@ -239,6 +239,15 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
         e.preventDefault()
         searchInputRef.current?.focus()
         searchInputRef.current?.select()
+        return
+      }
+
+      // N toggles the panel (after vim's :NERDTreeToggle). In the mobile drawer
+      // it just closes, since this handler only exists while the drawer is open.
+      if (e.key === 'N') {
+        e.preventDefault()
+        if (onRequestClose) { onRequestClose(); return }
+        setIsPanelCollapsed(prev => !prev)
         return
       }
 
@@ -289,7 +298,11 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [searchResults, allDiagramEntries, diagramStatus, urlPath, searchParams, handleDiagramClick])
+  }, [searchResults, allDiagramEntries, diagramStatus, urlPath, searchParams, handleDiagramClick, onRequestClose])
+
+  // Report collapse changes from every source (button or N key) to the parent,
+  // which forces the panel width to 0 while collapsed.
+  useEffect(() => { onCollapseChange?.(isPanelCollapsed) }, [isPanelCollapsed, onCollapseChange])
 
   // ── Tree data (view mode + tag filter applied) ────────────────────────────
 
@@ -359,9 +372,9 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
             className="collapse-button"
             onClick={() => {
               if (onRequestClose) { onRequestClose(); return }
-              setIsPanelCollapsed(true); onCollapseChange?.(true)
+              setIsPanelCollapsed(true)
             }}
-            title={onRequestClose ? 'Close navigator' : 'Collapse panel'}
+            title={onRequestClose ? 'Close navigator (N)' : 'Collapse panel (N)'}
           >
             ◀
           </button>
@@ -475,8 +488,8 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
       {isPanelCollapsed && (
         <button
           className="expand-floating-button"
-          onClick={() => { setIsPanelCollapsed(false); onCollapseChange?.(false) }}
-          title="Expand pointers panel"
+          onClick={() => setIsPanelCollapsed(false)}
+          title="Expand pointers panel (N)"
         >
           ▶
         </button>

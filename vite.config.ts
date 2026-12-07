@@ -9,7 +9,8 @@ const blockRawD2Plugin = (): Plugin => ({
       if (req.url?.startsWith('/api')) {
         return next()
       }
-      if (req.url?.match(/\.d2(\?|$)/)) {
+      // .md too: otherwise vite serves wiki/foo.md as raw text instead of the viewer
+      if (req.url?.match(/\.(d2|md)(\?|$)/)) {
         req.url = '/index.html'
       }
       next()

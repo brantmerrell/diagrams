@@ -84,6 +84,31 @@ One client can serve every Drive remote you create.
   Google session wins. Open the `127.0.0.1:53682/auth?…` URL in a **Private
   Window** (Ctrl+Shift+P) and sign in there as josh.b.merrell. That works because
   the redirect goes back to localhost, which the private window can reach.
+- **Sync fails with `token expired and there's no refresh token`** (see
+  `journalctl --user -u diagrams-sync@cardforge -n 20`): the stored token has no
+  `refresh_token`, so it died when its first access token expired (about 1 hour
+  after setup). Re-authorize in a normal terminal, not through Claude's `!`
+  prefix, because the command asks questions:
+
+  ```sh
+  rclone config reconnect cardforge:
+  ```
+
+  Answer **y** to "Use web browser to automatically authenticate". If the
+  browser it opens isn't Firefox, or shows the wrong account, copy the
+  `http://127.0.0.1:53682/auth?state=…` URL it prints into a **Firefox Private
+  Window** and sign in as josh.b.merrell. Then confirm the new token has a
+  refresh token, and run one sync to catch up:
+
+  ```sh
+  grep -c refresh_token ~/.config/rclone/rclone.conf   # should be ≥ 1
+  scripts/private-mounts/sync.sh cardforge
+  ```
+
+  If the refresh token is missing again, open
+  [Google's third-party access page](https://myaccount.google.com/connections?authuser=josh.b.merrell@gmail.com),
+  remove the rclone app's access, and reconnect. Google only issues a refresh
+  token on a fresh consent.
 - **Why re-authorize at all?** A refresh token belongs to the client that issued
   it. The token from the first setup was issued to rclone's shared client, so it
   can't be used with your own client. A switch needs exactly one new sign-in.

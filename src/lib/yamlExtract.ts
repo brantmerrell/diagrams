@@ -15,9 +15,14 @@ function getIndentLevel(line: string): number {
   return line.length - line.trimStart().length
 }
 
-/** True if a string value is a diagram file path (.d2 or .mmd). */
+/** True if a string value is a viewable file path (.d2, .mmd, or .md with embedded d2). */
 export function isDiagramPath(p: string): boolean {
-  return p.endsWith('.d2') || p.endsWith('.mmd')
+  return p.endsWith('.d2') || p.endsWith('.mmd') || p.endsWith('.md')
+}
+
+/** True if a canonical path is a markdown page (rendered with ```render d2 snippets). */
+export function isMarkdownPath(p: string): boolean {
+  return p.endsWith('.md')
 }
 
 /** True if this line's value contains the diagram filename. */
@@ -293,7 +298,9 @@ export function splitLayerFromPathname(
   let rest = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
   let pathTheme: PathTheme | undefined
 
-  const themeMatch = /^(.*\.d2(?:\/[^/]+)?)\/(light|dark)\/?$/.exec(rest)
+  // .md pages take a theme segment too (it drives their d2 snippets), but
+  // never a layer segment — the layer match below stays .d2-only.
+  const themeMatch = /^(.*\.d2(?:\/[^/]+)?|.*\.md)\/(light|dark)\/?$/.exec(rest)
   if (themeMatch) {
     rest = themeMatch[1]
     if (isPathTheme(themeMatch[2])) pathTheme = themeMatch[2]
@@ -321,7 +328,7 @@ export function isDiagramCurrentPath(diagramPath: string, urlPath: string): bool
 export function diagramFilenameFromPathname(pathname: string): string | null {
   if (pathname === '/') return null
   const p = pathname.substring(1) // Remove leading /
-  if (p.endsWith('.d2') || p.endsWith('.mmd')) {
+  if (isDiagramPath(p)) {
     const segments = p.split('/')
     return segments[segments.length - 1]
   }

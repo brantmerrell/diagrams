@@ -1,4 +1,10 @@
 ---
+about:
+  - ./about.md
+  - ./chess_windmill.md
+focus:
+  - ./chessboard.d2
+  - ./chess_windmill.d2
 stories:
   - ./stories/mahabharat/lineage.d2
   - ./wiki/Balarama.d2
@@ -6,6 +12,7 @@ stories:
   - ./wiki/Mahabharat_(1988_TV_series).d2
   - ./wiki/Shantanu.d2
   - ./wiki/Vyasa.d2
+  - ./wiki/Vyasa.md
 memes:
   - ./ai-news-cycle.d2
 design-patterns:
@@ -17,7 +24,6 @@ design-patterns:
   - ./tech/design-patterns/iterator.d2
   - ./tech/design-patterns/mediator.d2
   - ./tech/design-patterns/microservices.d2
-  - ./tech/design-patterns/none.d2
   - ./tech/design-patterns/observer.d2
   - ./tech/design-patterns/producer-consumer.d2
   - ./tech/design-patterns/proxy.d2

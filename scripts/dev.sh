@@ -27,16 +27,34 @@ echo "diagrams dev: backend -> http://localhost:${BACKEND_PORT}  frontend -> htt
 # for each configured mount and make sure its 5-minute timer is running.
 # Going through systemd (not sync.sh directly) means a start that lands while a
 # timer-triggered sync is in flight joins that run instead of racing it, and
-# restarts the timer's 5-minute countdown. Non-blocking: vite starts right away.
+# restarts the timer's 5-minute countdown. Non-blocking: vite starts right away,
+# and the sync's outcome is printed when it finishes. Failures used to be
+# visible only in journalctl, which hid a week of expired-token errors.
+report_sync() {  # <name> <exit status> <journalctl --since value, or empty>
+  local name="$1" status="$2" since="$3"
+  if [ "$status" -eq 0 ]; then
+    echo "private mount ${name}: sync OK"
+    return
+  fi
+  echo "private mount ${name}: SYNC FAILED (exit ${status})  journalctl --user -u diagrams-sync@${name} -n 30"
+  if [ -n "$since" ] && journalctl --user -u "diagrams-sync@${name}" --since "$since" --no-pager 2>/dev/null | grep -q invalid_grant; then
+    echo "private mount ${name}: Drive token expired. Renew with: rclone config reconnect ${name}:   (y, y, open the printed URL in Firefox)"
+  fi
+}
 for conf in "$HOME"/.config/diagrams-private-mounts/*.env; do
   [ -e "$conf" ] || continue
   name="$(basename "$conf" .env)"
   if systemctl --user start "diagrams-sync@${name}.timer" 2>/dev/null; then
-    systemctl --user start --no-block "diagrams-sync@${name}.service"
     echo "private mount ${name}: syncing now  (journalctl --user -u diagrams-sync@${name} -f)"
+    # A blocking start in the background: returns when the oneshot finishes
+    # (or joins one already in flight), non-zero if it failed.
+    since="$(date '+%Y-%m-%d %H:%M:%S')"
+    ( systemctl --user start "diagrams-sync@${name}.service" 2>/dev/null
+      report_sync "$name" $? "$since" ) &
   else
     echo "private mount ${name}: no systemd user session; syncing once in background"
-    scripts/private-mounts/sync.sh "$name" >/dev/null 2>&1 &
+    ( scripts/private-mounts/sync.sh "$name" >/dev/null 2>&1
+      report_sync "$name" $? "" ) &
   fi
 done
 

@@ -4,6 +4,7 @@ import yaml from 'js-yaml'
 import Navigator from './Navigator'
 import D2Panel from './D2Panel'
 import MermaidPanel from './MermaidPanel'
+import MarkdownPanel from './MarkdownPanel'
 import ResizablePanels from './ResizablePanels'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { usePointersYaml } from '../hooks/usePointersYaml'
@@ -13,6 +14,7 @@ import {
   normalizeToCanonical,
   urlSegmentToCanonical,
   isMermaidPath,
+  isMarkdownPath,
   isDiagramPath,
   isDiagramCurrentPath,
   collectAllDiagramEntries,
@@ -65,6 +67,7 @@ function findDiagramPathForUrl(obj: YamlValue, targetUrlPath: string): string | 
 interface DiagramContent {
   d2Path?: string
   mmdPath?: string
+  mdPath?: string
 }
 
 const DiagramViewer: React.FC = () => {
@@ -192,6 +195,8 @@ const DiagramViewer: React.FC = () => {
 
         if (isMermaidPath(canonical)) {
           setContent({ mmdPath: canonical })
+        } else if (isMarkdownPath(canonical)) {
+          setContent({ mdPath: canonical })
         } else {
           setContent({ d2Path: canonical })
         }
@@ -200,16 +205,28 @@ const DiagramViewer: React.FC = () => {
       .catch((err) => {
         if (err?.name !== 'AbortError') {
           const canonical = urlSegmentToCanonical(urlPath)
-          setContent(isMermaidPath(canonical) ? { mmdPath: canonical } : { d2Path: canonical })
+          setContent(
+            isMermaidPath(canonical) ? { mmdPath: canonical }
+              : isMarkdownPath(canonical) ? { mdPath: canonical }
+              : { d2Path: canonical },
+          )
           setLoading(false)
         }
       })
     return () => ac.abort()
   }, [diagramPathname, navigate])
 
-  const { d2Path, mmdPath } = content
+  const { d2Path, mmdPath, mdPath } = content
 
+  // Loading only replaces the diagram pane — never early-return around the
+  // layout, or Navigator unmounts on every j/k navigation and loses its local
+  // state (collapsed flag, search query), leaving a 0-width panel with no
+  // expand button.
   const rightPanel = useMemo(() => {
+    if (loading) return <div className="loading">Loading diagram...</div>
+    if (mdPath) {
+      return <MarkdownPanel mdPath={mdPath} initialTheme={initialTheme} onThemeChange={handleThemeChange} />
+    }
     return mmdPath ? (
       <MermaidPanel diagramPath={mmdPath} />
     ) : (
@@ -221,11 +238,7 @@ const DiagramViewer: React.FC = () => {
         onThemeChange={handleThemeChange}
       />
     )
-  }, [d2Path, mmdPath, initialLayerName, handleLayerChange, initialTheme, handleThemeChange])
-
-  if (loading) {
-    return <div className="loading">Loading diagram...</div>
-  }
+  }, [loading, d2Path, mmdPath, mdPath, initialLayerName, handleLayerChange, initialTheme, handleThemeChange])
 
   if (isMobile) {
     return (

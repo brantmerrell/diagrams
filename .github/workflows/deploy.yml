@@ -82,7 +82,9 @@ jobs:
             has_diagrams=$(find "$dir" \( -name '*.d2' -o -name '*.mmd' \) -print -quit)
             [ -z "$has_diagrams" ] && continue
             mkdir -p "dist/$dir"
-            rsync -a --exclude='*.d2' --exclude='*.mmd' "$dir/" "dist/$dir/"
+            # *.md too: a raw wiki/foo.md in dist would be served as text instead
+            # of the app; build-markdown.mjs publishes pages as <page>.md.txt.
+            rsync -a --exclude='*.d2' --exclude='*.mmd' --exclude='*.md' "$dir/" "dist/$dir/"
             find "$dir" \( -name '*.d2' -o -name '*.mmd' \) | while read -r f; do
               cp "$f" "dist/$f.txt"
             done
@@ -99,6 +101,12 @@ jobs:
           done
           cp pointers.yaml dist/
           cp dist/index.html dist/404.html
+
+      - name: Pre-render markdown pages (```render d2 snippets)
+        # No backend on Pages: writes <page>.md.txt and
+        # <page>.md.snippets/<hash>.svg for each .md in pointers.yaml,
+        # which MarkdownPanel falls back to when /api/md/* is missing.
+        run: node scripts/build-markdown.mjs
 
       - name: Generate social link-preview pages
         run: node scripts/build-social-previews.mjs

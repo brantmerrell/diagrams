@@ -50,7 +50,9 @@ for d2 in "$LOCAL"/*.d2; do
 done
 
 # Pass 1: everything except rendered output, both ways.
-filters=(--filter "- .~lock*" --filter "- *.swp" --filter "- *~")
+# /.git: a `git init --separate-git-dir` pointer file (local history whose
+# storage lives outside the mount). It's a local path, so keep it out of Drive.
+filters=(--filter "- /.git" --filter "- .~lock*" --filter "- *.swp" --filter "- *~")
 for p in "${raw[@]}"; do filters+=(--filter "- $p"); done
 rclone bisync "$REMOTE" "$LOCAL" \
   "${filters[@]}" \
