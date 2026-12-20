@@ -1,80 +1,110 @@
+**.style.text-transform: none
 vars: @"../vars/jbm.d2"
 classes: @"../../classes"
 classes: @"../../tags"
+
 layers: {
-  0_base: {
-    _quality: {class: styled}
-  }
   1_tagging: {
-    _quality: {class: styled}
+    _markdown: {
+      class: [_pair_link]
+      label: ./tagging.md
+      link: ./tagging.md
+    }
+    _quality: {class: [styled]}
     label: ""
     shape: sequence_diagram
-    server: {label: "server.js\nGET /api/tech/tags"; class: api}
-    manifest: {label: "scripts/\nbuild-tags-manifest.mjs"; class: pipeline}
-    lib: {label: "scripts/lib/tags.mjs"; class: pipeline}
-    vocab: {label: "tags.d2"; class: database}
-    sources: {label: "tech/**/*.d2"; class: database}
-    tagsjson: {label: "tech/tags.json"; class: database}
-    server -> lib: "buildTagsIndex() per request\n(dev + Heroku; tag edits show up live)" {class: api}
-    manifest.note1: |md
-      run by deploy.yml before tech/\
-      is copied into dist/, or by hand:\
-      `node scripts/build-tags-manifest.mjs`
-    | {
-      class: pipeline
+    server: {
+      label: "server.js\nGET /api/tech/tags"
+      class: [generic_node]
     }
-    manifest -> lib: "buildTagsIndex() at build time" {class: pipeline}
-    lib -> vocab: "read top-level keys → vocabulary" {class: pipeline}
-    lib -> sources: "scan class: usages ∩ vocabulary" {class: pipeline}
-    lib.note1: |md
-      matches `class: name` and\
-      `class: [a; b]` multi-class
-    | {
-      class: pipeline
+    manifest: {
+      label: "scripts/\nbuild-tags-manifest.mjs [1]"
+      class: [generic_node]
     }
-    manifest -> tagsjson: "write {vocabulary, tags}\n(tracked in git)" {class: pipeline}
-    tagsjson.note1: |md
-      static stand-in for the API on\
-      GitHub Pages — useDiagramTags\
-      falls back to /tech/tags.json
-    | {
-      class: database
+    lib: {
+      label: "scripts/lib/tags.mjs [2]"
+      class: [generic_node]
+    }
+    vocab: {
+      label: "tags.d2"
+      class: [generic_node]
+    }
+    sources: {
+      label: "tech/**/*.d2"
+      class: [generic_node]
+    }
+    tagsjson: {
+      label: "content/tech/tags.json [3]"
+      class: [generic_node]
+    }
+    server -> lib: {
+      label: "buildTagsIndex() per request\n(dev + Heroku; tag edits show up live)"
+      class: [generic_node]
+    }
+    manifest -> lib: {
+      label: "buildTagsIndex() at build time"
+      class: [generic_node]
+    }
+    lib -> vocab: {
+      label: "read top-level keys → vocabulary"
+      class: [generic_node]
+    }
+    lib -> sources: {
+      label: "scan class: usages ∩ vocabulary"
+      class: [generic_node]
+    }
+    manifest -> tagsjson: {
+      label: "write {vocabulary, tags}\n(tracked in git)"
+      class: [generic_node]
     }
   }
   2_filter: {
-    _quality: {class: styled}
+    _quality: {class: [styled]}
     shape: sequence_diagram
-    user: {shape: c4-person}
-    navigator: {label: "Navigator.tsx\ntag select"; class: frontend}
-    hook: {label: "useDiagramTags"; class: frontend}
-    api: {label: "/api/tech/tags"; class: api}
-    static: {label: "/tech/tags.json"; class: database}
-    navigator -> hook: "mount"
-    hook -> api: "GET" {class: api}
-    api -> hook: "{vocabulary, tags}" {class: api}
-    hook -> static: "fallback when no backend\n(GitHub Pages)" {
-      class: frontend
+    user: {
+      class: [generic_node]
+      shape: c4-person
+      label: User
     }
-    user -> navigator: "select tag, e.g. styled"
-    navigator.note1: |md
-      sets ?tag=styled URL param —
-      filtered views are shareable
-    | {
-      class: frontend
+    navigator: {
+      label: "Navigator.tsx\ntag select [4][5][6]"
+      class: [generic_node]
     }
-    navigator.note2: |md
-      `pruneByTag()` hides untagged branches
-    | {
-      class: frontend
+    hook: {
+      label: "useDiagramTags"
+      class: [generic_node]
     }
-    navigator.note3: |md
-      search results, j/k/gg/G cycling,
-      and COPY all follow the filter
-    | {
-      class: frontend
+    api: {
+      label: "/api/tech/tags"
+      class: [generic_node]
     }
-    user -> navigator: "select all tags — filter off" {
-      class: user
+    static: {
+      label: "/tech/tags.json"
+      class: [generic_node]
+    }
+    navigator -> hook: {
+      class: [generic_edge]
+      label: "mount"
+    }
+    hook -> api: {
+      label: "GET"
+      class: [generic_node]
+    }
+    api -> hook: {
+      label: "{vocabulary, tags}"
+      class: [generic_node]
+    }
+    hook -> static: {
+      label: "fallback when no backend\n(GitHub Pages)"
+      class: [generic_node]
+    }
+    user -> navigator: {
+      class: [generic_edge]
+      label: "select tag, e.g. styled"
+    }
+    user -> navigator: {
+      label: "select all tags — filter off"
+      class: [user]
     }
   }
 }

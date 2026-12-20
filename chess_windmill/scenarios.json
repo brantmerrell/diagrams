@@ -1,0 +1,92 @@
+{
+  "scenarios": [
+    {
+      "name": "0_init",
+      "path": "/chess_windmill/0_init.svg"
+    },
+    {
+      "name": "1.Bf6",
+      "path": "/chess_windmill/1.Bf6.svg"
+    },
+    {
+      "name": "1...Qxh5",
+      "path": "/chess_windmill/1...Qxh5.svg"
+    },
+    {
+      "name": "2.Rxg7+",
+      "path": "/chess_windmill/2.Rxg7+.svg"
+    },
+    {
+      "name": "2...Kh8",
+      "path": "/chess_windmill/2...Kh8.svg"
+    },
+    {
+      "name": "3.Rxf7+",
+      "path": "/chess_windmill/3.Rxf7+.svg"
+    },
+    {
+      "name": "3...Kg8",
+      "path": "/chess_windmill/3...Kg8.svg"
+    },
+    {
+      "name": "4.Rg7+",
+      "path": "/chess_windmill/4.Rg7+.svg"
+    },
+    {
+      "name": "4...Kh8",
+      "path": "/chess_windmill/4...Kh8.svg"
+    },
+    {
+      "name": "5.Rxb7+",
+      "path": "/chess_windmill/5.Rxb7+.svg"
+    },
+    {
+      "name": "5...Kg8",
+      "path": "/chess_windmill/5...Kg8.svg"
+    },
+    {
+      "name": "6.Rg7+",
+      "path": "/chess_windmill/6.Rg7+.svg"
+    },
+    {
+      "name": "6...Kh8",
+      "path": "/chess_windmill/6...Kh8.svg"
+    },
+    {
+      "name": "7.Rxa7+",
+      "path": "/chess_windmill/7.Rxa7+.svg"
+    },
+    {
+      "name": "7...Kg8",
+      "path": "/chess_windmill/7...Kg8.svg"
+    },
+    {
+      "name": "8.Rg7+",
+      "path": "/chess_windmill/8.Rg7+.svg"
+    },
+    {
+      "name": "8...Kh8",
+      "path": "/chess_windmill/8...Kh8.svg"
+    },
+    {
+      "name": "9.Rg5+",
+      "path": "/chess_windmill/9.Rg5+.svg"
+    },
+    {
+      "name": "9...Kh7",
+      "path": "/chess_windmill/9...Kh7.svg"
+    },
+    {
+      "name": "10.Rxh5",
+      "path": "/chess_windmill/10.Rxh5.svg"
+    },
+    {
+      "name": "10...Kg6",
+      "path": "/chess_windmill/10...Kg6.svg"
+    },
+    {
+      "name": "11.Rh3",
+      "path": "/chess_windmill/11.Rh3.svg"
+    }
+  ]
+}

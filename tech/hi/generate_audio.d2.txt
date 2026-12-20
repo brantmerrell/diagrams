@@ -1,65 +1,90 @@
+**.style.text-transform: none
 vars: @"../vars/jbm.d2"
 classes: @"../../classes"
 classes: @"../../tags"
+
 layers: {
-  0_base: {
-    _quality: {class: styled}
-  }
   1_sequence: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./generate_audio.md
+      link: ./generate_audio.md
+    }
     shape: sequence_diagram
-    _quality: {class: styled}
-    developer: {shape: c4-person; class: pipeline}
-    script: {label: generate_audio.py; class: pipeline}
+    _quality: {class: [styled]}
+    developer: {
+      shape: c4-person
+      class: [generic_node]
+      label: Developer
+    }
+    script: {
+      label: "generate_audio.py [1][2][3][4][5]"
+      class: [generic_node]
+    }
     db: {
       label: PostgreSQL
-      class: database
+      class: [generic_node]
       icon: ../../icons/postgresql.svg
       shape: image
     }
     tts: "Google Cloud TTS" {
-      class: gcp
+      class: [generic_node]
       icon: ../../icons/gcp_tts.svg
       shape: image
     }
     fs: {
+      class: [generic_node]
       label: data/audio
       icon: ../../icons/folder.svg
       shape: image
     }
-    developer -> script: python generate_audio.py {class: pipeline}
-    script.note1: |md
-      ```
-      load .env → DATABASE_URL, GOOGLE_CLOUD_API_KEY
-      ```
-    | {class: pipeline}
-    script -> db: psycopg2 connect {class: pipeline}
-    script.note2: |md
-      Pass 1: Sentence audio
-    | {class: pipeline}
-    script -> db: "SELECT id, story_id, sequence_num, devanagari\nFROM sentences WHERE audio_path IS NULL" {class: pipeline}
+    developer -> script: {
+      label: python generate_audio.py
+      class: [generic_node]
+    }
+    script -> db: {
+      label: psycopg2 connect
+      class: [generic_node]
+    }
+    script -> db: {
+      label: "SELECT id, story_id, sequence_num, devanagari\nFROM sentences WHERE audio_path IS NULL"
+      class: [generic_node]
+    }
     script -> tts: {
       label: "POST /v1/text:synthesize (devanagari, hi-IN-Wavenet-D)"
-      """
-      TODO: verbs are edges; URI/URL is node.
-      """
-      class: pipeline
+      class: [generic_node]
     }
-    script -> fs: "write data/audio/<story_id>/<seq>.mp3" {class: pipeline}
-    script -> db: "UPDATE sentences SET audio_path WHERE id = ?" {class: pipeline}
-    script -> db: COMMIT {class: pipeline}
-    script.note3: |md
-      repeat per sentence (0.25s delay between requests)
-    | {class: pipeline}
-    script.note4: |md
-      Pass 2: Word audio
-    | {class: pipeline}
-    script -> db: "SELECT DISTINCT surface_devanagari\nFROM sentence_words WHERE word_audio_path IS NULL" {class: pipeline}
-    script -> tts: "POST /v1/text:synthesize (surface_devanagari, hi-IN-Wavenet-D)" {class: pipeline}
-    script -> fs: "write data/audio/words/<md5>.mp3" {class: pipeline}
-    script -> db: "UPDATE sentence_words SET word_audio_path WHERE surface_devanagari = ?" {class: pipeline}
-    script -> db: COMMIT {class: pipeline}
-    script.note5: |md
-      repeat per unique word form (skip if file already exists)
-    | {class: pipeline}
+    script -> fs: {
+      label: "write data/audio/<story_id>/<seq>.mp3"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: "UPDATE sentences SET audio_path WHERE id = ?"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: COMMIT
+      class: [generic_node]
+    }
+    script -> db: {
+      label: "SELECT DISTINCT surface_devanagari\nFROM sentence_words WHERE word_audio_path IS NULL"
+      class: [generic_node]
+    }
+    script -> tts: {
+      label: "POST /v1/text:synthesize (surface_devanagari, hi-IN-Wavenet-D)"
+      class: [generic_node]
+    }
+    script -> fs: {
+      label: "write data/audio/words/<md5>.mp3"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: "UPDATE sentence_words SET word_audio_path WHERE surface_devanagari = ?"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: COMMIT
+      class: [generic_node]
+    }
   }
 }

@@ -1,10 +1,6 @@
 {
   "scenarios": [
     {
-      "name": "0_base",
-      "path": "/tech/self/tagging/0_base.svg"
-    },
-    {
       "name": "1_tagging",
       "path": "/tech/self/tagging/1_tagging.svg"
     },

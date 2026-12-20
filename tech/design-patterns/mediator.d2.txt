@@ -1,47 +1,48 @@
+**.style.text-transform: none
 vars: @"../vars/jbm.d2"
 classes: @"../../classes"
 classes: @"../../tags"
 
 layers: {
-  0_base: {
-    **.style.text-transform: none
-    context: |md
-      ## Mediator
-      Colleagues that would otherwise form an N×N mesh all talk to one\
-      mediator instead. The mediator owns the interaction rules, so each\
-      colleague only needs to know the mediator.
-    | {
-      near: top-center
+  1_pattern: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./mediator.md
+      link: ./mediator.md
     }
-    links: {
-      grid-columns: 1
-      connectors: {
-        label: "sd-notes/tools / connectors.d2"
-        link: ../sd-notes/tools/connectors.d2?layer=1_mediator_pattern
-        class: _link
+    _quality: {class: [styled]}
+    mediator: "Mediator" {
+      class: [generic_node]
+      notify: "notify(sender, event)" {
+        class: [generic_node]
       }
     }
-    _quality: {class: styled}
-  }
-  1_pattern: {
-    _quality: {class: styled}
-    mediator: "Mediator" {
-      class: obj_service
-      notify: "notify(sender, event)" {class: obj_service}
+    colleague_a: "ColleagueA" {
+      class: [generic_node]
     }
-    colleague_a: "ColleagueA" {class: obj_service}
-    colleague_b: "ColleagueB" {class: obj_service}
-    colleague_c: "ColleagueC" {class: obj_service}
-    colleague_a -> mediator.notify: {class: edge_request}
-    colleague_b -> mediator.notify: {class: edge_request}
-    colleague_c -> mediator.notify: {class: edge_request}
-    mediator.notify -> colleague_a: {class: generic_edge}
-    mediator.notify -> colleague_b: {class: generic_edge}
-    mediator.notify -> colleague_c: {class: generic_edge}
-    note: |md
-      Without the mediator these three colleagues need six directed\
-      edges and mutual knowledge of each other. With it, each knows\
-      exactly one collaborator and the coupling collapses from N² to N.
-    | {class: note}
+    colleague_b: "ColleagueB" {
+      class: [generic_node]
+    }
+    colleague_c: "ColleagueC" {
+      class: [generic_node]
+    }
+    colleague_a -> mediator.notify: {
+      class: [generic_edge]
+    }
+    colleague_b -> mediator.notify: {
+      class: [generic_edge]
+    }
+    colleague_c -> mediator.notify: {
+      class: [generic_edge]
+    }
+    mediator.notify -> colleague_a: {
+      class: [generic_edge]
+    }
+    mediator.notify -> colleague_b: {
+      class: [generic_edge]
+    }
+    mediator.notify -> colleague_c: {
+      class: [generic_edge]
+    }
   }
 }

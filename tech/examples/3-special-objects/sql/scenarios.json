@@ -1,8 +1,0 @@
-{
-  "scenarios": [
-    {
-      "name": "1_sql",
-      "path": "/tech/examples/3-special-objects/sql/1_sql.svg"
-    }
-  ]
-}

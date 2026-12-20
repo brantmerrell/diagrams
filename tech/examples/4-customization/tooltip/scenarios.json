@@ -1,8 +1,0 @@
-{
-  "scenarios": [
-    {
-      "name": "1_tooltip",
-      "path": "/tech/examples/4-customization/tooltip/1_tooltip.svg"
-    }
-  ]
-}

@@ -8,6 +8,8 @@ The metaphor of [the blind men and the elephant](https://en.wikipedia.org/wiki/B
 
 ![blind_men_elephant](https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Blind_men_and_elephant4.jpg/250px-Blind_men_and_elephant4.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail)
 
+Of course, it applies equally to those of us who can see, because so many topics do not offer a visual depiction of what they are. 
+
 It's significant work to get a declarative diagram to resemble an elephant. However, if we are unable to see the elephant, even something as crude as the following can help us start to discuss the elephant with each other:
 
 ```render d2
@@ -58,3 +60,6 @@ With this diagram as a visual aid, we might not know what a trunk is, but we at 
 
 Diagramming cannot _replace_ verbal communication, but it can _structure_ it, and provide an important additional dimension around which we can think.
 
+Much of what we think about as visibility, objectivity, or analysis is actually the process of excluding what we see. 
+
+For example, consider 

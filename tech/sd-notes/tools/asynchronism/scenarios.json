@@ -1,10 +1,6 @@
 {
   "scenarios": [
     {
-      "name": "0_base",
-      "path": "/tech/sd-notes/tools/asynchronism/0_base.svg"
-    },
-    {
       "name": "1_producer_consumer_pattern",
       "path": "/tech/sd-notes/tools/asynchronism/1_producer_consumer_pattern.svg"
     },

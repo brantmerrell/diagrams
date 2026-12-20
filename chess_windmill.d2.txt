@@ -1,25 +1,336 @@
-...@"chessboard.d2"
-a8: {...${blackpiece}; ...${rook}}
-e8: {...${blackpiece}; ...${rook}}
-f8: {...${blackpiece}; ...${knight}}
-g8: {...${blackpiece}; ...${king}}
-a7: {...${blackpiece}; ...${pawn}}
-b7: {...${blackpiece}; ...${bishop}}
-f7: {...${blackpiece}; ...${pawn}}
-g7: {...${blackpiece}; ...${pawn}}
-d6: {...${blackpiece}; ...${pawn}}
-e6: {...${blackpiece}; ...${pawn}}
-h6: {...${blackpiece}; ...${pawn}}
-b5: {...${blackpiece}; ...${queen}}
-g5: {...${whitepiece}; ...${bishop}}
-h5: {...${whitepiece}; ...${queen}}
-b4: {...${whitepiece}; ...${pawn}}
-d4: {...${whitepiece}; ...${pawn}}
-e3: {...${whitepiece}; ...${knight}}
-g3: {...${whitepiece}; ...${rook}}
-a2: {...${whitepiece}; ...${pawn}}
-f2: {...${whitepiece}; ...${pawn}}
-g2: {...${whitepiece}; ...${pawn}}
-h2: {...${whitepiece}; ...${pawn}}
-e1: {...${whitepiece}; ...${rook}}
-g1: {...${whitepiece}; ...${king}}
+**.style.text-transform: none
+
+steps: {
+  0_init: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./chess_windmill.md
+      link: ./chess_windmill.md
+      near: top-center
+    }
+    ...@"chessboard.d2"
+    a8: {
+      class: [blackpiece; rook]
+    }
+    e8: {
+      class: [blackpiece; rook]
+    }
+    f8: {
+      class: [blackpiece; knight]
+    }
+    g8: {
+      class: [blackpiece; king]
+    }
+    a7: {
+      class: [blackpiece; pawn]
+    }
+    b7: {
+      class: [blackpiece; bishop]
+    }
+    f7: {
+      class: [blackpiece; pawn]
+    }
+    g7: {
+      class: [blackpiece; pawn]
+    }
+    d6: {
+      class: [blackpiece; pawn]
+    }
+    e6: {
+      class: [blackpiece; pawn]
+    }
+    h6: {
+      class: [blackpiece; pawn]
+    }
+    b5: {
+      class: [blackpiece; queen]
+    }
+    g5: {
+      class: [whitepiece; bishop]
+    }
+    h5: {
+      class: [whitepiece; queen]
+    }
+    b4: {
+      class: [whitepiece; pawn]
+    }
+    d4: {
+      class: [whitepiece; pawn]
+    }
+    e3: {
+      class: [whitepiece; knight]
+    }
+    g3: {
+      class: [whitepiece; rook]
+    }
+    a2: {
+      class: [whitepiece; pawn]
+    }
+    f2: {
+      class: [whitepiece; pawn]
+    }
+    g2: {
+      class: [whitepiece; pawn]
+    }
+    h2: {
+      class: [whitepiece; pawn]
+    }
+    e1: {
+      class: [whitepiece; rook]
+    }
+    g1: {
+      class: [whitepiece; king]
+    }
+  }
+  "1.Bf6": {
+    g5: {
+      class: [empty]
+    }
+    f6: {
+      class: [whitepiece; bishop]
+    }
+    g5.c -> f6: {
+      class: [edge_highlight]
+    }
+  }
+  "1...Qxh5": {
+    (g5.c -> f6)[0]: null
+    b5: {
+      class: [empty]
+    }
+    h5: {
+      class: [blackpiece; queen]
+    }
+    b5.c -> h5: {
+      class: [edge_highlight]
+    }
+  }
+  "2.Rxg7+": {
+    (b5.c -> h5)[0]: null
+    g3: {
+      class: [empty]
+    }
+    g7: {
+      class: [whitepiece; rook]
+    }
+    g3.c -> g7: {
+      class: [edge_highlight]
+    }
+  }
+  "2...Kh8": {
+    (g3.c -> g7)[0]: null
+    g8: {
+      class: [empty]
+    }
+    h8: {
+      class: [blackpiece; king]
+    }
+    g8.c -> h8: {
+      class: [edge_highlight]
+    }
+  }
+  "3.Rxf7+": {
+    (g8.c -> h8)[0]: null
+    g7: {
+      class: [empty]
+    }
+    f7: {
+      class: [whitepiece; rook]
+    }
+    g7.c -> f7: {
+      class: [edge_highlight]
+    }
+  }
+  "3...Kg8": {
+    (g7.c -> f7)[0]: null
+    h8: {
+      class: [empty]
+    }
+    g8: {
+      class: [blackpiece; king]
+    }
+    h8.c -> g8: {
+      class: [edge_highlight]
+    }
+  }
+  "4.Rg7+": {
+    (h8.c -> g8)[0]: null
+    f7: {
+      class: [empty]
+    }
+    g7: {
+      class: [whitepiece; rook]
+    }
+    f7.c -> g7: {
+      class: [edge_highlight]
+    }
+  }
+  "4...Kh8": {
+    (f7.c -> g7)[0]: null
+    g8: {
+      class: [empty]
+    }
+    h8: {
+      class: [blackpiece; king]
+    }
+    g8.c -> h8: {
+      class: [edge_highlight]
+    }
+  }
+  "5.Rxb7+": {
+    (g8.c -> h8)[0]: null
+    g7: {
+      class: [empty]
+    }
+    b7: {
+      class: [whitepiece; rook]
+    }
+    g7.c -> b7: {
+      class: [edge_highlight]
+    }
+  }
+  "5...Kg8": {
+    (g7.c -> b7)[0]: null
+    h8: {
+      class: [empty]
+    }
+    g8: {
+      class: [blackpiece; king]
+    }
+    h8.c -> g8: {
+      class: [edge_highlight]
+    }
+  }
+  "6.Rg7+": {
+    (h8.c -> g8)[0]: null
+    b7: {
+      class: [empty]
+    }
+    g7: {
+      class: [whitepiece; rook]
+    }
+    b7.c -> g7: {
+      class: [edge_highlight]
+    }
+  }
+  "6...Kh8": {
+    (b7.c -> g7)[0]: null
+    g8: {
+      class: [empty]
+    }
+    h8: {
+      class: [blackpiece; king]
+    }
+    g8.c -> h8: {
+      class: [edge_highlight]
+    }
+  }
+  "7.Rxa7+": {
+    (g8.c -> h8)[0]: null
+    g7: {
+      class: [empty]
+    }
+    a7: {
+      class: [whitepiece; rook]
+    }
+    g7.c -> a7: {
+      class: [edge_highlight]
+    }
+  }
+  "7...Kg8": {
+    (g7.c -> a7)[0]: null
+    h8: {
+      class: [empty]
+    }
+    g8: {
+      class: [blackpiece; king]
+    }
+    h8.c -> g8: {
+      class: [edge_highlight]
+    }
+  }
+  "8.Rg7+": {
+    (h8.c -> g8)[0]: null
+    a7: {
+      class: [empty]
+    }
+    g7: {
+      class: [whitepiece; rook]
+    }
+    a7.c -> g7: {
+      class: [edge_highlight]
+    }
+  }
+  "8...Kh8": {
+    (a7.c -> g7)[0]: null
+    g8: {
+      class: [empty]
+    }
+    h8: {
+      class: [blackpiece; king]
+    }
+    g8.c -> h8: {
+      class: [edge_highlight]
+    }
+  }
+  "9.Rg5+": {
+    (g8.c -> h8)[0]: null
+    g7: {
+      class: [empty]
+    }
+    g5: {
+      class: [whitepiece; rook]
+    }
+    g7.c -> g5: {
+      class: [edge_highlight]
+    }
+  }
+  "9...Kh7": {
+    (g7.c -> g5)[0]: null
+    h8: {
+      class: [empty]
+    }
+    h7: {
+      class: [blackpiece; king]
+    }
+    h8.c -> h7: {
+      class: [edge_highlight]
+    }
+  }
+  "10.Rxh5": {
+    (h8.c -> h7)[0]: null
+    g5: {
+      class: [empty]
+    }
+    h5: {
+      class: [whitepiece; rook]
+    }
+    g5.c -> h5: {
+      class: [edge_highlight]
+    }
+  }
+  "10...Kg6": {
+    (g5.c -> h5)[0]: null
+    h7: {
+      class: [empty]
+    }
+    g6: {
+      class: [blackpiece; king]
+    }
+    h7.c -> g6: {
+      class: [edge_highlight]
+    }
+  }
+  "11.Rh3": {
+    (h7.c -> g6)[0]: null
+    h5: {
+      class: [empty]
+    }
+    h3: {
+      class: [whitepiece; rook]
+    }
+    h5.c -> h3: {
+      class: [edge_highlight]
+    }
+  }
+}

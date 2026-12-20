@@ -1,132 +1,138 @@
+**.style.text-transform: none
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
-"""
-TODO:
-* CAP theorm gets its own diagram (design patterns?) and import into layer
-* BASE properties get their own diagram (design patterns?) and import into layer
-"""
+
 layers: {
   **.style.text-transform: none
-  0_base: {
-    _quality: {class: compiles}
-  }
+
   1_nosql_comparison: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./NoSQL.md
+      link: ./NoSQL.md
+    }
+    _quality: {class: [compiles]}
+
     grid-rows: 2
     grid-columns: 2
     label: NoSQL Database Types
     key_value: {
-      label: Key-Value Store
-      class: obj_db
+      label: "Key-Value Store [1][2]"
+      class: [obj_db]
       kv_store: {
+        class: [generic_node]
         shape: sql_table
-        key: string {constraint: primary_key}
-        value: blob
-        ttl: int
+        key: {
+          class: [generic_node]
+          label: string
+          constraint: primary_key
+        }
+        value: {
+          class: [generic_node]
+          label: blob
+        }
+        ttl: {
+          class: [generic_node]
+          label: int
+        }
+        label: Kv Store
       }
-      use_cases: |md
-        ## Use Cases
-        * Session Storage/caching
-        * Configuration
-        * Real-time Data
-      |
-      examples: |md
-      ## Examples
-      * Redis
-      * DynamoDB
-      * Memcached
-      |
     }
     document: {
-      label: Document Store
-      class: obj_db
+      label: "Document Store [3][4]"
+      class: [obj_db]
       documents: {
+        class: [generic_node]
         shape: sql_table
         _id: objectid {constraint: primary_key}
-        name: string
-        address: document
-        tags: array
+        name: {
+          class: [generic_node]
+          label: string
+        }
+        address: {
+          class: [generic_node]
+          label: document
+        }
+        tags: {
+          class: [generic_node]
+          label: array
+        }
+        label: Documents
       }
-      use_cases: |md
-      ## Use Cases
-      * Content Management
-      * Product Catalogs
-      * User Profiles
-      |
-      examples: |md
-      ## Examples
-      * MongoDB
-      * CouchDB
-      * Elasticsearch
-      |
     }
     wide_column: {
-      label: Wide Column Store
-      class: obj_db
+      label: "Wide Column Store [5][6]"
+      class: [obj_db]
       column_family: {
+        class: [generic_node]
         shape: sql_table
-        row_key: string {constraint: primary_key}
-        col1: Column<Name, Value, Timestamp>
-        col2: Column<Name, Value, Timestamp>
-        colN: Column<Name, Value, Timestamp>
+        row_key: {
+          class: [generic_node]
+          label: string
+          constraint: primary_key
+        }
+        col1: {
+          class: [generic_node]
+          label: Column<Name, Value, Timestamp>
+        }
+        col2: {
+          class: [generic_node]
+          label: Column<Name, Value, Timestamp>
+        }
+        colN: {
+          class: [generic_node]
+          label: Column<Name, Value, Timestamp>
+        }
+        label: Column Family
       }
-      use_cases: |md
-        ## Use Cases
-        * Large Datasets
-        * Time Series Data
-        * IoT Applications
-      |
-      examples: |md
-      ## Examples
-      * Cassandra
-      * HBase
-      * BigTable
-      |
     }
     graph: {
-      label: Graph Database
-      class: obj_db
+      label: "Graph Database [7][8]"
+      class: [obj_db]
       nodes: {
+        class: [generic_node]
         shape: sql_table
-        id: uuid {constraint: primary_key}
+        id: {
+          class: [generic_node]
+          label: uuid
+          constraint: primary_key
+        }
         label: string
-        properties: json
+        properties: {
+          class: [generic_node]
+          label: json
+        }
       }
       edges: {
+        class: [generic_node]
         shape: sql_table
-        src: uuid {constraint: foreign_key}
-        dst: uuid {constraint: foreign_key}
-        type: string
-        properties: json
+        src: {
+          class: [generic_node]
+          label: uuid
+          constraint: foreign_key
+        }
+        dst: {
+          class: [generic_node]
+          label: uuid
+          constraint: foreign_key
+        }
+        type: {
+          class: [generic_node]
+          label: string
+        }
+        properties: {
+          class: [generic_node]
+          label: json
+        }
+        label: Edges
       }
-      edges.src -> nodes.id
-      edges.dst -> nodes.id
-      use_cases: |md
-        ## Use Cases
-        * Social Networks
-        * Recommendation Engines
-        * Fraud Detection
-      |
-      examples: |md
-      ## Examples
-      * Neo4j
-      * Amazon Neptune
-      * ArangoDB
-      |
+      edges.src -> nodes.id: {
+        class: [generic_edge]
+      }
+      edges.dst -> nodes.id: {
+        class: [generic_edge]
+      }
     }
   }
-  cap_theorem: |md
-    ## CAP Theorem
-    * consistency: All nodes see same data
-    * availability: System remains operational
-    * partition_tolerance: System continues despite network failures
-  |
-  # since the cap theorem claims that only 2 of these are possible, which two are possible in this case (NoSQL?)
-  # BASE vs ACID
-  base_properties: |md
-    ## BASE Properties
-    * Basically Available: System guarantees availability
-    * Soft State: State may change over time
-    * Eventual Consistency: System becomes consistent eventually
-  |
 }

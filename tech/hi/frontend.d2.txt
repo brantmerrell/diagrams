@@ -1,63 +1,131 @@
+**.style.text-transform: none
 vars: @"../vars/jbm.d2"
 classes: @"../../classes"
 classes: @"../../tags"
+
 layers: {
-  0_base: {
-    _quality: {class: styled}
-  }
   1_auth: {
-    _quality: {class: styled}
+    _markdown: {
+      class: [_pair_link]
+      label: ./frontend.md
+      link: ./frontend.md
+    }
+    _quality: {class: [styled]}
     shape: sequence_diagram
-    browser: {class: user}
-    AuthProvider: {label: "context\nAuthContext\nAuthProvider"; class: frontend}
-    Reader: {label: "Reader.tsx\n/"; class: frontend}
-    Auth: {label: "Auth.tsx\n/auth"; class: frontend}
-    api: {label: FastAPI; class: api}
-    browser -> Reader: click "Sign in" {class: user}
-    Auth.note1: |md
-      render email form
-    | {
-      class: frontend
+    browser: {
+      class: [user]
+      label: Browser
     }
-    browser -> Auth: submit email address {class: user}
-    Auth -> api: "POST /api/auth/request\n{email}" {class: frontend}
-    api.note1: |md
-      sends magic-link email
-    | {
-      class: api
+    AuthProvider: {
+      label: "context\nAuthContext\nAuthProvider"
+      class: [generic_node]
     }
-    browser -> Auth: "/auth?token=…" {class: user}
-    Auth -> api: "GET /api/auth/verify?token=…\n(credentials: include)" {class: frontend} # TODO: verbs are edges, endpoints are nodes
-    Auth -> api: "GET /api/auth/me\n(credentials: include)" {class: frontend} # TODO: verbs are edges, endpoints are nodes
-    Auth -> AuthProvider: setUser(user) {class: frontend}
-    Auth -> browser: navigate / {class: frontend}
-    Reader -> api: "POST /api/auth/logout\n(credentials: include)" {class: frontend} # TODO: verbs are edges, endpoints are nodes
-    Reader -> AuthProvider: setUser(null) {class: frontend}
+    Reader: {
+      label: "Reader.tsx\n/"
+      class: [generic_node]
+    }
+    Auth: {
+      label: "Auth.tsx\n/auth [1]"
+      class: [generic_node]
+    }
+    api: {
+      label: "FastAPI [2]"
+      class: [generic_node]
+    }
+    browser -> Reader: {
+      label: click "Sign in"
+      class: [user]
+    }
+    browser -> Auth: {
+      label: submit email address
+      class: [user]
+    }
+    Auth -> api: {
+      label: "POST /api/auth/request\n{email}"
+      class: [generic_node]
+    }
+    browser -> Auth: {
+      label: "/auth?token=…"
+      class: [user]
+    }
+    Auth -> api: {
+      label: "GET /api/auth/verify?token=…\n(credentials: include)"
+      class: [generic_node]
+    }
+    Auth -> api: {
+      label: "GET /api/auth/me\n(credentials: include)"
+      class: [generic_node]
+    }
+    Auth -> AuthProvider: {
+      label: setUser(user)
+      class: [generic_node]
+    }
+    Auth -> browser: {
+      label: navigate /
+      class: [generic_node]
+    }
+    Reader -> api: {
+      label: "POST /api/auth/logout\n(credentials: include)"
+      class: [generic_node]
+    }
+    Reader -> AuthProvider: {
+      label: setUser(null)
+      class: [generic_node]
+    }
   }
   2_load: {
-    _quality: {class: styled}
+    _quality: {class: [styled]}
     shape: sequence_diagram
-    browser: {class: user}
-    main_tsx: {label: main.tsx; class: frontend}
-    App: {label: App.tsx; class: frontend}
-    AuthProvider: {label: "context\nAuthContext\nAuthProvider"; class: frontend}
-    Reader: {label: "Reader.tsx\n/"; class: frontend}
-    api: {label: FastAPI; class: api}
-    browser -> main_tsx: load page {class: user}
-    main_tsx -> App {class: frontend}
-    App -> AuthProvider: mount {class: frontend}
-    AuthProvider -> api: "GET /api/auth/me\n(credentials: include)" {class: frontend} # TODO: verbs are edges, endpoints are nodes
-    App -> Reader: "route /" {class: frontend}
-    Reader -> api: GET /api/stories {class: frontend} # TODO: verbs are edges, endpoints are nodes
-    Reader -> api: "GET /api/stories/{id}/sentences?limit=500" {class: frontend} # TODO: verbs are edges, endpoints are nodes
-    Reader.note1: |md
-      render:
-      * SentenceView
-      * WordGloss
-      * AudioPlayer
-      * Navigation
-    | {
-      class: frontend
+    browser: {
+      class: [user]
+      label: Browser
+    }
+    main_tsx: {
+      label: main.tsx
+      class: [generic_node]
+    }
+    App: {
+      label: App.tsx
+      class: [generic_node]
+    }
+    AuthProvider: {
+      label: "context\nAuthContext\nAuthProvider"
+      class: [generic_node]
+    }
+    Reader: {
+      label: "Reader.tsx\n/ [3]"
+      class: [generic_node]
+    }
+    api: {
+      label: FastAPI
+      class: [generic_node]
+    }
+    browser -> main_tsx: {
+      label: load page
+      class: [user]
+    }
+    main_tsx -> App: {
+      class: [generic_node]
+    }
+    App -> AuthProvider: {
+      label: mount
+      class: [generic_node]
+    }
+    AuthProvider -> api: {
+      label: "GET /api/auth/me\n(credentials: include)"
+      class: [generic_node]
+    }
+    App -> Reader: {
+      label: "route /"
+      class: [generic_node]
+    }
+    Reader -> api: {
+      label: GET /api/stories
+      class: [generic_node]
+    }
+    Reader -> api: {
+      label: "GET /api/stories/{id}/sentences?limit=500"
+      class: [generic_node]
     }
   }
 }

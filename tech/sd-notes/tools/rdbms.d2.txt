@@ -1,293 +1,176 @@
+**.style.text-transform: none
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 
 layers: {
   **.style.text-transform: none
-  0_base: {
-    _quality: {class: compiles}
-  }
+
   1_rdbms: {
-    _quality: {class: compiles}
-    # TODO: replace styles and shapes with classes 
+    _markdown: {
+      class: [_pair_link]
+      label: ./rdbms.md
+      link: ./rdbms.md
+    }
+    _quality: {class: [compiles]}
     # Transaction System
     transaction: {
+      class: [generic_node]
       label: Database Transaction
       shape: hexagon
     }
     # ACID Properties as simultaneous guarantees
     acid_properties: {
+      class: [generic_node]
       label: ACID Guarantees
       atomicity: {
+        class: [generic_node]
         label: Atomicity
         all_ops: All Operations
         none_ops: No Operations
-        all_ops -- none_ops: OR
+        all_ops -- none_ops: {
+          class: [generic_edge]
+          label: OR
+        }
       }
       consistency: {
+        class: [generic_node]
         label: Consistency
         valid_state1: Valid State A
         valid_state2: Valid State B
-        valid_state1 -> valid_state2: maintains integrity
+        valid_state1 -> valid_state2: {
+          class: [generic_edge]
+          label: maintains integrity
+        }
       }
       isolation: {
+        class: [generic_node]
         label: Isolation
         concurrent_tx: {
+          class: [generic_node]
           tx1: Transaction 1
           tx2: Transaction 2
           tx3: Transaction N
           style.multiple: true
+          label: Concurrent Tx
         }
         serial_equiv: Serial Equivalent Result
-        concurrent_tx -> serial_equiv: appears as
+        concurrent_tx -> serial_equiv: {
+          class: [generic_edge]
+          label: appears as
+        }
       }
       durability: {
+        class: [generic_node]
         label: Durability
         committed_tx: Committed Transaction
         persistent_storage: Persistent Storage
         system_failure: System Failure
-        committed_tx -> persistent_storage
-        system_failure -> persistent_storage: survives
+        committed_tx -> persistent_storage: {
+          class: [generic_edge]
+        }
+        system_failure -> persistent_storage: {
+          class: [generic_edge]
+          label: survives
+        }
       }
     }
-    transaction -- acid_properties.atomicity
-    transaction -- acid_properties.consistency
-    transaction -- acid_properties.isolation
-    transaction -- acid_properties.durability
+    transaction -- acid_properties.atomicity: {
+      class: [generic_edge]
+    }
+    transaction -- acid_properties.consistency: {
+      class: [generic_edge]
+    }
+    transaction -- acid_properties.isolation: {
+      class: [generic_edge]
+    }
+    transaction -- acid_properties.durability: {
+      class: [generic_edge]
+    }
   }
   2_scaling: {
-    _quality: {class: compiles}
+    _quality: {class: [compiles]}
     scaling_need: {
+      class: [generic_node]
       label: Scaling Need
       shape: oval
       style.fill: orange
     }
     scaling_type: {
-      class: cond
+      class: [cond]
       label: Scaling Type?
     }
     replication: {
+      class: [generic_node]
       label: Replication
       master_slave: {
+        class: [generic_node]
         label: Master-Slave
       }
       master_master: {
+        class: [generic_node]
         label: Master-Master
       }
     }
     federation: {
+      class: [generic_node]
       label: Federation\nFunctional Partitioning
       by_feature: Split by business function
     }
     sharding: {
+      class: [generic_node]
       label: Sharding\nHorizontal Partitioning
       by_data: Split by data distribution
     }
     denormalization: {
+      class: [generic_node]
       label: Denormalization
       read_optimized: Optimize for reads
     }
     sql_tuning: {
+      class: [generic_node]
       label: SQL Tuning
       query_optimization: Optimize queries & indexes
     }
-    scaling_need -> scaling_type
-    scaling_type -> replication: distribute reads
-    scaling_type -> federation: separate concerns
-    scaling_type -> sharding: distribute data
-    scaling_type -> denormalization: reduce joins
-    scaling_type -> sql_tuning: optimize performance
-    replication -> federation: outgrown single function # is this really a sequential relationship?
-    federation -> sharding: outgrown functional split # is this really a sequential relationship?
-    sharding -> denormalization: join complexity # is this really a sequential relationship?
-    denormalization -> sql_tuning: write performance issues
-    # is this really a sequential relationship?
+    scaling_need -> scaling_type: {
+      class: [generic_edge]
+    }
+    scaling_type -> replication: {
+      class: [generic_edge]
+      label: distribute reads
+    }
+    scaling_type -> federation: {
+      class: [generic_edge]
+      label: separate concerns
+    }
+    scaling_type -> sharding: {
+      class: [generic_edge]
+      label: distribute data
+    }
+    scaling_type -> denormalization: {
+      class: [generic_edge]
+      label: reduce joins
+    }
+    scaling_type -> sql_tuning: {
+      class: [generic_edge]
+      label: optimize performance
+    }
+    replication -> federation: {
+      class: [generic_edge]
+      label: outgrown single function
+    }
+    federation -> sharding: {
+      class: [generic_edge]
+      label: outgrown functional split
+    }
+    sharding -> denormalization: {
+      class: [generic_edge]
+      label: join complexity
+    }
+    denormalization -> sql_tuning: {
+      class: [generic_edge]
+      label: write performance issues
+    }
     # these aren't sequential; at most their relationships to scaling_type can include numbers.
-  }
-  3_systems: {
-    _quality: {class: compiles}
-    # Single Database Bottleneck
-    single_db_system: {
-      label: Single Database System
-      app_servers: {
-        class: objs_server
-        label: Application Servers
-      }
-      database: {
-        class: obj_db
-        label: Single Database
-      }
-      bottleneck: {
-        label: BOTTLENECK
-        class: negative
-        shape: oval
-      }
-      app_servers -> database: {class: edge_query}
-      database -- bottleneck
-    }
-    read_replica_system: {
-      # distinguish between master-master and master-slave
-      # the industry is moving away from master/slave vocab. Find whatever the modern names for these are.
-      label: Read Replica System
-      app_servers: {
-        class: objs_server
-        label: Application Servers
-      }
-      master_db: {
-        class: obj_db
-        label: Master DB\n(writes)
-      }
-      read_replicas: {
-        class: objs_db
-        label: Read Replicas
-      }
-      app_servers -> master_db: {class: generic_edge}
-      app_servers -> read_replicas: {class: edge_query}
-      master_db -> read_replicas: {class: generic_edge, label: replication}
-    }
-    # Federation Solution
-    federation_system: {
-      label: Federation System
-      app_layer: {
-        class: obj_server
-        label: Application Layer\n(routing logic)
-      }
-      user_db: {
-        class: obj_db
-        label: User Database
-      }
-      product_db: {
-        class: obj_db
-        label: Product Database
-      }
-      order_db: {
-        class: obj_db
-        label: Order Database
-      }
-      app_layer -> user_db: user queries
-      app_layer -> product_db: product queries
-      app_layer -> order_db: order queries
-    }
-    # Sharding Solution
-    sharding_system: {
-      label: Sharding System
-      app_layer: {
-        class: obj_server
-        label: Application Layer\n(shard routing)
-      }
-      shard_key_hasher: {
-        label: Shard Key Hasher
-        shape: diamond
-      }
-      shard_a: {
-        class: obj_db
-        label: Shard A\n(users A-H)
-      }
-      shard_b: {
-        class: obj_db
-        label: Shard B\n(users I-P)
-      }
-      shard_c: {
-        class: obj_db
-        label: Shard C\n(users Q-Z)
-      }
-      app_layer -> shard_key_hasher
-      shard_key_hasher -> shard_a: hash(user_id) % 3 = 0
-      shard_key_hasher -> shard_b: hash(user_id) % 3 = 1
-      shard_key_hasher -> shard_c: hash(user_id) % 3 = 2
-    }
-  }
-  4_tuning: {
-    _quality: {class: compiles}
-    # SQL Performance Optimization Flow
-    performance_issue: {
-      label: Performance Issue
-      shape: oval
-      style.fill: red
-    }
-    diagnostic_tools: {
-      label: Diagnostic Tools
-      benchmark: {
-        label: Benchmark\n(ab, JMeter) # what tools? Why is it called benchmark?
-        shape: diamond
-      }
-      profiler: {
-        label: Profile\n(slow query log) # Why is it called Profile?
-        shape: diamond
-      }
-      explain_plan: {
-        label: Explain Plan\n(query execution) # Why call query execution "Explain Plan"?
-        shape: diamond
-      }
-    }
-    optimization_strategies: {
-      schema_optimization: |md
-        # Schema Optimization
-        ## Data Types
-        * **Char vs varchar**: Fixed vs Variable length
-        * **Int vs decimal**: Performance vs Precision
-        * **Text fields**: Include boolean search capability
-        * **Blob storage**: 
-          + Avoid large BLOBs
-          + Store file paths instead
-        ## Constraints
-        * NOT NULL: Improve search performance
-        * VARCHAR(255): 8-bit length optimization
-        * ...
-      |
-      index_optimization: |md
-        # Index Optimization
-        ## Index Types
-        * **B-Tree Index**: Default, range queries
-          + elaborate
-        * **Hash Index**: Equality lookups only
-        * **Bitmap Index**: Low cardinality columns
-          + elaborate
-        * **Composite Index**: Multi-column (order matters)
-          + order of columns?
-        ## Index Strategy
-        * Covering indexes, Avoid table lookups
-          + what?
-        * Index selective columns
-        * **Memory Trade**: More indexes = more memory, slower writes
-        * ...
-      |
-      cache_optimization: |md
-        # Cache Optimization
-        ## Query Cache
-        * Enable/disable based on workload
-        * Monitor Cache-hit ratio 
-        * Handle Invalidation of cache
-          + Is this not auto-provided?
-        ## Connection Pooling
-        * Optimize Pool Size
-        * Reuse connections
-        * Configure timeouts
-        * ...
-      |
-      query_optimization: |md
-        # Query Optimization
-        ## Join Optimization
-        * Avoid expensive joins 
-          + what\'s less expensive than a JOIN? 
-          + If the Join is so expensive why not a materialized view?
-        * Denormalize for performance 
-          * Doesn\'t this defeat or at least erode the purpose of a database? 
-          * Would a materialized view or replication not accomplish the same goal?
-        * Optimize join order 
-          + It\'s a Set Theory engine. Does it not do this automatically?
-        ## Partitioning
-        * Horizontal partitioning: Split by rows
-        * Vertical partitioning: Split by columns
-        * Functional partitioning: Separate hot data
-      |
-    }
-    performance_issue -> diagnostic_tools.benchmark
-    performance_issue -> diagnostic_tools.profiler
-    performance_issue -> diagnostic_tools.explain_plan
-    diagnostic_tools.benchmark -> optimization_strategies.schema_optimization: 1.schema issues
-    diagnostic_tools.profiler -> optimization_strategies.index_optimization: 2.missing indexes
-    diagnostic_tools.explain_plan -> optimization_strategies.query_optimization: 3.inefficient queries
-    diagnostic_tools.profiler -> optimization_strategies.cache_optimization: 4.cache misses
   }
 }

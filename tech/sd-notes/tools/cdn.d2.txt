@@ -1,132 +1,169 @@
+**.style.text-transform: none
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
+
 layers: {
   **.style.text-transform: none
   1_proxy_pattern: {
     ...@"../../design-patterns/proxy".layers.1_pattern
-    client.label: "User (US / EU / Asia)"
-    subject.label: "content URL"
-    proxy.label: "CDN Edge\n(nearest PoP)"
+    _markdown: {
+      class: [_pair_link]
+      label: ./cdn.md
+      link: ./cdn.md
+    }
+    _markdown: {
+      class: [_pair_link]
+      label: ./cdn.md
+      link: ./cdn.md
+    }
+    client: {
+      label: "User (US / EU / Asia)"
+    }
+    subject: {
+      label: "content URL"
+    }
+    proxy: {
+      label: "CDN Edge\n(nearest PoP)"
+    }
     proxy.request.label: "GET asset"
     proxy.control.label: "edge cache check\n(TTL / purge)"
-    real.label: "Origin Server\n(US East)"
+    real: {
+      label: "Origin Server\n(US East)"
+    }
     real.request.label: "GET asset"
     design_pattern: {
       label: "design pattern: proxy"
       link: ../../design-patterns/proxy.d2
-      class: _link
+      class: [_link]
     }
   }
   2_unsorted: {
-    _quality: {class: compiles}
-    """
-    TODO: 
-    * wiki links
-    * layers
-    """
+    label: "2 Unsorted [1][2]"
+    _quality: {class: [compiles]}
     # Global CDN System
     user_regions: {
+      class: [generic_node]
       user_us: {
+        class: [generic_node]
         shape: person
         label: User (US)
       }
       user_eu: {
+        class: [generic_node]
         shape: person
         label: User (EU)
       }
       user_asia: {
+        class: [generic_node]
         shape: person
         label: User (Asia)
       }
+      label: User Regions
     }
     cdn_edges: {
+      class: [generic_node]
       edge_us: {
-        class: obj_cdn
+        class: [generic_node]
         label: CDN Edge\n(US West)
       }
       edge_eu: {
-        class: obj_cdn
+        class: [generic_node]
         label: CDN Edge\n(EU Central)
       }
       edge_asia: {
-        class: obj_cdn
+        class: [generic_node]
         label: CDN Edge\n(Asia Pacific)
       }
+      label: Cdn Edges
     }
     origin_server: {
-      class: obj_server
+      class: [generic_node]
       label: Origin Server\n(US East)
     }
     # User requests flow to nearest edge
-    user_regions.user_us -> cdn_edges.edge_us: {class: edge_request}
-    user_regions.user_eu -> cdn_edges.edge_eu: {class: edge_request}
-    user_regions.user_asia -> cdn_edges.edge_asia: {class: edge_request}
+    user_regions.user_us -> cdn_edges.edge_us: {
+      class: [generic_edge]
+    }
+    user_regions.user_eu -> cdn_edges.edge_eu: {
+      class: [generic_edge]
+    }
+    user_regions.user_asia -> cdn_edges.edge_asia: {
+      class: [generic_edge]
+    }
     # Cache miss flows
     cache_miss_flow: {
+      class: [generic_node]
       label: Cache Miss Flow
       edge_cache_check: {
-        class: cond
+        class: [cond]
         label: Content in Edge Cache?
       }
       cache_hit: {
-        class: positive
+        class: [positive]
         label: Serve from Edge
       }
       cache_miss: {
-        class: negative
+        class: [negative]
         label: Fetch from Origin
       }
-      edge_cache_check -> cache_hit: yes
-      edge_cache_check -> cache_miss: no
-      cache_miss -> origin_server: {class: edge_request}
-      cache_miss -> edge_cache_check: update cache
+      edge_cache_check -> cache_hit: {
+        class: [generic_edge]
+        label: yes
+      }
+      edge_cache_check -> cache_miss: {
+        class: [generic_edge]
+        label: no
+      }
+      cache_miss -> origin_server: {
+        class: [generic_edge]
+      }
+      cache_miss -> edge_cache_check: {
+        class: [generic_edge]
+        label: update cache
+      }
     }
-    cdn_edges.edge_us -- cache_miss_flow
-    cdn_edges.edge_eu -- cache_miss_flow
-    cdn_edges.edge_asia -- cache_miss_flow
+    cdn_edges.edge_us -- cache_miss_flow: {
+      class: [generic_edge]
+    }
+    cdn_edges.edge_eu -- cache_miss_flow: {
+      class: [generic_edge]
+    }
+    cdn_edges.edge_asia -- cache_miss_flow: {
+      class: [generic_edge]
+    }
     # TTL and Invalidation
     cache_management: {
+      class: [generic_node]
       label: Cache Management
       ttl_expiry: {
+        class: [generic_node]
         label: TTL Expiry
         shape: diamond
       }
       manual_purge: {
+        class: [generic_node]
         label: Manual Purge
         shape: oval
       }
       content_update: {
+        class: [generic_node]
         label: Content Update
         shape: oval
       }
-      ttl_expiry -> cdn_edges.edge_us: expire old content
-      manual_purge -> cdn_edges.edge_us: remove specific content
-      content_update -> origin_server: new version
+      ttl_expiry -> cdn_edges.edge_us: {
+        class: [generic_edge]
+        label: expire old content
+      }
+      manual_purge -> cdn_edges.edge_us: {
+        class: [generic_edge]
+        label: remove specific content
+      }
+      content_update -> origin_server: {
+        class: [generic_edge]
+        label: new version
+      }
     }
     # the vocab and notes also deserve node-edge depiction:
-    vocab: |md
-    ## Cache Headers
-    * **Cache-Control**: max-age, no-cache, no-store
-    * **ETag**: Version-based validation
-    * **Last-Modified**: Time-based validation
-    ## Cache Invalidation
-    * **Purge**: Remove specific content
-    * **Ban**: Remove by pattern/tag
-    * **TTL Expiration**: Automatic cleanup
-    ## Cache Levels
-    * **Browser Cache**: Client-side caching
-    * **Edge Cache**: CDN point-of-presence
-    * **Origin Shield**: Additional caching layer
-    |
-    notes: |md
-    ## Tradeoffs
-    * minimizes distance to users
-    * can be costly for high bandwidth
-    * content could be stale (TTL issues)
-    * **Push CDN**: origin pushes content proactively
-    * **Pull CDN**: CDN pulls on cache miss
-    * URL changes optional (DNS/proxy methods available)
-    |
   }
 }

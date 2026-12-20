@@ -5,11 +5,7 @@
     "coherent"
   ],
   "tags": {
-    "/ai-news-cycle.d2": [
-      "compiles"
-    ],
     "/stories/mahabharat/lineage.d2": [
-      "styled",
       "compiles"
     ],
     "/tech/clipboard.d2": [
@@ -46,7 +42,6 @@
       "styled"
     ],
     "/tech/design-patterns/proxy.d2": [
-      "styled",
       "compiles"
     ],
     "/tech/design-patterns/service-discovery.d2": [
@@ -56,11 +51,9 @@
       "styled"
     ],
     "/tech/dev/docker-recreate-bug.d2": [
-      "styled",
       "compiles"
     ],
     "/tech/dev/make.d2": [
-      "styled",
       "compiles"
     ],
     "/tech/dev/ports.d2": [
@@ -68,9 +61,6 @@
     ],
     "/tech/dev/zombie-processes.d2": [
       "compiles"
-    ],
-    "/tech/examples/3-special-objects/uml.d2": [
-      "styled"
     ],
     "/tech/exercises/pantrypal.d2": [
       "styled"
@@ -82,7 +72,6 @@
       "compiles"
     ],
     "/tech/hackerrank/minTasksToCancelForNoConflict.d2": [
-      "coherent",
       "compiles"
     ],
     "/tech/hackerrank/removeKthNodeFromEnd.d2": [
@@ -154,8 +143,8 @@
       "compiles"
     ],
     "/tech/sd-notes/tools/asynchronism.d2": [
-      "styled",
-      "compiles"
+      "compiles",
+      "styled"
     ],
     "/tech/sd-notes/tools/cdn.d2": [
       "compiles"
@@ -197,21 +186,6 @@
     ],
     "/tech/self/view.d2": [
       "styled"
-    ],
-    "/wiki/Balarama.d2": [
-      "compiles"
-    ],
-    "/wiki/Bharata_(Mahabharata).d2": [
-      "compiles"
-    ],
-    "/wiki/Mahabharat_(1988_TV_series).d2": [
-      "compiles"
-    ],
-    "/wiki/Shantanu.d2": [
-      "compiles"
-    ],
-    "/wiki/Vyasa.d2": [
-      "compiles"
     ]
   }
 }

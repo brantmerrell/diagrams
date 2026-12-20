@@ -1,48 +1,76 @@
+**.style.text-transform: none
 vars: @"../vars/jbm.d2"
 classes: @"../../classes"
 classes: @"../../tags"
+
 layers: {
-  0_base: {
-    _quality: {class: styled}
-  }
   1_enrich_glosses: {
-    _quality: {class: styled}
+    _markdown: {
+      class: [_pair_link]
+      label: ./enrich_glosses.md
+      link: ./enrich_glosses.md
+    }
+    _quality: {class: [styled]}
     shape: sequence_diagram
-    developer: {shape: c4-person; class: pipeline}
-    script: enrich_glosses.py {class: pipeline}
+    developer: {
+      shape: c4-person
+      class: [generic_node]
+      label: Developer
+    }
+    script: "enrich_glosses.py [1][2][3]" {
+      class: [generic_node]
+    }
     db: {
       label: PostgreSQL
-      class: database
+      class: [generic_node]
       icon: ../../icons/postgresql.svg
       shape: image
     }
     azure: {
       label: Azure Translator
-      class: azure
+      class: [generic_node]
       icon: ../../icons/azure.png
       shape: image
     }
-    developer -> script: python enrich_glosses.py {class: pipeline}
-    script.note1: |md
-      ## load .env 
-      * DATABASE_URL
-      * AZURE_TRANSLATOR_KEY
-      * AZURE_TRANSLATOR_REGION
-    | {class: pipeline}
-    script -> db: psycopg2 connect {class: pipeline}
-    script -> db: "query" {class: pipeline}
-    script.note2: |md
-      split into batches of 100
-    | {class: pipeline}
-    script -> azure: "POST [batch, hi→en]" {class: pipeline}
-    script -> db: SELECT id FROM lemmas WHERE devanagari = ? {class: pipeline}
-    script -> db: INSERT lemma (if new) {class: pipeline}
-    script -> db: SELECT id FROM word_senses WHERE lemma_id = ? AND english_definition = ? {class: pipeline}
-    script -> db: INSERT word_sense (if new) {class: pipeline}
-    script -> db: "UPDATE sentence_words SET lemma_id, word_sense_id\nWHERE surface_devanagari = ? AND lemma_id IS NULL" {class: pipeline}
-    script -> db: COMMIT {class: pipeline}
-    script.note3: |md
-      repeat translate → upsert → commit for each batch
-    | {class: pipeline}
+    developer -> script: {
+      label: python enrich_glosses.py
+      class: [generic_node]
+    }
+    script -> db: {
+      label: psycopg2 connect
+      class: [generic_node]
+    }
+    script -> db: {
+      label: "query"
+      class: [generic_node]
+    }
+    script -> azure: {
+      label: "POST [batch, hi→en]"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: SELECT id FROM lemmas WHERE devanagari = ?
+      class: [generic_node]
+    }
+    script -> db: {
+      label: INSERT lemma (if new)
+      class: [generic_node]
+    }
+    script -> db: {
+      label: SELECT id FROM word_senses WHERE lemma_id = ? AND english_definition = ?
+      class: [generic_node]
+    }
+    script -> db: {
+      label: INSERT word_sense (if new)
+      class: [generic_node]
+    }
+    script -> db: {
+      label: "UPDATE sentence_words SET lemma_id, word_sense_id\nWHERE surface_devanagari = ? AND lemma_id IS NULL"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: COMMIT
+      class: [generic_node]
+    }
   }
 }

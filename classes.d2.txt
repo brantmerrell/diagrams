@@ -2,6 +2,15 @@
 _link: {
   height: 35
 }
+_pair_link: {
+  height: 35
+  near: top-left
+  style: {
+    stroke: Blue
+    font-color: Blue
+    fill: Black
+  }
+}
 to_add: {
   style: {
     stroke-width: 3
@@ -31,7 +40,7 @@ obj_proc: {
     font-size: 16
   }
 }
-TODO: give all classes font-size above 25
+# TODO: give all classes except invis and dim a font-size above 25
 cond: {
   shape: diamond
 }
@@ -39,7 +48,7 @@ bookmark: {
   # label: 🔖
   style: {
     font-color: Crimson
-    font-size: 24
+    font-size: 30
     stroke-width: 4
     stroke-width: 7
     stroke: Crimson
@@ -59,7 +68,6 @@ dim: {
   }
 }
 ndx: {
-  # TODO: reconsider shape
   shape: step
 }
 edge_down: {
@@ -194,71 +202,18 @@ note: {
     font-size: 24
   }
 }
-edge_invis: {
-  style: {
-    stroke-width: 0
-  }
-}
-edge_request: {
-  style: {
-    font-size: 24
-    stroke-dash: 5
-    stroke-width: 3
-  }
-}
-edge_query: {
-  label: 🕶
-  style: {
-    font-size: 24
-    stroke-dash: 4
-    stroke-width: 3
-  }
-}
-edge: {
-  style: {
-    font-size: 24
-    stroke-width: 3
-  }
-}
-obj_cache: {
-  style: {
-    font-size: 26
-  }
-}
-objs_cache: {
-  style: {
-    font-size: 26
-    multiple: true
-  }
-}
-obj_cdn: {
-  style: {
-    font-size: 26
-  }
-}
 obj_client: {
   shape: c4-person
   label: client
   style: {
     font-size: 26
   }
+  # all instances can switch to generic_node
 }
 obj_db: {
   shape: cylinder
   style: {
     font-size: 26
-  }
-}
-objs_db: {
-  shape: cylinder
-  style: {
-    font-size: 26
-    multiple: true
-  }
-}
-obj_dns: {
-  style: {
-    font-size: 22
   }
 }
 obj_lb: {
@@ -267,32 +222,10 @@ obj_lb: {
   style: {
     font-size: 26
   }
+  # all instances can switch to generic_node
 }
-objs_lb: {
+"multiple": {
   style: {
-    multiple: true
-    font-size: 26
-  }
-}
-obj_server: {
-  style: {
-    font-size: 26
-  }
-}
-objs_server: {
-  style: {
-    multiple: true
-    font-size: 26
-  }
-}
-obj_service: {
-  style: {
-    font-size: 26
-  }
-}
-objs_service: {
-  style: {
-    font-size: 26
     multiple: true
   }
 }
@@ -302,72 +235,10 @@ obj_queue: {
     font-size: 26
   }
 }
-ai_assistant: {
-  style: {
-    font-size: 24
-  }
-}
-mcp_server: {
-  style: {
-    font-size: 22
-  }
-}
-data_source: {
-  style: {
-    font-size: 18
-  }
-}
-security_layer: {
-  style: {
-    font-size: 18
-  }
-}
 user: {
   shape: c4-person
   style: {
     font-size: 32
-  }
-}
-frontend: {
-  style: {
-    font-size: 32
-    stroke-width: 5
-  }
-}
-pipeline: {
-  style: {
-    font-size: 32
-    stroke-width: 5
-  }
-}
-api: {
-  style: {
-    stroke-width: 5
-    font-size: 32
-  }
-}
-database: {
-  style: {
-    font-size: 32
-    stroke-width: 5
-  }
-}
-aws: {
-  style: {
-    font-size: 32
-    stroke-width: 5
-  }
-}
-azure: {
-  style: {
-    stroke-width: 5
-    font-size: 32
-  }
-}
-gcp: {
-  style: {
-    font-size: 32
-    stroke-width: 5
   }
 }
 _class: {

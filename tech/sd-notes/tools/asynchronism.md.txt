@@ -1,0 +1,33 @@
+# asynchronism
+
+[asynchronism.d2](./asynchronism.d2)
+
+```render d2
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+...@"./asynchronism.d2".layers.1_producer_consumer_pattern
+```
+
+```render d2
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+...@"./asynchronism.d2".layers.2_unsorted
+```
+
+- [producer-consumer.md](../../design-patterns/producer-consumer.md)
+
+## TODO
+
+- `producer`: are publishing events really requests? doesn't request imply that a response is necessary?
+- `queue`: are publishing events really requests? doesn't request imply that a response is necessary?
+
+Questions on the back-pressure strategies:
+
+- are these really strategies or are they mechanisms?
+- as labelled, a rate limiter, a circuit breaker, a buffer manager, and a load shredder sound like parts of the same goal
+- it's possible the designer chooses between them because only one is needed, but it's possible multiple are needed
+- unless there's a strategy called the "rate limiter" strategy, the "circuit breaker" strategy, etc
+- in which case these objects should have nodes and edges inside of them
+- TODO: do these deserve their own layers?

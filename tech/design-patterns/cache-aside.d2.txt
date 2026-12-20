@@ -1,47 +1,51 @@
+**.style.text-transform: none
 vars: @"../vars/jbm.d2"
 classes: @"../../classes"
 classes: @"../../tags"
 
 layers: {
-  0_base: {
-    **.style.text-transform: none
-    context: |md
-      ## Cache-Aside (Lazy Loading)
-      The application, not the cache, owns the read path: check the\
-      cache, and on a miss read the database and populate the cache\
-      before returning. The cache is never in the write path, so it can\
-      fail without taking the system down.
-    | {
-      near: top-center
-    }
-    links: {
-      grid-columns: 1
-      application-caching: {
-        label: "sd-notes/tools / application_caching.d2"
-        link: ../sd-notes/tools/application_caching.d2?layer=1_cache_aside_pattern
-        class: _link
-      }
-    }
-    _quality: {class: styled}
-  }
   1_pattern: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./cache-aside.md
+      link: ./cache-aside.md
+    }
     direction: right
-    _quality: {class: styled}
-    app: "Application" {class: obj_service}
-    cache: "Cache" {class: obj_cache}
-    db: "Database" {class: obj_db}
-    check: "in cache?" {class: cond}
-    app -> cache: "1. read" {class: edge_query}
-    cache -> check: {class: generic_edge}
-    check -> app: "hit — return" {class: edge_query}
-    check -> db: "miss — 2. read" {class: edge_query}
-    db -> cache: "3. populate (with TTL)" {class: generic_edge}
-    cache -> app: "4. return" {class: edge_query}
-    note: |md
-      Contrast with read-through, where the cache itself loads from the\
-      database. Cache-aside keeps that logic in the application, which\
-      means a cold or dead cache degrades latency rather than\
-      correctness.
-    | {class: note}
+    _quality: {class: [styled]}
+    app: "Application" {
+      class: [generic_node]
+    }
+    cache: "Cache" {
+      class: [generic_node]
+    }
+    db: "Database" {
+      class: [obj_db]
+    }
+    check: "in cache?" {
+      class: [cond]
+    }
+    app -> cache: {
+      label: "1. read"
+      class: [generic_edge]
+    }
+    cache -> check: {
+      class: [generic_edge]
+    }
+    check -> app: {
+      label: "hit — return"
+      class: [generic_edge]
+    }
+    check -> db: {
+      label: "miss — 2. read"
+      class: [generic_edge]
+    }
+    db -> cache: {
+      label: "3. populate (with TTL)"
+      class: [generic_edge]
+    }
+    cache -> app: {
+      label: "4. return"
+      class: [generic_edge]
+    }
   }
 }

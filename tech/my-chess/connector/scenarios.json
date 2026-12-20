@@ -1,10 +1,6 @@
 {
   "scenarios": [
     {
-      "name": "0_base",
-      "path": "/tech/my-chess/connector/0_base.svg"
-    },
-    {
       "name": "1_sequence",
       "path": "/tech/my-chess/connector/1_sequence.svg"
     },

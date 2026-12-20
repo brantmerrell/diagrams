@@ -1,10 +1,6 @@
 {
   "scenarios": [
     {
-      "name": "0_base",
-      "path": "/tech/hackerrank/removeKthNodeFromEnd/0_base.svg"
-    },
-    {
       "name": "1_context",
       "path": "/tech/hackerrank/removeKthNodeFromEnd/1_context.svg"
     },

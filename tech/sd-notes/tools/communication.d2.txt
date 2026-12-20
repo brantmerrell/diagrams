@@ -1,77 +1,59 @@
+**.style.text-transform: none
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
+
 layers: {
   **.style.text-transform: none
-  0_base: {
-    _quality: {class: compiles}
-  }
+
   1_http: {
-    # TODO: zig-zag
-    _quality: {class: compiles}
+    _markdown: {
+      class: [_pair_link]
+      label: ./communication.md
+      link: ./communication.md
+    }
+    _quality: {class: [compiles]}
     client: {
-      class: obj_client
+      class: [obj_client]
       label: Web Client
     }
     server: {
-      class: obj_server
+      class: [generic_node]
       label: Web Server
     }
-    request_flow: |md
-    ## Request Flow
-      * DNS Lookup
-      * TCP Handshake
-      * HTTP Request
-      * Server Processing
-      * HTTP Response
-      * TCP Close
-    |
-    client -> server: {class: edge_request}
-    client -- request_flow
+    client -> server: {
+      class: [generic_edge]
+    }
   }
   2_websocket: {
-    _quality: {class: styled}
+    _quality: {class: [styled]}
     client: {
-      class: obj_client
+      class: [obj_client]
       label: WebSocket Client
     }
     server: {
-      class: obj_server
+      class: [generic_node]
       label: WebSocket Server
     }
     connection_upgrade: {
+      class: [generic_node]
       handshake: HTTP Upgrade Handshake
       persistent_conn: Persistent Connection
       bidirectional: Bidirectional Messages
-      handshake -> persistent_conn
-      persistent_conn -> bidirectional
+      handshake -> persistent_conn: {
+        class: [generic_edge]
+      }
+      persistent_conn -> bidirectional: {
+        class: [generic_edge]
+      }
+      label: Connection Upgrade
     }
-    client <-> server: {class: edge_request; label: bidirectional}
-    client -- connection_upgrade
-  }
-  3_grpc: {
-    _quality: {class: styled}
-    client_service: {
-      class: obj_server
-      label: Client Service
+    client <-> server: {
+      class: [generic_edge]
+      label: bidirectional
     }
-    server_service: {
-      class: obj_server
-      label: Server Service
+    client -- connection_upgrade: {
+      class: [generic_edge]
     }
-    protobuf_layer: {
-      label: Protocol Buffers
-      shape: hexagon
-    }
-    http2_layer: {
-      label: HTTP/2 + TLS
-      shape: hexagon
-    }
-    client_service -> protobuf_layer: serialize {class: edge}
-    protobuf_layer -> http2_layer: transport {class: edge}
-    http2_layer -> server_service: {class: edge_request}
-    server_service -> http2_layer
-    http2_layer -> protobuf_layer: transport
-    protobuf_layer -> client_service: deserialize
   }
 }

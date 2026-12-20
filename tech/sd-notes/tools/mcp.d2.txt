@@ -1,18 +1,26 @@
+**.style.text-transform: none
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
+
 layers: {
-  0_base: {
-    _quality: {class: compiles}
-    design_pattern: {
-      label: "design pattern: api-gateway"
-      link: ../../design-patterns/api-gateway.d2
-      class: _link
-    }
-  }
   1_api_gateway_pattern: {
+    _quality: {class: [compiles]}
+
     ...@"../../design-patterns/api-gateway".layers.1_pattern
-    gateway.label: "MCP Server"
+    _markdown: {
+      class: [_pair_link]
+      label: ./mcp.md
+      link: ./mcp.md
+    }
+    _markdown: {
+      class: [_pair_link]
+      label: ./mcp.md
+      link: ./mcp.md
+    }
+    gateway: {
+      label: "MCP Server"
+    }
     gateway.auth.label: "AuthLayer\nauthenticate / authorize"
     gateway.route.label: "DataRouter\nroute / transform"
     gateway.aggregate.label: "AIAssistant\naggregateContext()"
@@ -24,149 +32,272 @@ layers: {
     services.svc_c.label: "prompts"
   }
   2_unsorted: {
-    _quality: {class: compiles}
-    # TODO: links
+    _quality: {class: [compiles]}
     EnterpriseUser: Enterprise User {
+      class: [generic_node]
       shape: class
-      +identity
-      +prompt()
+      +identity: {
+        class: [generic_node]
+        label: "+identity"
+      }
+      +prompt(): {
+        class: [generic_node]
+        label: "+prompt()"
+      }
     }
     AIAssistant: Claude AI Assistant {
+      class: [generic_node]
       shape: class
-      +model
-      +context
-      +sendMCPRequest()
-      +aggregateContext()
-      +respond()
+      +model: {
+        class: [generic_node]
+        label: "+model"
+      }
+      +context: {
+        class: [generic_node]
+        label: "+context"
+      }
+      +sendMCPRequest(): {
+        class: [generic_node]
+        label: "+send MCP Request()"
+      }
+      +aggregateContext(): {
+        class: [generic_node]
+        label: "+aggregate Context()"
+      }
+      +respond(): {
+        class: [generic_node]
+        label: "+respond()"
+      }
     }
     AuthLayer: Authentication & Authorization {
+      class: [generic_node]
       shape: class
-      +oauthTokens
-      +permissions
-      +authenticate()
-      +authorize()
-      +refreshToken()
+      +oauthTokens: {
+        class: [generic_node]
+        label: "+oauth Tokens"
+      }
+      +permissions: {
+        class: [generic_node]
+        label: "+permissions"
+      }
+      +authenticate(): {
+        class: [generic_node]
+        label: "+authenticate()"
+      }
+      +authorize(): {
+        class: [generic_node]
+        label: "+authorize()"
+      }
+      +refreshToken(): {
+        class: [generic_node]
+        label: "+refresh Token()"
+      }
     }
     ConnectionManager: Connection Manager {
+      class: [generic_node]
       shape: class
-      +sessions
-      +encryption
-      +open()
-      +close()
-      +rateLimit()
+      +sessions: {
+        class: [generic_node]
+        label: "+sessions"
+      }
+      +encryption: {
+        class: [generic_node]
+        label: "+encryption"
+      }
+      +open(): {
+        class: [generic_node]
+        label: "+open()"
+      }
+      +close(): {
+        class: [generic_node]
+        label: "+close()"
+      }
+      +rateLimit(): {
+        class: [generic_node]
+        label: "+rate Limit()"
+      }
     }
     DataRouter: Data Router & Transformer {
+      class: [generic_node]
       shape: class
-      +transformers
-      +route()
-      +transform()
-      +auditLog()
+      +transformers: {
+        class: [generic_node]
+        label: "+transformers"
+      }
+      +route(): {
+        class: [generic_node]
+        label: "+route()"
+      }
+      +transform(): {
+        class: [generic_node]
+        label: "+transform()"
+      }
+      +auditLog(): {
+        class: [generic_node]
+        label: "+audit Log()"
+      }
     }
     MCPServer: MCP Server {
+      class: [generic_node]
       shape: class
-      +name
-      +capabilities
-      +listResources()
-      +readResource()
-      +callTool()
+      +name: {
+        class: [generic_node]
+        label: "+name"
+      }
+      +capabilities: {
+        class: [generic_node]
+        label: "+capabilities"
+      }
+      +listResources(): {
+        class: [generic_node]
+        label: "+list Resources()"
+      }
+      +readResource(): {
+        class: [generic_node]
+        label: "+read Resource()"
+      }
+      +callTool(): {
+        class: [generic_node]
+        label: "+call Tool()"
+      }
     }
     GoogleWorkspaceServer: Google Workspace Server {
+      class: [generic_node]
       shape: class
-      +driveScope
-      +gmailScope
-      +calendarScope
-      +searchDrive()
-      +scheduleMeeting()
+      +driveScope: {
+        class: [generic_node]
+        label: "+drive Scope"
+      }
+      +gmailScope: {
+        class: [generic_node]
+        label: "+gmail Scope"
+      }
+      +calendarScope: {
+        class: [generic_node]
+        label: "+calendar Scope"
+      }
+      +searchDrive(): {
+        class: [generic_node]
+        label: "+search Drive()"
+      }
+      +scheduleMeeting(): {
+        class: [generic_node]
+        label: "+schedule Meeting()"
+      }
     }
     SlackServer: Slack Server {
+      class: [generic_node]
       shape: class
-      +workspace
-      +searchChannels()
-      +postMessage()
+      +workspace: {
+        class: [generic_node]
+        label: "+workspace"
+      }
+      +searchChannels(): {
+        class: [generic_node]
+        label: "+search Channels()"
+      }
+      +postMessage(): {
+        class: [generic_node]
+        label: "+post Message()"
+      }
     }
     SalesforceServer: Salesforce CRM Server {
+      class: [generic_node]
       shape: class
-      +org
-      +querySalesData()
+      +org: {
+        class: [generic_node]
+        label: "+org"
+      }
+      +querySalesData(): {
+        class: [generic_node]
+        label: "+query Sales Data()"
+      }
     }
     GitHubServer: GitHub Server {
+      class: [generic_node]
       shape: class
-      +repositories
-      +searchCode()
-      +openIssue()
+      +repositories: {
+        class: [generic_node]
+        label: "+repositories"
+      }
+      +searchCode(): {
+        class: [generic_node]
+        label: "+search Code()"
+      }
+      +openIssue(): {
+        class: [generic_node]
+        label: "+open Issue()"
+      }
     }
     DatabaseServer: PostgreSQL Server {
+      class: [generic_node]
       shape: class
-      +dsn
-      +query()
+      +dsn: {
+        class: [generic_node]
+        label: "+dsn"
+      }
+      +query(): {
+        class: [generic_node]
+        label: "+query()"
+      }
     }
     # Associations
-    EnterpriseUser -- AIAssistant: +prompts {
+    EnterpriseUser -- AIAssistant: {
+      class: [generic_edge]
+      label: +prompts
       source-arrowhead: 1..*
       target-arrowhead: 1
     }
-    AIAssistant -- AuthLayer: +sends MCP requests {
+    AIAssistant -- AuthLayer: {
+      class: [generic_edge]
+      label: +sends MCP requests
       source-arrowhead: 1
       target-arrowhead: 1
     }
-    AuthLayer -- ConnectionManager: +admits {
+    AuthLayer -- ConnectionManager: {
+      class: [generic_edge]
+      label: +admits
       source-arrowhead: 1
       target-arrowhead: 1
     }
-    ConnectionManager -- DataRouter: +routes via {
+    ConnectionManager -- DataRouter: {
+      class: [generic_edge]
+      label: +routes via
       source-arrowhead: 1
       target-arrowhead: 1
     }
-    DataRouter -- MCPServer: +dispatches to {
+    DataRouter -- MCPServer: {
+      class: [generic_edge]
+      label: +dispatches to
       source-arrowhead: 1
       target-arrowhead: *
     }
     # Concrete MCP servers
     GoogleWorkspaceServer -> MCPServer: {
+      class: [generic_edge]
       target-arrowhead.shape: triangle
       target-arrowhead.style.filled: false
     }
     SlackServer -> MCPServer: {
+      class: [generic_edge]
       target-arrowhead.shape: triangle
       target-arrowhead.style.filled: false
     }
     SalesforceServer -> MCPServer: {
+      class: [generic_edge]
       target-arrowhead.shape: triangle
       target-arrowhead.style.filled: false
     }
     GitHubServer -> MCPServer: {
+      class: [generic_edge]
       target-arrowhead.shape: triangle
       target-arrowhead.style.filled: false
     }
     DatabaseServer -> MCPServer: {
+      class: [generic_edge]
       target-arrowhead.shape: triangle
       target-arrowhead.style.filled: false
     }
     # Implementation Details
-    # TODO: too big a block of text for a diagram
-    implementation_notes: |md
-    ## MCP Implementation Details
-    ### Protocol Features
-    * **Standardized APIs**: Consistent interface across all data sources
-    * **Real-time Access**: Live data rather than cached/stale information
-    * **Bidirectional**: AI can both read and write (with permissions)
-    * **Type Safety**: Structured data exchange with validation
-    ### Security Mechanisms
-    * **Scoped Access**: AI only accesses explicitly granted resources
-    * **Token Refresh**: Automatic handling of expired credentials
-    * **Rate Limiting**: Prevents system overload
-    * **Data Residency**: Compliance with regional data requirements
-    ### Development Benefits
-    * **Plug-and-Play**: Easy to add new data sources
-    * **Vendor Agnostic**: Works across different AI platforms
-    * **Enterprise Ready**: Built-in compliance and security features
-    * **Scalable**: Handles multiple concurrent requests efficiently
-    |
-    implementation_notes -> MCPServer: {
-      style: {
-        stroke-dash: 5
-        stroke: gray
-      }
-    }
   }
 }

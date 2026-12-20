@@ -1,3 +1,4 @@
+**.style.text-transform: none
 direction: down
 vars: @"../vars/hackerrank.d2"
 classes: @"../../classes.d2"
@@ -5,18 +6,14 @@ classes: @"../../tags.d2"
 
 layers: {
   **.style.text-transform: none
-  0_base: {
-    _quality: {class: compiles}
-    links: {
-      hackerrank: {
-        label: Hackerrank Exercise
-        link: https://www.hackerrank.com/contests/software-engineer-prep-kit/challenges/place-n-cameras-no-conflict-blocked-grid/problem
-        class: _link
-      }
-    }
-  }
+
   1_raw: {
-    _quality: {class: compiles}
+    _markdown: {
+      class: [_pair_link]
+      label: ./canPlaceSecurityCameras.md
+      link: ./canPlaceSecurityCameras.md
+    }
+    _quality: {class: [compiles]}
     raw: |py
       def canPlaceSecurityCameras(N, grid):
           cols=set()
