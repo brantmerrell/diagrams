@@ -1,0 +1,85 @@
+**.style.text-transform: none
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-id: 100
+    dark-theme-id: 201
+  }
+}
+classes: @"../../classes.d2"
+classes: @"../../tags.d2"
+
+steps: {
+  overload: {
+    direction: right
+    _markdown: {
+      class: [_pair_link]
+      label: ./business-model.md
+      link: ./business-model.md
+    }
+    person: {
+      label: user
+      shape: person
+    }
+    agent: {
+      label: AI
+      note: |md
+        * Summary block of text
+        * Summary block of text
+        * Summary block of text
+        * ...
+        * ...
+        * ...
+      |
+    }
+    internet: {
+      label: internet
+      note: |md
+        * trivia
+        * trivia
+        * nonsense
+        * fact
+        * trivia
+        * propaganda
+        * insight
+        * trivia
+        * misinformation
+        * nonsense
+        * angry forum
+        * blog post
+        * documentation
+        * news
+        * ...
+      |
+    }
+    person -- agent
+    agent -- internet
+  }
+  environment: {
+    direction: right
+    internet: null
+    diagrams: {
+      label: Diagrams
+      note: |md
+        * A causes B
+        * A correlates to C
+        * ...
+      |
+    }
+    person -- diagrams
+    diagrams -- agent
+  }
+  forward: {
+    agent: null
+    diagrams.note: null
+    team: {
+      shape: person
+      style: {
+        multiple: true
+      }
+    }
+    team -> diagrams: {
+      label: view
+    }
+  }
+}

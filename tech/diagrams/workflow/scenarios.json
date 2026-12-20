@@ -1,0 +1,8 @@
+{
+  "scenarios": [
+    {
+      "name": "1_superuser",
+      "path": "/tech/diagrams/workflow/1_superuser.svg"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "scenarios": [
+    {
+      "name": "1_dev",
+      "path": "/tech/diagrams/setup/1_dev.svg"
+    },
+    {
+      "name": "2_pages",
+      "path": "/tech/diagrams/setup/2_pages.svg"
+    },
+    {
+      "name": "3_fallbacks",
+      "path": "/tech/diagrams/setup/3_fallbacks.svg"
+    },
+    {
+      "name": "4_heroku",
+      "path": "/tech/diagrams/setup/4_heroku.svg"
+    },
+    {
+      "name": "5_proxy_pattern",
+      "path": "/tech/diagrams/setup/5_proxy_pattern.svg"
+    }
+  ]
+}

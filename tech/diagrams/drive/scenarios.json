@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "name": "0_overview",
+      "path": "/tech/diagrams/drive/0_overview.svg"
+    },
+    {
+      "name": "1_sync",
+      "path": "/tech/diagrams/drive/1_sync.svg"
+    }
+  ]
+}

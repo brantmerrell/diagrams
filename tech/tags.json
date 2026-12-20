@@ -62,6 +62,19 @@
     "/tech/dev/zombie-processes.d2": [
       "compiles"
     ],
+    "/tech/diagrams/drive.d2": [
+      "compiles"
+    ],
+    "/tech/diagrams/setup.d2": [
+      "compiles",
+      "styled"
+    ],
+    "/tech/diagrams/tagging.d2": [
+      "styled"
+    ],
+    "/tech/diagrams/view.d2": [
+      "styled"
+    ],
     "/tech/exercises/pantrypal.d2": [
       "styled"
     ],
@@ -173,19 +186,6 @@
     ],
     "/tech/sd-notes/tools/vector_database.d2": [
       "compiles"
-    ],
-    "/tech/self/drive.d2": [
-      "compiles"
-    ],
-    "/tech/self/setup.d2": [
-      "compiles",
-      "styled"
-    ],
-    "/tech/self/tagging.d2": [
-      "styled"
-    ],
-    "/tech/self/view.d2": [
-      "styled"
     ]
   }
 }

@@ -1,0 +1,17 @@
+**.style.text-transform: none
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-id: 100
+    dark-theme-id: 201
+  }
+}
+
+_markdown: {
+  class: [_pair_link]
+  label: ./corpus-code.md
+  link: ./corpus-code.md
+}
+_corpus_code: {
+  label: Corpus Code
+}

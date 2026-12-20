@@ -1,0 +1,16 @@
+{
+  "scenarios": [
+    {
+      "name": "overload",
+      "path": "/tech/diagrams/business-model/overload.svg"
+    },
+    {
+      "name": "environment",
+      "path": "/tech/diagrams/business-model/environment.svg"
+    },
+    {
+      "name": "forward",
+      "path": "/tech/diagrams/business-model/forward.svg"
+    }
+  ]
+}

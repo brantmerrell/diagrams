@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "name": "1_tagging",
+      "path": "/tech/diagrams/tagging/1_tagging.svg"
+    },
+    {
+      "name": "2_filter",
+      "path": "/tech/diagrams/tagging/2_filter.svg"
+    }
+  ]
+}
