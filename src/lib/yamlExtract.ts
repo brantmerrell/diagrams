@@ -260,10 +260,11 @@ export function yamlPathToUrlSegment(diagramPath: string): string {
   return normalizeToCanonical(diagramPath).slice(1)
 }
 
-// Light/dark preference for a rendered diagram — lives in the URL path (see
-// splitLayerFromPathname), not a query param, for the same reason layer does:
-// a static host can't vary a social-preview image by query string, only by
-// path. useDiagramTheme.ts re-exports this as `DiagramTheme`.
+// Light/dark preference for a rendered diagram. The app keeps it in `?theme=`;
+// the `/light` and `/dark` path segments parsed below survive only because
+// the static social-preview pages are served there (a static host can't vary
+// a page by query string) — DiagramViewer rewrites them into the query on
+// load. useDiagramTheme.ts re-exports this as `DiagramTheme`.
 export type PathTheme = 'light' | 'dark'
 
 function isPathTheme(s: string): s is PathTheme {
@@ -275,10 +276,10 @@ function isPathTheme(s: string): s is PathTheme {
  * pathname, e.g. `/tech/foo.d2/1_pattern/dark` → `{ diagramPathname:
  * '/tech/foo.d2', pathLayer: '1_pattern', pathTheme: 'dark' }`. Either segment
  * may be absent (`/tech/foo.d2/dark` has a theme but no layer; `/tech/foo.d2`
- * has neither). This is the canonical, shareable way to address a specific
- * layer+theme (deploy.yml pre-renders a static preview page per diagram,
- * layer, and theme at these paths — a static host can only vary content by
- * path, not query string). Every consumer of `location.pathname` for
+ * has neither). The layer segment is canonical; the theme segment is legacy
+ * (deploy.yml pre-renders a static preview page per diagram, layer, and theme
+ * at these paths — a static host can only vary content by path, not query
+ * string — and DiagramViewer converts a theme segment to `?theme=` on load). Every consumer of `location.pathname` for
  * diagram-path purposes (lookup, "is this the current diagram" checks,
  * filename extraction) must strip these segments first, or a non-default
  * layer/theme breaks that check.

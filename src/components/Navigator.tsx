@@ -52,7 +52,6 @@ function pruneByTag(obj: YamlValue, matches: (p: string) => boolean): YamlValue 
 const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose }) => {
   const { yamlData, rawYaml, diagramStatus } = usePointersYaml()
   const [toastMessage, setToastMessage] = useState<string | null>(null)
-  const [isPanelCollapsed, setIsPanelCollapsed] = useState(false)
   const [filteredYamlData, setFilteredYamlData] = useState<YamlValue>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [copyLabel, setCopyLabel] = useState('⎘')
@@ -63,9 +62,24 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
+  // The pointers panel is hidden unless the URL asks for it with `?nav=1`, so a
+  // shared link opens on the diagram alone. The mobile drawer (onRequestClose)
+  // has its own open/close state and is never "collapsed". Like every other
+  // param, `nav` rides along through handleDiagramClick's searchParams copy.
+  const isPanelCollapsed = !onRequestClose && searchParams.get('nav') !== '1'
+  const setIsPanelCollapsed = useCallback((collapsed: boolean | ((prev: boolean) => boolean)) => {
+    setSearchParams(prev => {
+      const wasCollapsed = prev.get('nav') !== '1'
+      const next = typeof collapsed === 'function' ? collapsed(wasCollapsed) : collapsed
+      const p = new URLSearchParams(prev)
+      if (next) p.delete('nav')
+      else p.set('nav', '1')
+      return p
+    }, { replace: true })
+  }, [setSearchParams])
   // Strip any trailing /<layer> path segment before treating the pathname as
   // a diagram path — see splitLayerFromPathname for why that segment exists.
-  const { diagramPathname, pathTheme } = splitLayerFromPathname(location.pathname)
+  const { diagramPathname } = splitLayerFromPathname(location.pathname)
 
   // ── yamlView URL param ────────────────────────────────────────────────────
 
@@ -169,9 +183,9 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
     setToastMessage(null)
 
     const bareTargetPath = `/${yamlPathToUrlSegment(diagramPath)}`
-    // Theme is a personal display preference, not diagram-specific — carry it
-    // forward instead of losing it and waiting on the self-stamp round-trip.
-    const targetPath = `${bareTargetPath}${pathTheme ? `/${pathTheme}` : ''}`
+    // Theme (`?theme=`) is a personal display preference, not diagram-specific;
+    // it rides along in searchParams below.
+    const targetPath = bareTargetPath
     const currentDiagramParent = searchParams.get('diagramParent') || undefined
     if (diagramPathname === bareTargetPath && parentPath === currentDiagramParent) {
       // In drawer mode, tapping the current diagram just closes the drawer to show it
@@ -197,7 +211,7 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
     // may not be visible yet and needs to be scrolled into view
     navigate({ pathname: targetPath, search: params.toString() })
     onRequestClose?.()
-  }, [diagramPathname, pathTheme, searchParams, navigate, onRequestClose])
+  }, [diagramPathname, searchParams, navigate, onRequestClose])
 
   // While the search input is focused, up/down pick a result and Enter opens it —
   // instead of the global j/k/g/G handler below, which bails on focused inputs.

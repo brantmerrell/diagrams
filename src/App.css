@@ -814,6 +814,19 @@
 .md-content ol { padding-left: 1.5em; }
 .md-content li + li { margin-top: 0.25em; }
 
+.md-content table {
+  border-collapse: collapse;
+}
+.md-content th,
+.md-content td {
+  border: 1px solid #3a3a4a;
+  padding: 0.4em 0.8em;
+  text-align: left;
+}
+.md-content th {
+  background: #1a1a2e;
+}
+
 .md-content a { color: #82aaff; }
 .md-content :not(pre) > code {
   background: rgba(255, 255, 255, 0.08);

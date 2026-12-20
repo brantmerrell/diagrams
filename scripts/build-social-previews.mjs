@@ -9,8 +9,9 @@
 // string, only by path — so a diagram+layer+theme combination is only
 // previewable if it has its own real file at its own path. See
 // splitLayerFromPathname in src/lib/yamlExtract.ts for the matching path
-// scheme the app itself reads (`/tech/foo.d2/1_pattern/dark`) — theme lives
-// there rather than in `?theme=` for exactly this reason.
+// scheme (`/tech/foo.d2/1_pattern/dark`). The app itself keeps theme in
+// `?theme=`; on loading one of these pages it rewrites the theme segment into
+// the query, so these paths only need to serve crawlers and old links.
 //
 // For every diagram this renders one PNG per layer per theme via the d2 CLI
 // (needs Chromium — see the `echo y |` warm-up in the "Compile d2 files to

@@ -77,7 +77,8 @@ const DiagramViewer: React.FC = () => {
   const { diagramPathname, pathLayer, pathTheme } = splitLayerFromPathname(location.pathname)
   const [content, setContent] = useState<DiagramContent>({})
   const [loading, setLoading] = useState(true)
-  const [isYamlCollapsed, setIsYamlCollapsed] = useState(false)
+  // Mirrors Navigator's own rule (hidden unless ?nav=1) so the first paint has no 25% flash
+  const [isYamlCollapsed, setIsYamlCollapsed] = useState(() => searchParams.get('nav') !== '1')
   const isMobile = useIsMobile()
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
 
@@ -119,45 +120,56 @@ const DiagramViewer: React.FC = () => {
     if (next.parent) params.set('diagramParent', next.parent)
     else params.delete('diagramParent')
     params.delete('layer')
-    // Theme is a personal display preference, not diagram-specific — carry it
-    // forward to the new diagram (which starts at its own default layer, so
-    // no layer segment here).
+    // Theme (`?theme=`) is a personal display preference, not diagram-specific —
+    // it's carried forward in params. The new diagram starts at its own default
+    // layer, so no layer segment here.
     navigate({
-      pathname: `/${yamlPathToUrlSegment(next.path)}${pathTheme ? `/${pathTheme}` : ''}`,
+      pathname: `/${yamlPathToUrlSegment(next.path)}`,
       search: params.toString(),
     })
-  }, [navigable, diagramPathname, pathTheme, searchParams, navigate])
+  }, [navigable, diagramPathname, searchParams, navigate])
 
   const initialLayerName = pathLayer ?? (searchParams.get('layer') || undefined)
 
-  // Falls back to the legacy `?theme=` query param (pre-path-segment links)
-  // the same way initialLayerName falls back to `?layer=` — left in query
-  // form until the next toggle converts it, same lazy-migration policy as layer.
-  const legacyTheme = searchParams.get('theme')
+  // Theme lives in `?theme=`. A `/light` or `/dark` path segment is the older
+  // form — still what the pre-rendered social-preview pages are served at — so
+  // it's read as a fallback and rewritten into the query by the effect below.
+  const queryTheme = searchParams.get('theme')
   const initialTheme: DiagramTheme | undefined =
-    pathTheme ?? (legacyTheme === 'light' || legacyTheme === 'dark' ? legacyTheme : undefined)
+    queryTheme === 'light' || queryTheme === 'dark' ? queryTheme : pathTheme
+
+  // Convert a legacy `/<theme>` path segment into `?theme=`, keeping the layer
+  // segment. Replace, so Back doesn't bounce into the old URL and redirect again.
+  useEffect(() => {
+    if (!pathTheme) return
+    const params = new URLSearchParams(searchParams)
+    if (!(params.get('theme') === 'light' || params.get('theme') === 'dark')) params.set('theme', pathTheme)
+    navigate({
+      pathname: `${diagramPathname}${pathLayer ? `/${pathLayer}` : ''}`,
+      search: params.toString(),
+    }, { replace: true })
+  }, [pathTheme, diagramPathname, pathLayer, searchParams, navigate])
 
   // Writes the layer as a path segment (the canonical, shareable form) and
   // drops any stale `?layer=` so a diagram opened via an old-style link
   // converts over on the first layer change instead of carrying both forms.
-  // The current theme segment (if any) is preserved after the new layer.
+  // `?theme=` stays in the query and is preserved as-is.
   const handleLayerChange = useCallback((name: string) => {
     const params = new URLSearchParams(searchParams)
     params.delete('layer')
     navigate({
-      pathname: `${diagramPathname}/${name}${pathTheme ? `/${pathTheme}` : ''}`,
+      pathname: `${diagramPathname}/${name}`,
       search: params.toString(),
     }, { replace: true })
-  }, [navigate, diagramPathname, pathTheme, searchParams])
+  }, [navigate, diagramPathname, searchParams])
 
-  // Writes theme as a path segment after any layer segment, and drops any
-  // stale `?theme=` — see splitLayerFromPathname and useDiagramTheme for why
-  // theme lives in the path rather than a query param.
+  // Writes theme to `?theme=`. The layer stays a path segment; any legacy
+  // theme path segment is dropped.
   const handleThemeChange = useCallback((theme: DiagramTheme) => {
     const params = new URLSearchParams(searchParams)
-    params.delete('theme')
+    params.set('theme', theme)
     navigate({
-      pathname: `${diagramPathname}${pathLayer ? `/${pathLayer}` : ''}/${theme}`,
+      pathname: `${diagramPathname}${pathLayer ? `/${pathLayer}` : ''}`,
       search: params.toString(),
     }, { replace: true })
   }, [navigate, diagramPathname, pathLayer, searchParams])
@@ -174,7 +186,7 @@ const DiagramViewer: React.FC = () => {
           const data = yaml.load(text) as YamlValue
           const firstPath = findFirstDiagramPath(data)
           const urlPath = firstPath ? yamlPathToUrlSegment(firstPath) : null
-          if (urlPath) navigate(`/${urlPath}`, { replace: true })
+          if (urlPath) navigate({ pathname: `/${urlPath}`, search: location.search }, { replace: true })
           else setLoading(false)
         })
         .catch((err) => { if (err?.name !== 'AbortError') setLoading(false) })

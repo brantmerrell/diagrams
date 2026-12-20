@@ -1,7 +1,13 @@
 ---
 about:
   - ./about.md
+  - ./tech/diagrams/business-model.md
+focus:
+  - ./tech/corpus-code/business-model.md
+  - ./tech/diagrams/business-model.d2
+chess:
   - ./chess_windmill.md
+  - ./chessboard.md
 stories:
   - ./stories/mahabharat/lineage.d2
   - ./stories/mahabharat/lineage.md
@@ -78,37 +84,37 @@ jbm.eco:
       repository: https://github.com/brantmerrell/diagrams
       description: this viewer, described by itself
     setup:
-      - ./tech/self/setup.d2
-      - ./tech/self/setup.md
+      - ./tech/diagrams/setup.d2
+      - ./tech/diagrams/setup.md
     index.html:
     src/:
       components/:
         D2Panel.tsx:
-          - ./tech/self/view.d2
-          - ./tech/self/view.md
+          - ./tech/diagrams/view.d2
+          - ./tech/diagrams/view.md
         Navigator.tsx:
-          - ./tech/self/view.d2
-          - ./tech/self/view.md
-          - ./tech/self/tagging.d2
-          - ./tech/self/tagging.md
+          - ./tech/diagrams/view.d2
+          - ./tech/diagrams/view.md
+          - ./tech/diagrams/tagging.d2
+          - ./tech/diagrams/tagging.md
     scripts/:
       dev.sh:
-        - ./tech/self/drive.d2
-        - ./tech/self/drive.md
+        - ./tech/diagrams/drive.d2
+        - ./tech/diagrams/drive.md
       lib/:
         tags.mjs:
-          - ./tech/self/tagging.d2
-          - ./tech/self/tagging.md
-          - ./tech/self/drive.d2
-          - ./tech/self/drive.md
+          - ./tech/diagrams/tagging.d2
+          - ./tech/diagrams/tagging.md
+          - ./tech/diagrams/drive.d2
+          - ./tech/diagrams/drive.md
       private-mounts/:
-        - ./tech/self/drive.d2
-        - ./tech/self/drive.md
+        - ./tech/diagrams/drive.d2
+        - ./tech/diagrams/drive.md
     server.js:
-      - ./tech/self/view.d2
-      - ./tech/self/view.md
-      - ./tech/self/tagging.d2
-      - ./tech/self/tagging.md
+      - ./tech/diagrams/view.d2
+      - ./tech/diagrams/view.md
+      - ./tech/diagrams/tagging.d2
+      - ./tech/diagrams/tagging.md
   chess.jbm.eco:
     details:
       - ./tech/my-chess/vision.md

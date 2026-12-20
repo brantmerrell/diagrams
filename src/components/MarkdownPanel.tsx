@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo, useCallback } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
+import { useSearchParams, useLocation } from 'react-router-dom'
 import { marked, type Token, type Tokens } from 'marked'
 import CodeView from './CodeView'
 import { useDiagramTheme, DiagramTheme } from '../hooks/useDiagramTheme'
@@ -19,7 +19,24 @@ type Segment =
   | { kind: 'html'; html: string }
   | { kind: 'd2'; code: string }
 
+// marked stopped emitting heading ids in v5, so `[x](#x)` links (tables of
+// contents) have nothing to land on. Give each heading a GitHub-style slug;
+// duplicates get -1, -2 … like GitHub does. `seenSlugs` resets per page.
+let seenSlugs = new Map<string, number>()
+marked.use({
+  renderer: {
+    heading({ tokens, depth, text }) {
+      const base = text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-')
+      const n = seenSlugs.get(base) ?? 0
+      seenSlugs.set(base, n + 1)
+      const id = n === 0 ? base : `${base}-${n}`
+      return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`
+    },
+  },
+})
+
 function splitMarkdown(src: string, baseDir: string): Segment[] {
+  seenSlugs = new Map()
   const tokens = marked.lexer(src)
   const segments: Segment[] = []
   let pending: Token[] = []
@@ -139,6 +156,8 @@ const MarkdownPanel: React.FC<MarkdownPanelProps> = ({ mdPath, initialTheme, onT
   const { theme, toggleTheme } = useDiagramTheme(initialTheme, onThemeChange)
   const [searchParams, setSearchParams] = useSearchParams()
   const showCode = searchParams.get('view') === 'code'
+  const { hash } = useLocation()
+  const panelRef = useRef<HTMLDivElement>(null)
   const serverPath = mdPath.slice(1)
   const baseDir = diagramDirOf(mdPath)
 
@@ -169,6 +188,18 @@ const MarkdownPanel: React.FC<MarkdownPanelProps> = ({ mdPath, initialTheme, onT
 
   const segments = useMemo(() => (source === null ? [] : splitMarkdown(source, baseDir)), [source, baseDir])
 
+  // The scroller is .md-panel, not the window, so the browser doesn't restore
+  // scroll on back/forward. Follow the URL hash ourselves: scroll to the
+  // heading when there is one, back to the top when it's gone. Keyed on
+  // `loaded`, not `source`, so live-reload re-renders don't yank the scroll.
+  const loaded = source !== null
+  useEffect(() => {
+    if (!loaded) return
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+    if (target) target.scrollIntoView()
+    else panelRef.current?.scrollTo({ top: 0 })
+  }, [hash, loaded, showCode])
+
   const toggleCode = useCallback(() => {
     setSearchParams(prev => {
       const p = new URLSearchParams(prev)
@@ -182,7 +213,7 @@ const MarkdownPanel: React.FC<MarkdownPanelProps> = ({ mdPath, initialTheme, onT
   if (source === null) return <div className="diagram-panel"><div className="loading">Loading…</div></div>
 
   return (
-    <div className="diagram-panel md-panel" data-diagram-theme={theme}>
+    <div ref={panelRef} className="diagram-panel md-panel" data-diagram-theme={theme}>
       {showCode ? (
         <CodeView code={source} />
       ) : (

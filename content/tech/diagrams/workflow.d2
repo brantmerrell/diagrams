@@ -1,0 +1,56 @@
+**.style.text-transform: none
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-id: 100
+    dark-theme-id: 201
+  }
+}
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_superuser: {
+    direction: right
+    _markdown: {
+      class: [_pair_link]
+      label: ./workflow.md
+      link: ./workflow.md
+    }
+    developer: {
+      label: Developer
+    }
+    tasks: {
+      shape: queue
+    }
+    browser: {
+      viewer: {
+        label: Viewer\n rendered content
+      }
+    }
+    editor: {
+      agent: {
+        icon: ../../icons/ai.jpg
+        shape: image
+      }
+      content: {
+        label: Core\n Content
+      }
+      agent -> content: {
+        label: 1b) write
+      }
+    }
+    tasks <- editor.agent: {
+      label: 1a) query\n 3a) perform
+    }
+    developer -- browser.viewer: {
+      label: 2a) inspect
+    }
+    developer -- editor.content: {
+      label: 2b) edit
+    }
+    editor.content -- browser.viewer: {
+      label: render
+    }
+  }
+}
