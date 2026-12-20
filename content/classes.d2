@@ -1,0 +1,246 @@
+**.style.text-transform: none
+_link: {
+  height: 35
+}
+_pair_link: {
+  height: 35
+  near: top-left
+  style: {
+    stroke: Blue
+    font-color: Blue
+    fill: Black
+  }
+}
+to_add: {
+  style: {
+    stroke-width: 3
+  }
+}
+to_remove: {
+  style: {
+    stroke-width: 3
+    stroke: DarkRed
+  }
+}
+unchanged: {
+  style: {
+    stroke-width: 3
+  }
+}
+future: {
+  # how is this different from to_add?
+  style: {
+    stroke-width: 3
+    stroke-dash: 3
+    fill: gray
+  }
+}
+obj_proc: {
+  style: {
+    font-size: 16
+  }
+}
+# TODO: give all classes except invis and dim a font-size above 25
+cond: {
+  shape: diamond
+}
+bookmark: {
+  # label: 🔖
+  style: {
+    font-color: Crimson
+    font-size: 30
+    stroke-width: 4
+    stroke-width: 7
+    stroke: Crimson
+  }
+}
+invis: {
+  style: {
+    stroke-width: 0
+    font-size: 8
+  }
+}
+dim: {
+  style: {
+    stroke: gray
+    font-size: 16
+    fill: gray
+  }
+}
+ndx: {
+  shape: step
+}
+edge_down: {
+  shape: oval
+  label: ↓
+  width: 25
+  height: 35
+}
+positive: {
+  shape: oval
+}
+negative: {
+  shape: oval
+}
+iter: {
+  width: 800
+  height: 50
+}
+op: {
+  shape: parallelogram
+}
+scalar: {
+  # is this used anywhere other than in legend?
+  style: {
+    stroke-dash: 4
+    stroke-width: 3
+  }
+}
+data: {
+  # is this used anywhere other than in legend?
+  style: {
+    stroke-dash: 3
+    stroke-width: 3
+  }
+}
+iter_step: {
+  shape: circle
+  style: {
+    opacity: 1
+    font-size: 22
+  }
+}
+generic_node: {
+  # not a well-named class; a placeholder for plain value/state nodes with no other class
+  style: {
+    font-size: 26
+  }
+}
+generic_edge: {
+  # not a well-named class; a placeholder for plain sequencing edges with no other class
+  style: {
+    font-size: 20
+  }
+}
+gate_and: {
+  shape: image
+  icon: ./icons/gate_and.svg
+}
+gate_or: {
+  shape: image
+  icon: ./icons/gate_or.svg
+}
+gate_nand: {
+  shape: image
+  icon: ./icons/gate_nand.svg
+}
+gate_nor: {
+  shape: image
+  icon: ./icons/gate_nor.svg
+}
+gate_xor: {
+  shape: image
+  icon: ./icons/gate_xor.svg
+}
+gate_xnor: {
+  shape: image
+  icon: ./icons/gate_xnor.svg
+}
+gate_not: {
+  shape: image
+  icon: ./icons/gate_not.svg
+}
+obj_socket: {
+  # too specific; consolidate into _obj
+  style: {
+    font-size: 32
+  }
+}
+obj_port: {
+  # too specific; consolidate into _obj
+  style: {
+    font-size: 30
+  }
+}
+edge_own: {
+  label: 𐑽 # Savian Letter Ear (listens)
+  style: {
+    stroke-width: 2
+    stroke-dash: 2
+  }
+}
+edge_call: {
+  label: ☎ # calls
+  style: {
+    stroke-dash: 4
+  }
+}
+edge_forward: {
+  label: → # forwards
+  style: {
+    stroke-dash: 5
+    stroke-width: 2
+  }
+}
+debug: {
+  style: {
+    font-size: 32
+    stroke-width: 5
+  }
+}
+notes: {
+  shape: page
+  style: {
+    font-size: 8
+    font-color: Crimson
+    # TODO: switch all instances to "note"
+  }
+}
+note: {
+  shape: page
+  style: {
+    font-size: 24
+  }
+}
+obj_client: {
+  shape: c4-person
+  label: client
+  style: {
+    font-size: 26
+  }
+  # all instances can switch to generic_node
+}
+obj_db: {
+  shape: cylinder
+  style: {
+    font-size: 26
+  }
+}
+obj_lb: {
+  shape: hexagon
+  icon: https://icons.terrastruct.com/gcp%2FProducts%20and%20services%2FNetworking%2FCloud%20Load%20Balancing.svg
+  style: {
+    font-size: 26
+  }
+  # all instances can switch to generic_node
+}
+"multiple": {
+  style: {
+    multiple: true
+  }
+}
+obj_queue: {
+  shape: queue
+  style: {
+    font-size: 26
+  }
+}
+user: {
+  shape: c4-person
+  style: {
+    font-size: 32
+  }
+}
+_class: {
+  shape: class
+}

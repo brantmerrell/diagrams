@@ -41,11 +41,11 @@ function collectMdPaths(node, out = new Set()) {
   return out
 }
 
-const pointers = yaml.load(fs.readFileSync(path.join(root, 'pointers.yaml'), 'utf-8'))
+const pointers = yaml.load(fs.readFileSync(path.join(root, 'content', 'pointers.yaml'), 'utf-8'))
 const failed = []
 
 for (const rel of collectMdPaths(pointers)) {
-  const src = path.join(root, rel)
+  const src = path.join(root, 'content', rel)
   if (!fs.existsSync(src)) {
     console.warn(`skip ${rel}: listed in pointers.yaml but not on disk`)
     continue

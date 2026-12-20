@@ -1,0 +1,268 @@
+**.style.text-transform: none
+direction: right
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  1_vector_database: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./vector_database.md
+      link: ./vector_database.md
+    }
+    _quality: {class: [compiles]}
+    # Vector Database Core Flow
+    vector_db_flow: {
+      class: [generic_node]
+      label: Vector Database Data Flow
+      # Input Processing
+      raw_document: {
+        class: [generic_node]
+        label: Raw Document\n"The cat sat on the mat"
+      }
+      text_chunker: {
+        class: [generic_node]
+        label: Text Chunker\n(split into segments)
+      }
+      embedding_model: {
+        class: [generic_node]
+        label: Embedding Model\n(BERT/OpenAI)
+      }
+      vector_output: {
+        class: [generic_node]
+        label: Vector\n\[0.2, -0.1, 0.8, ...\]\n768 dimensions
+      }
+      # Storage System
+      vector_index: {
+        class: [obj_db]
+        label: Vector Index\n(HNSW/IVF)
+        style: {
+          fill: lightgreen
+          font-color: black
+        }
+      }
+      metadata_db: {
+        class: [obj_db]
+        label: Metadata DB\n(doc_id, source, tags)
+      }
+      # Query Processing
+      user_query: {
+        class: [generic_node]
+        shape: person
+        label: User Query\n"Find similar documents"
+      }
+      query_embedder: {
+        class: [generic_node]
+        label: Query Embedder\n(same model)
+      }
+      query_vector: {
+        class: [generic_node]
+        label: Query Vector\n\[0.1, -0.2, 0.9, ...\]
+      }
+      similarity_search: {
+        class: [generic_node]
+        label: Similarity Search\n(cosine distance)
+      }
+      result_ranker: {
+        class: [generic_node]
+        label: Result Ranker\n(top-k results)
+      }
+      search_results: {
+        class: [generic_node]
+        label: Similar Documents\n+ similarity scores
+        style: {
+          multiple: true
+        }
+      }
+      # Data Flow - Indexing
+      raw_document -> text_chunker: {
+        class: [generic_edge]
+      }
+      text_chunker -> embedding_model: {
+        class: [generic_edge]
+      }
+      embedding_model -> vector_output: {
+        class: [generic_edge]
+      }
+      vector_output -> vector_index: {
+        class: [generic_edge]
+        label: store vector
+      }
+      text_chunker -> metadata_db: {
+        class: [generic_edge]
+        label: store metadata
+      }
+      # Data Flow - Querying
+      user_query -> query_embedder: {
+        class: [generic_edge]
+      }
+      query_embedder -> query_vector: {
+        class: [generic_edge]
+      }
+      query_vector -> similarity_search: {
+        class: [generic_edge]
+      }
+      similarity_search -> vector_index: {
+        class: [generic_edge]
+        label: search nearest neighbors
+      }
+      vector_index -> similarity_search: {
+        class: [generic_edge]
+        label: candidate vectors
+      }
+      similarity_search -> result_ranker: {
+        class: [generic_edge]
+      }
+      metadata_db -> result_ranker: {
+        class: [generic_edge]
+        label: enrich with metadata
+      }
+      result_ranker -> search_results: {
+        class: [generic_edge]
+      }
+    }
+    # Index Structure Detail
+    index_detail: {
+      class: [generic_node]
+      label: HNSW Index Structure
+      query_point: {
+        class: [generic_node]
+        shape: oval
+        label: Query
+        style: {
+          fill: red
+          font-color: white
+        }
+      }
+      entry_point: {
+        class: [generic_node]
+        shape: oval
+        label: Entry
+      }
+      layer1_nodes: {
+        class: [generic_node]
+        node_a: {
+          class: [generic_node]
+          shape: oval
+          label: A
+        }
+        node_b: {
+          class: [generic_node]
+          shape: oval
+          label: B
+        }
+        label: Layer1 Nodes
+      }
+      layer0_nodes: {
+        class: [generic_node]
+        node_c: {
+          class: [generic_node]
+          shape: oval
+          label: C
+        }
+        node_d: {
+          class: [generic_node]
+          shape: oval
+          label: D
+        }
+        node_e: {
+          class: [generic_node]
+          shape: oval
+          label: E
+        }
+        node_f: {
+          class: [generic_node]
+          shape: oval
+          label: F
+        }
+        label: Layer0 Nodes
+      }
+      # Search path through HNSW
+      query_point -> entry_point: {
+        class: [generic_edge]
+        label: 1. start
+      }
+      entry_point -> layer1_nodes.node_a: {
+        class: [generic_edge]
+        label: 2. descend
+      }
+      layer1_nodes.node_a -> layer1_nodes.node_b: {
+        class: [generic_edge]
+        label: 3. greedy search
+      }
+      layer1_nodes.node_b -> layer0_nodes.node_c: {
+        class: [generic_edge]
+        label: 4. descend
+      }
+      layer0_nodes.node_c -> layer0_nodes.node_d: {
+        class: [generic_edge]
+        label: 5. refine
+      }
+      layer0_nodes.node_d -> layer0_nodes.node_e: {
+        class: [generic_edge]
+        label: 6. find neighbors
+      }
+      # Connections within layers
+      layer1_nodes.node_a -> layer1_nodes.node_b: {
+        class: [generic_edge]
+      }
+      layer0_nodes.node_c -> layer0_nodes.node_d: {
+        class: [generic_edge]
+      }
+      layer0_nodes.node_d -> layer0_nodes.node_e: {
+        class: [generic_edge]
+      }
+      layer0_nodes.node_e -> layer0_nodes.node_f: {
+        class: [generic_edge]
+      }
+      layer0_nodes.node_c -> layer0_nodes.node_f: {
+        class: [generic_edge]
+      }
+    }
+    # Performance Comparison
+    performance_flow: {
+      class: [generic_node]
+      label: Search Performance
+      large_dataset: {
+        class: [obj_db]
+        label: 1M Vectors
+        style: {
+          multiple: true
+        }
+      }
+      search_method: {
+        class: [cond]
+        label: Search Method?
+      }
+      brute_force: {
+        class: [negative]
+        label: Brute Force\nO(n) - 1 second
+      }
+      ann_search: {
+        class: [positive]
+        label: ANN Search\nO(log n) - 10ms
+      }
+      large_dataset -> search_method: {
+        class: [generic_edge]
+      }
+      search_method -> brute_force: {
+        class: [generic_edge]
+        label: exact
+      }
+      search_method -> ann_search: {
+        class: [generic_edge]
+        label: approximate
+      }
+    }
+    # Connect main flow to details
+    vector_db_flow.similarity_search -> index_detail.query_point: {
+      class: [generic_edge]
+      label: uses HNSW
+    }
+    vector_db_flow.vector_index -> performance_flow.large_dataset: {
+      class: [generic_edge]
+      label: scales to
+    }
+  }
+}

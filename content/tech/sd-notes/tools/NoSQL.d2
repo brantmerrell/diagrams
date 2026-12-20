@@ -1,0 +1,138 @@
+**.style.text-transform: none
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  **.style.text-transform: none
+
+  1_nosql_comparison: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./NoSQL.md
+      link: ./NoSQL.md
+    }
+    _quality: {class: [compiles]}
+
+    grid-rows: 2
+    grid-columns: 2
+    label: NoSQL Database Types
+    key_value: {
+      label: "Key-Value Store [1][2]"
+      class: [obj_db]
+      kv_store: {
+        class: [generic_node]
+        shape: sql_table
+        key: {
+          class: [generic_node]
+          label: string
+          constraint: primary_key
+        }
+        value: {
+          class: [generic_node]
+          label: blob
+        }
+        ttl: {
+          class: [generic_node]
+          label: int
+        }
+        label: Kv Store
+      }
+    }
+    document: {
+      label: "Document Store [3][4]"
+      class: [obj_db]
+      documents: {
+        class: [generic_node]
+        shape: sql_table
+        _id: objectid {constraint: primary_key}
+        name: {
+          class: [generic_node]
+          label: string
+        }
+        address: {
+          class: [generic_node]
+          label: document
+        }
+        tags: {
+          class: [generic_node]
+          label: array
+        }
+        label: Documents
+      }
+    }
+    wide_column: {
+      label: "Wide Column Store [5][6]"
+      class: [obj_db]
+      column_family: {
+        class: [generic_node]
+        shape: sql_table
+        row_key: {
+          class: [generic_node]
+          label: string
+          constraint: primary_key
+        }
+        col1: {
+          class: [generic_node]
+          label: Column<Name, Value, Timestamp>
+        }
+        col2: {
+          class: [generic_node]
+          label: Column<Name, Value, Timestamp>
+        }
+        colN: {
+          class: [generic_node]
+          label: Column<Name, Value, Timestamp>
+        }
+        label: Column Family
+      }
+    }
+    graph: {
+      label: "Graph Database [7][8]"
+      class: [obj_db]
+      nodes: {
+        class: [generic_node]
+        shape: sql_table
+        id: {
+          class: [generic_node]
+          label: uuid
+          constraint: primary_key
+        }
+        label: string
+        properties: {
+          class: [generic_node]
+          label: json
+        }
+      }
+      edges: {
+        class: [generic_node]
+        shape: sql_table
+        src: {
+          class: [generic_node]
+          label: uuid
+          constraint: foreign_key
+        }
+        dst: {
+          class: [generic_node]
+          label: uuid
+          constraint: foreign_key
+        }
+        type: {
+          class: [generic_node]
+          label: string
+        }
+        properties: {
+          class: [generic_node]
+          label: json
+        }
+        label: Edges
+      }
+      edges.src -> nodes.id: {
+        class: [generic_edge]
+      }
+      edges.dst -> nodes.id: {
+        class: [generic_edge]
+      }
+    }
+  }
+}

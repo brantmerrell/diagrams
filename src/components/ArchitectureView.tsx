@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useId, useCallback } from 'react'
+import { useState, useEffect, useRef, useId, useCallback, useMemo } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import mermaid from 'mermaid'
 import { generateMermaid, flattenNodes, buildMmdToNodeIdMap } from '../lib/mermaidGenerator'
@@ -165,8 +165,9 @@ const RenderPanel: React.FC<RenderPanelProps> = ({ source, viewId, onNodeClick }
 
   // Keep the global callback in sync so Mermaid's click directive also works.
   useEffect(() => {
-    ;(window as any).archNodeClick = (nodeId: string) => onNodeClickRef.current(nodeId)
-    return () => { delete (window as any).archNodeClick }
+    const w = window as unknown as { archNodeClick?: (nodeId: string) => void }
+    w.archNodeClick = (nodeId: string) => onNodeClickRef.current(nodeId)
+    return () => { delete w.archNodeClick }
   }, [])
 
   useEffect(() => {
@@ -202,7 +203,7 @@ const RenderPanel: React.FC<RenderPanelProps> = ({ source, viewId, onNodeClick }
       setError(e instanceof Error ? e.message : String(e))
       setRendering(false)
     })
-  }, [source])
+  }, [source, uid])
 
   if (error) {
     return (
@@ -257,8 +258,14 @@ const ArchitectureView: React.FC = () => {
   const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null)
 
   // Flat node map + mmd→nodeId reverse map, rebuilt when data loads
-  const flatNodeMap = data ? flattenNodes(data.nodes) : new Map<string, ArchNode>()
-  const mmdToNodeId = data ? buildMmdToNodeIdMap(flatNodeMap) : new Map<string, string>()
+  const flatNodeMap = useMemo(
+    () => (data ? flattenNodes(data.nodes) : new Map<string, ArchNode>()),
+    [data],
+  )
+  const mmdToNodeId = useMemo(
+    () => (data ? buildMmdToNodeIdMap(flatNodeMap) : new Map<string, string>()),
+    [data, flatNodeMap],
+  )
 
   // Derive active view from URL; fall back to first view
   const activeViewId = (() => {
@@ -272,7 +279,7 @@ const ArchitectureView: React.FC = () => {
     if (!data || urlViewId) return
     const first = Object.keys(data.views)[0]
     if (first) navigate(`/arch/${first}`, { replace: true })
-  }, [data, urlViewId])
+  }, [data, urlViewId, navigate])
 
   // Navigate when a sidebar item is clicked
   const handleSelectView = useCallback((id: string) => {

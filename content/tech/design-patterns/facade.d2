@@ -1,0 +1,63 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_pattern: {
+    _quality: {class: [styled]}
+    _markdown: {
+      class: [_pair_link]
+      label: ./facade.md
+      link: ./facade.md
+    }
+    client: {
+      label: "Client"
+      class: [obj_client]
+    }
+    facade: "ComputerFacade" {
+      class: [generic_node]
+      start: "start()" {
+        class: [generic_node]
+      }
+    }
+    cpu: "CPU" {
+      class: [generic_node]
+      freeze: "freeze()" {
+        class: [generic_node]
+      }
+      execute: "execute()" {
+        class: [generic_node]
+      }
+    }
+    memory: "Memory" {
+      class: [generic_node]
+      load: "load(data)" {
+        class: [generic_node]
+      }
+    }
+    hd: "HardDrive" {
+      class: [generic_node]
+      read: "read()" {
+        class: [generic_node]
+      }
+    }
+    client -> facade.start: {
+      label: "calls"
+      class: [generic_edge]
+    }
+    facade.start -> cpu.freeze: {
+      class: [generic_edge]
+    }
+    facade.start -> hd.read: {
+      class: [generic_edge]
+    }
+    hd.read -> memory.load: {
+      label: "boot data"
+      class: [generic_edge]
+    }
+    facade.start -> cpu.execute: {
+      class: [generic_edge]
+    }
+  }
+}

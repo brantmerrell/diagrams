@@ -1,0 +1,107 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+_markdown: {
+  class: [_pair_link]
+  label: ./auth.md
+  link: ./auth.md
+}
+_quality: {class: [styled]}
+seq_auth: {
+  class: [generic_node]
+  shape: sequence_diagram
+  inbox: {
+    class: [generic_node]
+    label: "email inbox"
+  }
+  browser: {
+    class: [generic_node]
+    label: Browser
+  }
+  Router: {
+    label: BrowserRouter
+    class: [generic_node]
+  }
+  Auth: {
+    class: [generic_node]
+    label: Auth
+  }
+  api_auth: {
+    label: /auth
+    class: [generic_node]
+  }
+  db: {
+    label: PostgreSQL
+    class: [generic_node]
+    icon: ../../icons/postgresql.svg
+    shape: image
+  }
+  ses: {
+    label: "AWS SES"
+    class: [generic_node]
+    icon: ../../icons/aws_ses.svg
+    shape: image
+  }
+  Router -> Auth: {
+    class: [generic_edge]
+    label: route /auth
+  }
+  browser -> Auth: {
+    class: [generic_edge]
+    label: submit email
+  }
+  Auth -> api_auth: {
+    class: [generic_edge]
+    label: POST /auth/request
+  }
+  api_auth -> db: {
+    label: upsert user
+    class: [generic_node]
+  }
+  api_auth -> db: {
+    label: "insert magic_link (token, expires_at)"
+    class: [generic_node]
+  }
+  api_auth -> ses: {
+    label: send email
+    class: [generic_node]
+  }
+  api_auth -> Auth: {
+    label: check your email
+    class: [generic_node]
+  }
+  ses -> inbox: {
+    label: magic link email
+    class: [generic_node]
+  }
+  inbox -> browser: {
+    class: [generic_edge]
+    label: click link
+  }
+  browser -> Router: {
+    class: [generic_edge]
+    label: "navigate /auth?token="
+  }
+  Router -> Auth: {
+    class: [generic_edge]
+    label: "route /auth?token="
+  }
+  Auth -> api_auth: {
+    class: [generic_edge]
+    label: "GET /auth/verify?token="
+  }
+  api_auth -> db: {
+    label: validate token
+    class: [generic_node]
+  }
+  api_auth -> db: {
+    label: "set used_at"
+    class: [generic_node]
+  }
+  api_auth -> browser: {
+    label: set session cookie
+    class: [generic_node]
+  }
+  label: Seq Auth
+}

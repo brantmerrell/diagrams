@@ -1,0 +1,76 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_enrich_glosses: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./enrich_glosses.md
+      link: ./enrich_glosses.md
+    }
+    _quality: {class: [styled]}
+    shape: sequence_diagram
+    developer: {
+      shape: c4-person
+      class: [generic_node]
+      label: Developer
+    }
+    script: "enrich_glosses.py [1][2][3]" {
+      class: [generic_node]
+    }
+    db: {
+      label: PostgreSQL
+      class: [generic_node]
+      icon: ../../icons/postgresql.svg
+      shape: image
+    }
+    azure: {
+      label: Azure Translator
+      class: [generic_node]
+      icon: ../../icons/azure.png
+      shape: image
+    }
+    developer -> script: {
+      label: python enrich_glosses.py
+      class: [generic_node]
+    }
+    script -> db: {
+      label: psycopg2 connect
+      class: [generic_node]
+    }
+    script -> db: {
+      label: "query"
+      class: [generic_node]
+    }
+    script -> azure: {
+      label: "POST [batch, hi→en]"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: SELECT id FROM lemmas WHERE devanagari = ?
+      class: [generic_node]
+    }
+    script -> db: {
+      label: INSERT lemma (if new)
+      class: [generic_node]
+    }
+    script -> db: {
+      label: SELECT id FROM word_senses WHERE lemma_id = ? AND english_definition = ?
+      class: [generic_node]
+    }
+    script -> db: {
+      label: INSERT word_sense (if new)
+      class: [generic_node]
+    }
+    script -> db: {
+      label: "UPDATE sentence_words SET lemma_id, word_sense_id\nWHERE surface_devanagari = ? AND lemma_id IS NULL"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: COMMIT
+      class: [generic_node]
+    }
+  }
+}

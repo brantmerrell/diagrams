@@ -1,0 +1,65 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_pattern: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./microservices.md
+      link: ./microservices.md
+    }
+    _quality: {class: [styled]}
+    gateway: "API Gateway" {
+      class: [obj_lb]
+    }
+    svc_a: "Service A" {
+      class: [generic_node]
+      db: "own DB" {
+        class: [obj_db]
+      }
+    }
+    svc_b: "Service B" {
+      class: [generic_node]
+      db: "own DB" {
+        class: [obj_db]
+      }
+    }
+    svc_c: "Service C" {
+      class: [generic_node]
+      db: "own DB" {
+        class: [obj_db]
+      }
+    }
+    bus: "Message queue" {
+      class: [obj_queue]
+    }
+    gateway -> svc_a: {
+      class: [generic_edge]
+    }
+    gateway -> svc_b: {
+      class: [generic_edge]
+    }
+    gateway -> svc_c: {
+      class: [generic_edge]
+    }
+    svc_a -> svc_a.db: {
+      class: [generic_edge]
+    }
+    svc_b -> svc_b.db: {
+      class: [generic_edge]
+    }
+    svc_c -> svc_c.db: {
+      class: [generic_edge]
+    }
+    svc_a -> bus: {
+      label: "publishes"
+      class: [generic_edge]
+    }
+    bus -> svc_c: {
+      label: "consumes"
+      class: [generic_edge]
+    }
+  }
+}

@@ -1,0 +1,208 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  0_overview: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./drive.md
+      link: ./drive.md
+    }
+    direction: right
+    _quality: {class: [compiles]}
+
+    local: {
+      class: [generic_node]
+      label: "local machine"
+      repo: {
+        class: [generic_node]
+        label: "~/github/brantmerrell/diagrams"
+        public: {
+          class: [obj_db]
+          label: "tech/**/*.d2\n(public diagrams)"
+        }
+        mount: {
+          class: [obj_db]
+          label: "tech/anonymous_client\n(symlink)"
+        }
+        ignores: {
+          class: [generic_node]
+          label: ".gitignore\n.dockerignore\nlist tech/anonymous_client"
+        }
+        viewer: {
+          class: [generic_node]
+          label: "viewer\n(bun run start)"
+        }
+        viewer -> public: {
+          class: [generic_edge]
+          label: "compile + serve"
+        }
+        viewer -> mount: {
+          class: [generic_edge]
+          label: "compile + serve"
+        }
+      }
+      folder: {
+        class: [obj_db]
+        label: "~/anonymous_client/drive/\nTech Architecture\n(.d2 + raw SVGs)"
+      }
+      cache: {
+        class: [generic_node]
+        label: "~/.cache/diagrams-private-mounts/\nanonymous_client\n(themed PNGs)"
+      }
+      repo.mount -> folder: {
+        class: [edge_own]
+        label: "points to"
+      }
+      folder -> cache: {
+        class: [generic_edge]
+        label: "bake + render"
+      }
+    }
+
+    drive: {
+      class: [generic_node]
+      label: "Google Drive\nanonymous_client's shared folder"
+      d2: {
+        class: [obj_db]
+        label: "*.d2\nother docs"
+      }
+      png: {
+        class: [obj_db]
+        label: "foo/<layer>.png"
+      }
+    }
+
+    github: {
+      class: [generic_node]
+      label: "GitHub\nbrantmerrell/diagrams"
+      tree: {
+        class: [obj_db]
+        label: "repo\n(no tech/anonymous_client)"
+      }
+    }
+    site: {
+      class: [generic_node]
+      label: "diagrams.jbm.eco\n(anonymous_client entries\ncrossed out)"
+    }
+
+    local.folder <-> drive.d2: {
+      class: [generic_edge]
+      label: "rclone bisync\n(both ways)"
+    }
+    local.cache -> drive.png: {
+      class: [generic_edge]
+      label: "rclone sync\n(one way)"
+    }
+    local.repo.public -> github.tree: {
+      class: [generic_edge]
+      label: "git push"
+    }
+    local.repo.mount -> github.tree: {
+      class: [negative]
+      label: "withheld"
+      style.stroke-dash: 4
+    }
+    local.repo.ignores -> local.repo.mount: {
+      class: [edge_own]
+      label: "excludes"
+    }
+    github.tree -> site: {
+      class: [generic_edge]
+      label: "deploy\n(checkout only)"
+    }
+  }
+
+  1_sync: {
+    direction: down
+    _quality: {class: [compiles]}
+
+    triggers: {
+      class: [generic_node]
+      label: "triggers"
+      timer: {
+        class: [generic_node]
+        label: "systemd timer\ndiagrams-sync@anonymous_client\n(every 5 min)"
+      }
+      start: {
+        class: [generic_node]
+        label: "bun run start\n(scripts/dev.sh)"
+      }
+    }
+    lock: {
+      class: [generic_node]
+      label: "flock\n(one run per mount)"
+    }
+    pass1: {
+      class: [generic_node]
+      label: "pass 1: rclone bisync\nexcludes foo/*.svg|png"
+    }
+    pass2: {
+      label: "pass 2 (local → Drive only)"
+      class: [generic_node]
+      bake: {
+        class: [generic_node]
+        label: "bake_svgs.py\nflatten viewer theme\nto plain CSS"
+      }
+      render: {
+        class: [generic_node]
+        label: "headless Chrome\nPNG at 2×\n(cap 8192 px)"
+      }
+      push: {
+        class: [generic_node]
+        label: "rclone sync\nfoo/<layer>.png only"
+      }
+      bake -> render: {
+        class: [generic_edge]
+        label: "changed SVGs"
+      }
+      render -> push: {
+        class: [generic_edge]
+        label: "PNGs"
+      }
+    }
+    folder: {
+      class: [obj_db]
+      label: "local folder\n.d2 + raw SVGs"
+    }
+    drive: {
+      class: [obj_db]
+      label: "Google Drive\nshared folder"
+    }
+
+    triggers.timer -> lock: {
+      class: [generic_edge]
+      label: "sync.sh"
+    }
+    triggers.start -> lock: {
+      class: [generic_edge]
+      label: "start service\n(immediate sync)"
+    }
+    lock -> pass1: {
+      class: [edge_call]
+      label: "then"
+    }
+    pass1 -> pass2.bake: {
+      class: [edge_call]
+      label: "then"
+    }
+    pass1 <-> folder: {
+      class: [generic_edge]
+      label: ".d2, docs"
+    }
+    pass1 <-> drive: {
+      class: [generic_edge]
+      label: ".d2, docs"
+    }
+    folder -> pass2.bake: {
+      class: [generic_edge]
+      label: "raw SVGs"
+    }
+    pass2.push -> drive: {
+      class: [generic_edge]
+      label: "PNGs"
+    }
+  }
+}

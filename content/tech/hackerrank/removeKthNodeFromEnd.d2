@@ -1,0 +1,257 @@
+**.style.text-transform: none
+direction: down
+vars: @"../vars/hackerrank.d2"
+classes: @"../../classes.d2"
+classes: @"../../tags.d2"
+
+layers: {
+  **.style.text-transform: none
+
+  1_context: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./removeKthNodeFromEnd.md
+      link: ./removeKthNodeFromEnd.md
+    }
+    _quality: {class: [coherent]}
+    input: {
+      class: [generic_node]
+      n: n\nlength of head
+      head: head\nstdin array
+      k: k\n position to remove
+      label: Input
+    }
+    SinglyLinkedListNode: {
+      class: [_class]
+      __init__(self, node_data)
+      "self.data": {
+        class: [generic_node]
+        label: int
+      }
+      "self.next": {
+        class: [generic_node]
+        label: None
+      }
+    }
+    SinglyLinkedList: {
+      class: [_class]
+      __init__: self
+      "self.head": {
+        class: [generic_node]
+        label: None
+      }
+      "self.tail": {
+        class: [generic_node]
+        label: None
+      }
+      insert_node(self, node_data): {
+        class: [generic_node]
+        label: "Insert Node(self, Node Data)"
+      }
+    }
+    head: {
+      class: [generic_node]
+      height: 30
+      label: "head [1]"
+    }
+    iter: {
+      class: [iter]
+      label: iterate through head input
+    }
+    insert_node: {
+      label: insert_node(self, node_data)
+      class: [op]
+      head: {
+        class: [cond]
+      }
+      "head = node": {
+        class: [generic_node]
+        height: 30
+        label: "Head = Node"
+      }
+      "tail.next = node": {
+        class: [generic_node]
+        height: 30
+        label: "Tail.next = Node"
+      }
+      "tail = node": {
+        class: [generic_node]
+        height: 30
+        label: "Tail = Node"
+      }
+      head -> "head = node": {
+        class: [positive]
+      }
+      head -> "tail.next = node": {
+        class: [negative]
+      }
+      "head = node" -> "tail = node": {
+        class: [generic_edge]
+      }
+      "tail.next = node" -> "tail = node": {
+        class: [generic_edge]
+      }
+    }
+    print_singly_linked_list: {
+      class: [op]
+      _while: {
+        label: while node
+        class: [iter]
+      }
+      _print1: {
+        label: print(node.data)
+        class: [op]
+      }
+      _print2: {
+        label: print(sep)
+      }
+      _while -> _print1: {
+        class: [generic_edge]
+      }
+      _cond <- _print1: {
+        class: [generic_edge]
+      }
+      _cond: {
+        class: [cond]
+        label: node = node.next
+      }
+      _cond -> _print2: {
+        class: [generic_edge]
+      }
+    }
+    removeKthNodeFromEnd: {
+      class: [op]
+      "solution here": {
+        class: [generic_node]
+        shape: text
+        label: Solution Here
+      }
+    }
+    insert_node -> SinglyLinkedListNode: {
+      label: uses
+      class: [generic_edge]
+    }
+    SinglyLinkedList -> insert_node: {
+      label: defines
+      class: [generic_edge]
+    }
+    input -> iter: {
+      class: [generic_edge]
+    }
+    iter -> insert_node: {
+      class: [generic_edge]
+    }
+    iter -> head: {
+      class: [generic_edge]
+    }
+    head -> removeKthNodeFromEnd: {
+      class: [generic_edge]
+    }
+    removeKthNodeFromEnd -> print_singly_linked_list: {
+      class: [generic_edge]
+    }
+  }
+  2_solution: {
+    _quality: {class: [compiles]}
+    removeKthNodeFromEnd: {
+      class: [op]
+      label: removeKthNodeFromEnd(head, k)
+      array: {
+        class: [generic_node]
+        label: "array [2]"
+        print_singly_linked_list: |py
+          def print_singly_linked_list(node, sep):
+              while node: # USE THIS
+                  print(node.data, end='')
+                  node = node.next # USE THIS
+                  if node:
+                      print(sep, end='')
+        |
+      }
+      pop: {
+        class: [op]
+        label: pop
+        snippet: |py
+          if k < len(array): # not applicable if k is too large
+              # position is right-to-left
+              # language is zero-indexed
+              array.pop(len(array) - 1 - k)
+        |
+      }
+      result: {
+        class: [generic_node]
+        main: |py
+          if __name__ == '__main__':
+              head_count = int(input().strip())
+              head = SinglyLinkedList()
+              for _ in range(head_count):
+                  head_item = int(input().strip())
+                  head.insert_node(head_item) # USE THIS
+              k = int(input().strip())
+              result = removeKthNodeFromEnd(head.head, k)
+            print_singly_linked_list(result, '\n')
+            print()
+        |
+        label: "Result [3]"
+      }
+      array -> pop -> result: {
+        class: [generic_edge]
+      }
+    }
+  }
+  3_cases: {
+    _quality: {class: [compiles]}
+    example: {
+      class: [generic_node]
+      grid-rows: 2
+      n: n=4
+      head: head=5 6 7 8
+      k: k=3
+      o: expected\noutput=6 7 8
+      label: Example
+    }
+    sample_0: {
+      class: [generic_node]
+      grid-rows: 2
+      n: n=1
+      head: head=5
+      k: k=1
+      o: expected\noutput=5
+      label: Sample 0
+    }
+    sample_1: {
+      class: [generic_node]
+      grid-rows: 2
+      n: n=2
+      head: head=1
+      k: k=2
+      o: expected\noutput=0
+      label: Sample 1
+    }
+  }
+  4_iterator_pattern: {
+    ...@"../design-patterns/iterator".layers.1_pattern
+    _markdown: {
+      class: [_pair_link]
+      label: ./removeKthNodeFromEnd.md
+      link: ./removeKthNodeFromEnd.md
+    }
+    client: {
+      label: "print_singly_linked_list\n(caller)"
+    }
+    aggregate: {
+      label: "SinglyLinkedList\n(head)"
+    }
+    aggregate.createIterator.label: "head\n(first node)"
+    iterator: {
+      label: "node\n(cursor)"
+    }
+    iterator.hasNext.label: "while node:"
+    iterator.next.label: "node = node.next"
+    design_pattern: {
+      label: "design pattern: iterator"
+      link: ../design-patterns/iterator.d2
+      class: [_link]
+    }
+  }
+}

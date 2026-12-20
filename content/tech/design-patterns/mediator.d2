@@ -1,0 +1,48 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_pattern: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./mediator.md
+      link: ./mediator.md
+    }
+    _quality: {class: [styled]}
+    mediator: "Mediator" {
+      class: [generic_node]
+      notify: "notify(sender, event)" {
+        class: [generic_node]
+      }
+    }
+    colleague_a: "ColleagueA" {
+      class: [generic_node]
+    }
+    colleague_b: "ColleagueB" {
+      class: [generic_node]
+    }
+    colleague_c: "ColleagueC" {
+      class: [generic_node]
+    }
+    colleague_a -> mediator.notify: {
+      class: [generic_edge]
+    }
+    colleague_b -> mediator.notify: {
+      class: [generic_edge]
+    }
+    colleague_c -> mediator.notify: {
+      class: [generic_edge]
+    }
+    mediator.notify -> colleague_a: {
+      class: [generic_edge]
+    }
+    mediator.notify -> colleague_b: {
+      class: [generic_edge]
+    }
+    mediator.notify -> colleague_c: {
+      class: [generic_edge]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_pattern: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./api-gateway.md
+      link: ./api-gateway.md
+    }
+    **.style.text-transform: none
+    _quality: {class: [styled]}
+    clients: "Clients" {
+      class: [generic_node]
+      web: "Web" {
+        class: [obj_client]
+      }
+      mobile: "Mobile" {
+        class: [obj_client]
+      }
+      partner: "Partner" {
+        class: [obj_client]
+      }
+    }
+    gateway: "API Gateway" {
+      class: [obj_lb]
+      auth: "authenticate" {
+        class: [generic_node]
+      }
+      route: {
+        label: "route"
+        class: [generic_node]
+      }
+      aggregate: {
+        label: "aggregate"
+        class: [generic_node]
+      }
+    }
+    services: "Backend services" {
+      class: [generic_node]
+      svc_a: "Service A" {
+        class: [generic_node]
+      }
+      svc_b: "Service B" {
+        class: [generic_node]
+      }
+      svc_c: "Service C" {
+        class: [generic_node]
+      }
+    }
+    clients.web -> gateway.auth: {
+      class: [generic_edge]
+    }
+    clients.mobile -> gateway.auth: {
+      class: [generic_edge]
+    }
+    clients.partner -> gateway.auth: {
+      class: [generic_edge]
+    }
+    gateway.auth -> gateway.route: {
+      class: [generic_edge]
+    }
+    gateway.route -> services.svc_a: {
+      class: [generic_edge]
+    }
+    gateway.route -> services.svc_b: {
+      class: [generic_edge]
+    }
+    gateway.route -> services.svc_c: {
+      class: [generic_edge]
+    }
+    gateway.aggregate <- services.svc_a: {
+      class: [generic_edge]
+    }
+    gateway.aggregate <- services.svc_b: {
+      class: [generic_edge]
+    }
+    direction: right
+  }
+}

@@ -67,7 +67,7 @@ function resolveVisibleNodeIds(
 
 function mmdId(id: string): string {
   // Mermaid node IDs can't contain dots or hyphens — replace with underscores
-  return id.replace(/[.\-]/g, '_')
+  return id.replace(/[.-]/g, '_')
 }
 
 function mmdLabel(id: string, node: ArchNode): string {

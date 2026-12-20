@@ -1,0 +1,176 @@
+**.style.text-transform: none
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  **.style.text-transform: none
+
+  1_rdbms: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./rdbms.md
+      link: ./rdbms.md
+    }
+    _quality: {class: [compiles]}
+    # Transaction System
+    transaction: {
+      class: [generic_node]
+      label: Database Transaction
+      shape: hexagon
+    }
+    # ACID Properties as simultaneous guarantees
+    acid_properties: {
+      class: [generic_node]
+      label: ACID Guarantees
+      atomicity: {
+        class: [generic_node]
+        label: Atomicity
+        all_ops: All Operations
+        none_ops: No Operations
+        all_ops -- none_ops: {
+          class: [generic_edge]
+          label: OR
+        }
+      }
+      consistency: {
+        class: [generic_node]
+        label: Consistency
+        valid_state1: Valid State A
+        valid_state2: Valid State B
+        valid_state1 -> valid_state2: {
+          class: [generic_edge]
+          label: maintains integrity
+        }
+      }
+      isolation: {
+        class: [generic_node]
+        label: Isolation
+        concurrent_tx: {
+          class: [generic_node]
+          tx1: Transaction 1
+          tx2: Transaction 2
+          tx3: Transaction N
+          style.multiple: true
+          label: Concurrent Tx
+        }
+        serial_equiv: Serial Equivalent Result
+        concurrent_tx -> serial_equiv: {
+          class: [generic_edge]
+          label: appears as
+        }
+      }
+      durability: {
+        class: [generic_node]
+        label: Durability
+        committed_tx: Committed Transaction
+        persistent_storage: Persistent Storage
+        system_failure: System Failure
+        committed_tx -> persistent_storage: {
+          class: [generic_edge]
+        }
+        system_failure -> persistent_storage: {
+          class: [generic_edge]
+          label: survives
+        }
+      }
+    }
+    transaction -- acid_properties.atomicity: {
+      class: [generic_edge]
+    }
+    transaction -- acid_properties.consistency: {
+      class: [generic_edge]
+    }
+    transaction -- acid_properties.isolation: {
+      class: [generic_edge]
+    }
+    transaction -- acid_properties.durability: {
+      class: [generic_edge]
+    }
+  }
+  2_scaling: {
+    _quality: {class: [compiles]}
+    scaling_need: {
+      class: [generic_node]
+      label: Scaling Need
+      shape: oval
+      style.fill: orange
+    }
+    scaling_type: {
+      class: [cond]
+      label: Scaling Type?
+    }
+    replication: {
+      class: [generic_node]
+      label: Replication
+      master_slave: {
+        class: [generic_node]
+        label: Master-Slave
+      }
+      master_master: {
+        class: [generic_node]
+        label: Master-Master
+      }
+    }
+    federation: {
+      class: [generic_node]
+      label: Federation\nFunctional Partitioning
+      by_feature: Split by business function
+    }
+    sharding: {
+      class: [generic_node]
+      label: Sharding\nHorizontal Partitioning
+      by_data: Split by data distribution
+    }
+    denormalization: {
+      class: [generic_node]
+      label: Denormalization
+      read_optimized: Optimize for reads
+    }
+    sql_tuning: {
+      class: [generic_node]
+      label: SQL Tuning
+      query_optimization: Optimize queries & indexes
+    }
+    scaling_need -> scaling_type: {
+      class: [generic_edge]
+    }
+    scaling_type -> replication: {
+      class: [generic_edge]
+      label: distribute reads
+    }
+    scaling_type -> federation: {
+      class: [generic_edge]
+      label: separate concerns
+    }
+    scaling_type -> sharding: {
+      class: [generic_edge]
+      label: distribute data
+    }
+    scaling_type -> denormalization: {
+      class: [generic_edge]
+      label: reduce joins
+    }
+    scaling_type -> sql_tuning: {
+      class: [generic_edge]
+      label: optimize performance
+    }
+    replication -> federation: {
+      class: [generic_edge]
+      label: outgrown single function
+    }
+    federation -> sharding: {
+      class: [generic_edge]
+      label: outgrown functional split
+    }
+    sharding -> denormalization: {
+      class: [generic_edge]
+      label: join complexity
+    }
+    denormalization -> sql_tuning: {
+      class: [generic_edge]
+      label: write performance issues
+    }
+    # these aren't sequential; at most their relationships to scaling_type can include numbers.
+  }
+}

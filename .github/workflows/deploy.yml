@@ -54,7 +54,7 @@ jobs:
               echo "::error file=$f::d2 compile failed for $f"
               failed="$failed $f"
             fi
-          done < <(find . \( -path ./node_modules -o -path ./dist -o -path ./src -o -path ./.git -o -path ./.github \) -prune -o -name "*.d2" -print)
+          done < <(find content -name "*.d2")
           if [ -n "$failed" ]; then
             echo "d2 compile failed for:$failed"
             exit 1
@@ -73,33 +73,39 @@ jobs:
 
       - name: Copy diagram sources into dist
         run: |
+          # Everything under content/ is served from the site root, so
+          # content/tech/x.d2 publishes at dist/tech/x.d2 (URLs unchanged).
           SKIP_DIRS="node_modules dist src .git .github public icons scripts"
-          for dir in */; do
+          for dir in content/*/; do
             dir="${dir%/}"
+            name="${dir#content/}"
             skip=false
-            for s in $SKIP_DIRS; do [ "$dir" = "$s" ] && skip=true && break; done
+            for s in $SKIP_DIRS; do [ "$name" = "$s" ] && skip=true && break; done
             $skip && continue
             has_diagrams=$(find "$dir" \( -name '*.d2' -o -name '*.mmd' \) -print -quit)
             [ -z "$has_diagrams" ] && continue
-            mkdir -p "dist/$dir"
+            mkdir -p "dist/$name"
             # *.md too: a raw wiki/foo.md in dist would be served as text instead
             # of the app; build-markdown.mjs publishes pages as <page>.md.txt.
-            rsync -a --exclude='*.d2' --exclude='*.mmd' --exclude='*.md' "$dir/" "dist/$dir/"
+            rsync -a --exclude='*.d2' --exclude='*.mmd' --exclude='*.md' "$dir/" "dist/$name/"
             find "$dir" \( -name '*.d2' -o -name '*.mmd' \) | while read -r f; do
-              cp "$f" "dist/$f.txt"
+              rel="${f#content/}"
+              mkdir -p "dist/$(dirname "$rel")"
+              cp "$f" "dist/$rel.txt"
             done
           done
-          find . -maxdepth 1 -name '*.d2' | while read -r f; do
+          find content -maxdepth 1 -name '*.d2' | while read -r f; do
+            rel="${f#content/}"
             svg="${f%.d2}.svg"
             [ -f "$svg" ] && cp "$svg" dist/
             # Multi-board root diagrams compile into a sibling dir (foo.d2 →
             # foo/<layer>.svg + scenarios.json). The dir loop above skips it
             # because it holds no .d2/.mmd sources, so copy it here.
-            outdir="${f%.d2}"
-            [ -d "$outdir" ] && mkdir -p "dist/$outdir" && rsync -a "$outdir/" "dist/$outdir/"
-            cp "$f" "dist/$f.txt"
+            outrel="${rel%.d2}"
+            [ -d "content/$outrel" ] && mkdir -p "dist/$outrel" && rsync -a "content/$outrel/" "dist/$outrel/"
+            cp "$f" "dist/$rel.txt"
           done
-          cp pointers.yaml dist/
+          cp content/pointers.yaml dist/
           cp dist/index.html dist/404.html
 
       - name: Pre-render markdown pages (```render d2 snippets)

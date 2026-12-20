@@ -7,7 +7,7 @@ import { openLinkAnchorsInNewTab, resolveRelativeDiagramLinks, diagramDirOf } fr
 import { makeThemeToggleable } from '../lib/svgTheme'
 
 // A markdown page whose ```render d2 fences are compiled by the backend
-// (POST /api/md/render, cwd = the .md's directory, so `@"./Vyasa.d2"` resolves
+// (POST /api/md/render, cwd = the .md's directory, so `@"./Foo.d2"` resolves
 // beside the .md). Prose goes through marked; each fence becomes a <D2Snippet>
 // that can flip between the rendered SVG and its source. The snippet is
 // compiled exactly as written — nothing is added — so it sets its own vars

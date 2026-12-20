@@ -1,0 +1,176 @@
+**.style.text-transform: none
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  1_microservices_pattern: {
+    _quality: {class: [compiles]}
+
+    ...@"../../design-patterns/microservices".layers.1_pattern
+    _markdown: {
+      class: [_pair_link]
+      label: ./application_layer.md
+      link: ./application_layer.md
+    }
+    _markdown: {
+      class: [_pair_link]
+      label: ./application_layer.md
+      link: ./application_layer.md
+    }
+    gateway: {
+      label: "api_gateway"
+    }
+    svc_a: {
+      label: "user_service"
+    }
+    svc_a.db.label: "user_db"
+    svc_b: {
+      label: "product_service"
+    }
+    svc_b.db.label: "product_db"
+    svc_c: {
+      label: "order_service"
+    }
+    svc_c.db.label: "order_db"
+    bus: {
+      label: "message_queue"
+    }
+  }
+  2_unsorted: {
+    label: "2 Unsorted [1][2]"
+    monolithic_system: {
+      class: [generic_node]
+      label: Monolithic Architecture
+      load_balancer: {
+        class: [obj_lb]
+        label: Load Balancer
+      }
+      app_instances: {
+        class: [generic_node; multiple]
+        label: Application Instances\n(full codebase)
+      }
+      shared_database: {
+        class: [obj_db]
+        label: Shared Database
+      }
+      load_balancer -> app_instances: {
+        class: [generic_edge]
+      }
+      app_instances -> shared_database: {
+        class: [generic_edge]
+      }
+    }
+    microservices_system: {
+      class: [generic_node]
+      label: Microservices Architecture
+      api_gateway: {
+        class: [generic_node]
+        label: API Gateway\n(routing, auth)
+      }
+      user_service: {
+        class: [generic_node]
+        label: User Service
+      }
+      product_service: {
+        class: [generic_node]
+        label: Product Service
+      }
+      order_service: {
+        class: [generic_node]
+        label: Order Service
+      }
+      user_db: {
+        class: [obj_db]
+        label: User DB
+      }
+      product_db: {
+        class: [obj_db]
+        label: Product DB
+      }
+      order_db: {
+        class: [obj_db]
+        label: Order DB
+      }
+      message_queue: {
+        class: [obj_queue]
+        label: Message Queue\n(async communication)
+      }
+      api_gateway -> user_service: {
+        class: [generic_edge]
+      }
+      api_gateway -> product_service: {
+        class: [generic_edge]
+      }
+      api_gateway -> order_service: {
+        class: [generic_edge]
+      }
+      user_service -> user_db: {
+        class: [generic_edge]
+      }
+      product_service -> product_db: {
+        class: [generic_edge]
+      }
+      order_service -> order_db: {
+        class: [generic_edge]
+      }
+      order_service -> message_queue: {
+        class: [generic_edge]
+        label: order created
+      }
+      user_service -> message_queue: {
+        class: [generic_edge]
+        label: user updated
+      }
+      product_service <- message_queue: {
+        class: [generic_edge]
+        label: inventory update
+      }
+    }
+    # Asynchronous Processing
+    async_processing: {
+      class: [generic_node]
+      label: Asynchronous Processing
+      web_server: {
+        class: [generic_node]
+        label: Web Server
+      }
+      task_queue: {
+        class: [obj_queue]
+        label: Task Queue
+      }
+      worker_pool: {
+        class: [generic_node; multiple]
+        label: Background Workers
+      }
+      result_store: {
+        class: [generic_node]
+        label: Result Store\n(Redis)
+      }
+      web_server -> task_queue: {
+        class: [generic_edge]
+        label: enqueue task
+      }
+      worker_pool -> task_queue: {
+        class: [generic_edge]
+        label: dequeue task
+      }
+      worker_pool -> result_store: {
+        class: [generic_edge]
+        label: store result
+      }
+      web_server -> result_store: {
+        class: [generic_edge]
+        label: check result
+      }
+    }
+    monolithic_system -> microservices_system: {
+      class: [generic_edge]
+      label: decompose services
+    }
+    microservices_system -- async_processing: {
+      class: [generic_edge]
+    }
+    # vocab still necessary:
+  }
+}

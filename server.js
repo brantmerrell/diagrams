@@ -5,9 +5,13 @@ import fs from 'fs'
 import { fileURLToPath } from 'url'
 import yaml from 'js-yaml'
 import { buildTagsIndex } from './scripts/lib/tags.mjs'
+import { sortBoardFiles } from './scripts/lib/boardOrder.mjs'
 
 const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
+const ROOT_DIR = path.dirname(__filename)
+// Diagram content (d2, md, svg, icons) lives under content/. URLs are still the
+// paths relative to content/, e.g. /tech/dev/make.d2 → content/tech/dev/make.d2.
+const CONTENT_DIR = path.join(ROOT_DIR, 'content')
 
 const app = express()
 app.use(express.json())
@@ -20,16 +24,23 @@ const SVG_DENY = new Set(['node_modules', 'dist', 'src', '.git', '.github'])
 
 app.get(/^\/.+\.svg$/, (req, res, next) => {
   const rel = decodeURIComponent(req.path.slice(1))
-  const fullPath = path.join(__dirname, rel)
-  if (!fullPath.startsWith(__dirname + path.sep)) return res.status(400).end()
+  const fullPath = path.join(CONTENT_DIR, rel)
+  if (!fullPath.startsWith(CONTENT_DIR + path.sep)) return res.status(400).end()
   if (SVG_DENY.has(rel.split('/')[0])) return next()
   if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) return next()
   res.setHeader('Content-Type', 'image/svg+xml')
   fs.createReadStream(fullPath).pipe(res)
 })
 
+// The navigator fetches /pointers.yaml (no-cache: it is polled every 2 s).
+app.get('/pointers.yaml', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache')
+  res.type('text/yaml')
+  res.sendFile(path.join(CONTENT_DIR, 'pointers.yaml'))
+})
+
 // Serve remaining static files (JSON manifests, etc.) from tech/
-app.use('/tech', express.static(path.join(__dirname, 'tech'), {
+app.use('/tech', express.static(path.join(CONTENT_DIR, 'tech'), {
   setHeaders: (res, filepath) => {
     if (filepath.endsWith('.svg')) {
       res.setHeader('Content-Type', 'image/svg+xml')
@@ -90,10 +101,10 @@ app.post('/api/tech/watch', (req, res) => {
 
   // Remove leading slash and construct file path
   const filePath = diagramPath.startsWith('/') ? diagramPath.slice(1) : diagramPath
-  const fullPath = path.join(__dirname, filePath)
+  const fullPath = path.join(CONTENT_DIR, filePath)
 
-  // Prevent path traversal - ensure path is within __dirname
-  if (!fullPath.startsWith(__dirname + path.sep)) {
+  // Prevent path traversal - ensure path is within CONTENT_DIR
+  if (!fullPath.startsWith(CONTENT_DIR + path.sep)) {
     return res.status(400).json({ error: 'Invalid path' })
   }
 
@@ -107,9 +118,11 @@ app.post('/api/tech/watch', (req, res) => {
   // backend's own port and every subsequent one fails with "address already
   // in use". Strip PORT/HOST from the child's env so each watcher still gets
   // its own random port.
-  const { PORT: _PORT, HOST: _HOST, ...d2Env } = process.env
+  const d2Env = { ...process.env }
+  delete d2Env.PORT
+  delete d2Env.HOST
   const d2Process = spawn('d2', ['-w', '--browser', '0', fullPath], {
-    cwd: __dirname,
+    cwd: CONTENT_DIR,
     env: d2Env,
   })
 
@@ -196,7 +209,7 @@ app.get('/api/tech/events/:diagramPath(*)', (req, res) => {
   // foo/<layer>.svg, …), so watch both locations at any nesting depth.
   if (!svgWatchers.has(diagramPath)) {
     const rel = diagramPath.startsWith('/') ? diagramPath.slice(1) : diagramPath
-    const fullD2 = path.join(__dirname, rel)
+    const fullD2 = path.join(CONTENT_DIR, rel)
     const svgDir = path.dirname(fullD2)
     const svgName = path.basename(fullD2).replace(/\.d2$/, '.svg')
     const scenarioDir = fullD2.replace(/\.d2$/, '')
@@ -274,10 +287,10 @@ app.get('/api/tech/events/:diagramPath(*)', (req, res) => {
 // List scenario SVGs for a given diagram path
 app.get('/api/tech/scenarios/:diagramPath(*)', (req, res) => {
   const diagramPath = req.params.diagramPath
-  const fullPath = path.join(__dirname, diagramPath)
+  const fullPath = path.join(CONTENT_DIR, diagramPath)
 
   // Prevent path traversal
-  if (!fullPath.startsWith(__dirname)) {
+  if (!fullPath.startsWith(CONTENT_DIR)) {
     return res.status(400).json({ error: 'Invalid path' })
   }
 
@@ -288,20 +301,17 @@ app.get('/api/tech/scenarios/:diagramPath(*)', (req, res) => {
     return res.json({ scenarios: null })
   }
 
-  const svgFiles = fs.readdirSync(scenarioDir)
-    .filter(f => f.endsWith('.svg'))
-    .sort((a, b) => {
-      // index.svg always first
-      if (a === 'index.svg') return -1
-      if (b === 'index.svg') return 1
-      return a.localeCompare(b)
-    })
+  // Declaration order, not alphabetical: steps build on the one declared
+  // before them (see scripts/lib/boardOrder.mjs).
+  let d2Source = null
+  try { d2Source = fs.readFileSync(fullPath, 'utf-8') } catch { /* no source: falls back to alphabetical */ }
+  const svgFiles = sortBoardFiles(fs.readdirSync(scenarioDir).filter(f => f.endsWith('.svg')), d2Source)
 
   if (svgFiles.length === 0) {
     return res.json({ scenarios: null })
   }
 
-  const basePath = '/' + path.relative(__dirname, scenarioDir)
+  const basePath = '/' + path.relative(CONTENT_DIR, scenarioDir)
   res.json({
     scenarios: svgFiles.map(f => ({
       name: f === 'index.svg' ? 'base' : f.replace('.svg', ''),
@@ -322,7 +332,7 @@ function loadYamlFile(filePath) {
 
 // Serve all architecture YAML files as a single merged bundle
 app.get('/api/arch/data', (req, res) => {
-  const archDir = path.join(__dirname, 'architecture')
+  const archDir = path.join(CONTENT_DIR, 'architecture')
   const result = { nodes: {}, edges: {}, views: {} }
 
   const nodesDir = path.join(archDir, 'nodes')
@@ -349,9 +359,9 @@ app.get('/api/arch/data', (req, res) => {
 // Serve raw .d2 source text
 app.get('/api/d2/source/:d2Path(*)', (req, res) => {
   const d2Path = req.params.d2Path  // repo-relative, e.g. tech/dev/make.d2
-  const fullPath = path.join(__dirname, d2Path)
+  const fullPath = path.join(CONTENT_DIR, d2Path)
 
-  if (!fullPath.startsWith(__dirname + path.sep)) {
+  if (!fullPath.startsWith(CONTENT_DIR + path.sep)) {
     return res.status(400).json({ error: 'Invalid path' })
   }
 
@@ -371,9 +381,9 @@ app.get('/api/d2/source/:d2Path(*)', (req, res) => {
 // Serve raw .mmd source text
 app.get('/api/mmd/source/:mmdPath(*)', (req, res) => {
   const mmdPath = req.params.mmdPath  // repo-relative, e.g. tech/foo.mmd
-  const fullPath = path.join(__dirname, mmdPath)
+  const fullPath = path.join(CONTENT_DIR, mmdPath)
 
-  if (!fullPath.startsWith(__dirname + path.sep)) {
+  if (!fullPath.startsWith(CONTENT_DIR + path.sep)) {
     return res.status(400).json({ error: 'Invalid path' })
   }
 
@@ -404,10 +414,10 @@ app.get('/api/mmd/events/:mmdPath(*)', (req, res) => {
 
   // Start fs.watch for this file if not already watching
   if (!mmdWatchers.has(mmdPath)) {
-    const filePath = path.join(__dirname, mmdPath.startsWith('/') ? mmdPath.slice(1) : mmdPath)
+    const filePath = path.join(CONTENT_DIR, mmdPath.startsWith('/') ? mmdPath.slice(1) : mmdPath)
 
-    // Prevent path traversal - ensure path is within __dirname
-    if (!filePath.startsWith(__dirname + path.sep)) {
+    // Prevent path traversal - ensure path is within CONTENT_DIR
+    if (!filePath.startsWith(CONTENT_DIR + path.sep)) {
       res.write(`data: ${JSON.stringify({ type: 'error', message: 'Invalid path' })}\n\n`)
       return res.end()
     }
@@ -442,15 +452,15 @@ app.get('/api/mmd/events/:mmdPath(*)', (req, res) => {
 //
 // A .md file is rendered client-side (marked); each ```render d2 fence in it is
 // compiled here by piping the snippet into `d2 - -` with cwd set to the .md's
-// own directory, so imports like `...@"./Vyasa.d2".layers.0_base` resolve
+// own directory, so imports like `...@"./Foo.d2".layers.1_bar` resolve
 // relative to the markdown file — exactly as they would from a .d2 beside it.
 // Nothing is written to disk, so the directory watcher below never sees
 // its own output.
 
 function resolveRepoPath(rel) {
   const clean = rel.replace(/^\.?\//, '')
-  const full = path.join(__dirname, clean)
-  return full.startsWith(__dirname + path.sep) ? full : null
+  const full = path.join(CONTENT_DIR, clean)
+  return full.startsWith(CONTENT_DIR + path.sep) ? full : null
 }
 
 app.get('/api/md/source/:mdPath(*)', (req, res) => {
@@ -471,7 +481,9 @@ app.post('/api/md/render', (req, res) => {
   if (!fullPath) return res.status(400).json({ error: 'Invalid path' })
 
   // Same PORT/HOST stripping as the watcher spawn above.
-  const { PORT: _PORT, HOST: _HOST, ...d2Env } = process.env
+  const d2Env = { ...process.env }
+  delete d2Env.PORT
+  delete d2Env.HOST
   const d2 = spawn('d2', ['-', '-'], { cwd: path.dirname(fullPath), env: d2Env })
 
   let stdout = ''
@@ -506,7 +518,7 @@ function importDirsOf(mdFullPath) {
   try { text = fs.readFileSync(mdFullPath, 'utf-8') } catch { return dirs }
   for (const m of text.matchAll(IMPORT_RE)) {
     const target = path.resolve(path.dirname(mdFullPath), m[1] ?? m[2])
-    if (target.startsWith(__dirname + path.sep)) dirs.add(path.dirname(target))
+    if (target.startsWith(CONTENT_DIR + path.sep)) dirs.add(path.dirname(target))
   }
   return dirs
 }
@@ -577,7 +589,7 @@ app.get('/api/md/events/:mdPath(*)', (req, res) => {
 // the scan reads ~100 small files, cheap enough to skip caching.
 app.get('/api/tech/tags', (req, res) => {
   try {
-    res.json(buildTagsIndex(__dirname))
+    res.json(buildTagsIndex(CONTENT_DIR))
   } catch (err) {
     res.status(500).json({ error: err.message })
   }
@@ -595,8 +607,8 @@ app.post('/api/tech/exists', (req, res) => {
     let rel = p
     if (rel.startsWith('./')) rel = rel.slice(2)
     if (rel.startsWith('/')) rel = rel.slice(1)
-    const fullPath = path.join(__dirname, rel)
-    if (!fullPath.startsWith(__dirname)) {
+    const fullPath = path.join(CONTENT_DIR, rel)
+    if (!fullPath.startsWith(CONTENT_DIR)) {
       results[p] = false
     } else {
       results[p] = fs.existsSync(fullPath)

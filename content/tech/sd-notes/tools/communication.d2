@@ -1,0 +1,59 @@
+**.style.text-transform: none
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  **.style.text-transform: none
+
+  1_http: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./communication.md
+      link: ./communication.md
+    }
+    _quality: {class: [compiles]}
+    client: {
+      class: [obj_client]
+      label: Web Client
+    }
+    server: {
+      class: [generic_node]
+      label: Web Server
+    }
+    client -> server: {
+      class: [generic_edge]
+    }
+  }
+  2_websocket: {
+    _quality: {class: [styled]}
+    client: {
+      class: [obj_client]
+      label: WebSocket Client
+    }
+    server: {
+      class: [generic_node]
+      label: WebSocket Server
+    }
+    connection_upgrade: {
+      class: [generic_node]
+      handshake: HTTP Upgrade Handshake
+      persistent_conn: Persistent Connection
+      bidirectional: Bidirectional Messages
+      handshake -> persistent_conn: {
+        class: [generic_edge]
+      }
+      persistent_conn -> bidirectional: {
+        class: [generic_edge]
+      }
+      label: Connection Upgrade
+    }
+    client <-> server: {
+      class: [generic_edge]
+      label: bidirectional
+    }
+    client -- connection_upgrade: {
+      class: [generic_edge]
+    }
+  }
+}

@@ -34,6 +34,8 @@ export function useDiagramWatch(
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [scenarios, setScenarios] = useState<Scenario[] | null>(null)
   const [activeScenarioIndex, setActiveScenarioIndex] = useState(0)
+  const initialLayerRef = useRef(initialLayerName)
+  initialLayerRef.current = initialLayerName
 
   // Mirrors state into refs so the SSE handler below can read the latest value
   // without retriggering the scenario-reload effect on every recompile — a
@@ -227,12 +229,14 @@ export function useDiagramWatch(
       await startD2Watch()
 
       // Try to load existing SVG
-      // eslint-disable-next-line react-hooks/exhaustive-deps -- initialLayerName is intentionally read once per diagramPath change
       const found = await checkScenarios(dp, ac.signal, true)
       if (found) {
         let targetIdx = 0
-        if (initialLayerName) {
-          const match = found.findIndex(s => s.name === initialLayerName)
+        // Read through a ref: initialLayerName is meant to be read once per
+        // diagramPath change, so it must not retrigger this effect.
+        const initialLayer = initialLayerRef.current
+        if (initialLayer) {
+          const match = found.findIndex(s => s.name === initialLayer)
           if (match >= 0) { targetIdx = match; setActiveScenarioIndex(match) }
         }
         await loadSvgFromPath(found[targetIdx].path, ac.signal, true)
@@ -250,7 +254,7 @@ export function useDiagramWatch(
       // grace period, so a refresh's quick reconnect keeps the warm watcher.
       eventStreamCleanup?.()
     }
-  }, [diagramPath, loadSvgFromPath, checkScenarios])
+  }, [diagramPath, loadSvgFromPath, checkScenarios, initialLayerRef])
 
   // Load the active scenario SVG when index changes or scenarios refresh
   useEffect(() => {

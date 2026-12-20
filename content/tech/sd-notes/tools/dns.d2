@@ -1,0 +1,60 @@
+**.style.text-transform: none
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  1_chain_of_responsibility_pattern: {
+    _quality: {class: [compiles]}
+    ...@"../../design-patterns/chain-of-responsibility".layers.1_pattern
+    _markdown: {
+      class: [_pair_link]
+      label: ./dns.md
+      link: ./dns.md
+    }
+    _markdown: {
+      class: [_pair_link]
+      label: ./dns.md
+      link: ./dns.md
+    }
+    client: {
+      label: "resolver client"
+    }
+    handler1: {
+      label: "Root / TLD nameserver"
+    }
+    handler1.handle.label: "referral"
+    handler2: {
+      label: "Authoritative nameserver"
+    }
+    handler2.handle.label: "answer"
+  }
+  2_unsorted: {
+    _rs: {
+      label: Root DNS Server
+      icon: ../../../icons/dns_server.svg
+    }
+    _isp: {
+      label: ISP DNS Server\nor Router
+      icon: ../../../icons/dns_server.svg
+    }
+    _devices: {
+      label: tablet \|\nphone \|\nlaptop
+      icon: ../../../icons/laptop.svg
+    }
+    _domain: {
+      label: Domain\nwww.google.com\n173.194.115.96
+    }
+    _devices -> _isp: {
+      class: [generic_edge]
+      label: google.com?
+    }
+    _rs <- _isp: {
+      class: [generic_edge]
+      label: google.com?
+    }
+    _devices -> _domain: {
+      class: [generic_edge]
+    }
+  }
+}

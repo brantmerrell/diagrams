@@ -1,0 +1,76 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_sequence: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./prototype_shiny.md
+      link: ./prototype_shiny.md
+    }
+    _quality: {class: [styled]}
+    shape: sequence_diagram
+    user: {
+      class: [obj_client]
+      label: user
+    }
+    app_R: {
+      label: app.R
+      class: [generic_node]
+    }
+    server: {
+      label: server.R
+      class: [generic_node]
+    }
+    chess_py: {
+      label: python-chess (reticulate)
+      class: [generic_node]
+    }
+    connector: {
+      label: connector API
+      class: [generic_node]
+    }
+    shiny: {
+      class: [generic_node]
+      label: Shiny
+    }
+    app_R -> shiny: {
+      class: [generic_edge]
+      label: shinyApp(ui, server) on port 3838
+    }
+    user -> server: {
+      class: [generic_edge]
+      label: "select preset FEN or submit FEN"
+    }
+    server -> chess_py: {
+      class: [generic_edge]
+      label: "board.set_fen(fen)"
+    }
+    server -> connector: {
+      class: [generic_edge]
+      label: "GET /links?fen_string=<FEN>"
+    }
+    user -> server: {
+      class: [generic_edge]
+      label: "submit move"
+    }
+    server -> chess_py: {
+      class: [generic_edge]
+      label: "board.push_san(move)"
+    }
+    server -> connector: {
+      class: [generic_edge]
+      label: "GET /links?fen_string=<updated FEN>"
+    }
+    user -> server: {
+      class: [generic_edge]
+      label: "undo"
+    }
+    server -> chess_py: {
+      class: [generic_edge]
+      label: "board.pop()"
+    }
+  }
+}

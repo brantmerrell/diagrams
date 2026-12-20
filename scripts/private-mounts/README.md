@@ -5,10 +5,10 @@ cloud-synced folder **outside** the repo and are symlinked in under `tech/`:
 
 ```
 ~/cardforge/drive/Tech Architecture/   ← real files, two-way synced with Drive
-tech/cardforge  →  symlink to the above (listed in .gitignore AND .dockerignore)
+content/tech/cardforge  →  symlink to the above (listed in .gitignore AND .dockerignore)
 ```
 
-- `pointers.yaml` references them normally (`./tech/cardforge/foo.d2`). Locally
+- `pointers.yaml` references them normally (`./tech/cardforge/foo.d2`; the file is at `content/tech/cardforge/foo.d2`). Locally
   they render; on diagrams.jbm.eco they're absent from the checkout, so they show
   crossed out.
 - `classes: @"../../classes"` imports resolve through the symlink against the repo.

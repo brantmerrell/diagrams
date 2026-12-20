@@ -1,0 +1,110 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_tagging: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./tagging.md
+      link: ./tagging.md
+    }
+    _quality: {class: [styled]}
+    label: ""
+    shape: sequence_diagram
+    server: {
+      label: "server.js\nGET /api/tech/tags"
+      class: [generic_node]
+    }
+    manifest: {
+      label: "scripts/\nbuild-tags-manifest.mjs [1]"
+      class: [generic_node]
+    }
+    lib: {
+      label: "scripts/lib/tags.mjs [2]"
+      class: [generic_node]
+    }
+    vocab: {
+      label: "tags.d2"
+      class: [generic_node]
+    }
+    sources: {
+      label: "tech/**/*.d2"
+      class: [generic_node]
+    }
+    tagsjson: {
+      label: "content/tech/tags.json [3]"
+      class: [generic_node]
+    }
+    server -> lib: {
+      label: "buildTagsIndex() per request\n(dev + Heroku; tag edits show up live)"
+      class: [generic_node]
+    }
+    manifest -> lib: {
+      label: "buildTagsIndex() at build time"
+      class: [generic_node]
+    }
+    lib -> vocab: {
+      label: "read top-level keys → vocabulary"
+      class: [generic_node]
+    }
+    lib -> sources: {
+      label: "scan class: usages ∩ vocabulary"
+      class: [generic_node]
+    }
+    manifest -> tagsjson: {
+      label: "write {vocabulary, tags}\n(tracked in git)"
+      class: [generic_node]
+    }
+  }
+  2_filter: {
+    _quality: {class: [styled]}
+    shape: sequence_diagram
+    user: {
+      class: [generic_node]
+      shape: c4-person
+      label: User
+    }
+    navigator: {
+      label: "Navigator.tsx\ntag select [4][5][6]"
+      class: [generic_node]
+    }
+    hook: {
+      label: "useDiagramTags"
+      class: [generic_node]
+    }
+    api: {
+      label: "/api/tech/tags"
+      class: [generic_node]
+    }
+    static: {
+      label: "/tech/tags.json"
+      class: [generic_node]
+    }
+    navigator -> hook: {
+      class: [generic_edge]
+      label: "mount"
+    }
+    hook -> api: {
+      label: "GET"
+      class: [generic_node]
+    }
+    api -> hook: {
+      label: "{vocabulary, tags}"
+      class: [generic_node]
+    }
+    hook -> static: {
+      label: "fallback when no backend\n(GitHub Pages)"
+      class: [generic_node]
+    }
+    user -> navigator: {
+      class: [generic_edge]
+      label: "select tag, e.g. styled"
+    }
+    user -> navigator: {
+      label: "select all tags — filter off"
+      class: [user]
+    }
+  }
+}

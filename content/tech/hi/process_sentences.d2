@@ -1,0 +1,91 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_sequence: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./process_sentences.md
+      link: ./process_sentences.md
+    }
+    shape: sequence_diagram
+    _quality: {class: [styled]}
+    developer: {
+      shape: c4-person
+      class: [generic_node]
+      label: Developer
+    }
+    script: {
+      label: "process_sentences.py [1][2][3]"
+      class: [generic_node]
+    }
+    fs: {
+      label: data/raw
+      class: [generic_node]
+    }
+    azure: {
+      label: "Azure Translator"
+      class: [generic_node]
+      icon: ../../icons/azure.png
+      shape: image
+    }
+    aksharamukha: {
+      class: [generic_node]
+      label: Aksharamukha\n python library
+      icon: ../../icons/python.svg
+      shape: image
+    }
+    db: {
+      label: PostgreSQL
+      class: [generic_node]
+      icon: ../../icons/postgresql.svg
+      shape: image
+    }
+    developer -> script: {
+      label: "python process_sentences.py <slug>"
+      class: [generic_node]
+    }
+    script -> fs: {
+      label: "read <slug>.txt + <slug>.json"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: psycopg2 connect
+      class: [generic_node]
+    }
+    script -> db: {
+      label: "SELECT id FROM stories WHERE source_url = ?"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: INSERT story (if new)
+      class: [generic_node]
+    }
+    script -> db: {
+      label: COMMIT
+      class: [generic_node]
+    }
+    script -> azure: {
+      label: "POST /translate?includeAlignment=true (Hindi sentence)"
+      class: [generic_node]
+    }
+    script -> aksharamukha: {
+      label: transliterate Devanagari → IAST
+      class: [generic_node]
+    }
+    script -> db: {
+      label: "INSERT sentences (devanagari, romanized, english)"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: "INSERT sentence_words (position, surface_devanagari, surface_romanized, english_gloss)"
+      class: [generic_node]
+    }
+    script -> db: {
+      label: COMMIT
+      class: [generic_node]
+    }
+  }
+}

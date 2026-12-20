@@ -1,0 +1,100 @@
+**.style.text-transform: none
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  **.style.text-transform: none
+
+  1_strategy_pattern: {
+    _quality: {class: [compiles]}
+
+    ...@"../../design-patterns/strategy".layers.1_pattern
+    _markdown: {
+      class: [_pair_link]
+      label: ./load_balancer.md
+      link: ./load_balancer.md
+    }
+    client: {
+      label: "Client"
+    }
+    context: {
+      label: "Load Balancer"
+    }
+    context.execute.label: "pick backend"
+    context.slot.label: "algorithm"
+    iface: {
+      label: "selection algorithm"
+    }
+    iface.run.label: "choose(server_pool)"
+    concrete_a: {
+      label: "round robin"
+    }
+    concrete_b: {
+      label: "weighted"
+    }
+    concrete_c: {
+      label: "least connections"
+    }
+  }
+  2_unsorted: {
+    _quality: {class: [compiles]}
+    client: {
+      class: [obj_client]
+      label: Client
+    }
+    load_balancer: {
+      class: [obj_lb]
+      label: Load Balancer
+      algorithm: {
+        class: [cond]
+        label: Algorithm
+      }
+      health_checker: {
+        class: [generic_node]
+        label: Health Checker
+        shape: diamond
+      }
+    }
+    server_pool: {
+      class: [generic_node]
+      server1: {
+        class: [generic_node]
+        label: Server 1
+      }
+      server2: {
+        class: [generic_node]
+        label: Server 2
+      }
+      server_n: {
+        class: [generic_node]
+        label: Server N
+      }
+      label: Server Pool
+    }
+    client -> load_balancer: {
+      class: [generic_edge]
+    }
+    load_balancer.algorithm -> server_pool.server1: {
+      class: [generic_edge]
+      label: round robin
+    }
+    load_balancer.algorithm -> server_pool.server2: {
+      class: [generic_edge]
+      label: weighted
+    }
+    load_balancer.algorithm -> server_pool.server_n: {
+      class: [generic_edge]
+      label: least conn
+    }
+    load_balancer.health_checker -> server_pool.server1: {
+      class: [generic_edge]
+    }
+    load_balancer.health_checker -> server_pool.server2: {
+      class: [generic_edge]
+    }
+    load_balancer.health_checker -> server_pool.server_n: {
+      class: [generic_edge]
+    }
+  }
+}

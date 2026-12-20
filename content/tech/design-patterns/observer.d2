@@ -1,0 +1,64 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_pattern: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./observer.md
+      link: ./observer.md
+    }
+    _quality: {class: [styled]}
+    subject: "Subject" {
+      class: [generic_node]
+      state: {
+        label: "state"
+        class: [generic_node]
+      }
+      attach: "attach(o)" {
+        class: [generic_node]
+      }
+      notify: "notify()" {
+        class: [generic_node]
+      }
+    }
+    observer_a: "ObserverA" {
+      class: [obj_client]
+      update: "update()" {
+        class: [obj_client]
+      }
+    }
+    observer_b: "ObserverB" {
+      class: [obj_client]
+      update: "update()" {
+        class: [obj_client]
+      }
+    }
+    observer_a -> subject.attach: {
+      label: "registers"
+      class: [generic_edge]
+    }
+    observer_b -> subject.attach: {
+      label: "registers"
+      class: [generic_edge]
+    }
+    subject.state -> subject.notify: {
+      label: "changed"
+      class: [generic_edge]
+    }
+    observer_a.update <- subject.notify: {
+      label: "push"
+      class: [generic_edge]
+    }
+    observer_b.update <- subject.notify: {
+      label: "push"
+      class: [generic_edge]
+    }
+    observer_a.update -> subject.state: {
+      label: "pulls detail"
+      class: [generic_edge]
+    }
+  }
+}

@@ -1,0 +1,278 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_dev: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./setup.md
+      link: ./setup.md
+    }
+    direction: down
+    _quality: {class: [compiles]}
+    browser: {
+      class: [obj_client]
+      label: "browser\nlocalhost:_"
+    }
+    developer: {
+      class: [obj_client]
+      label: "developer\n\$ bun run start"
+    }
+    coordinator: {
+      class: [generic_node]
+      label: "scripts/dev.sh"
+      ports_doc: {
+        link: ../dev/ports.d2
+        class: [_link]
+      }
+    }
+    vite: {
+      class: [generic_node]
+      label: "vite dev server\n(ephemeral port)"
+    }
+    express: {
+      class: [generic_node]
+      label: "express (server.js)\n(ephemeral port)"
+      api_proxy: {
+        shape: text
+        class: [generic_node]
+        label: "/api"
+      }
+      svg_proxy: {
+        shape: text
+        class: [generic_node]
+        label: "/tech/*.svg"
+      }
+    }
+    d2watch: {
+      class: [generic_node]
+      label: "d2 --watch\n(one per open diagram)"
+    }
+    sources: {
+      class: [obj_db]
+      label: "Sources [1]"
+    }
+    env_local: {
+      class: [obj_db]
+      label: "Env Local [2]"
+    }
+    developer -> coordinator: {
+      class: [generic_edge]
+      label: "bun run start"
+    }
+    coordinator -> express: {
+      class: [generic_edge]
+      label: "spawn:\nPORT=_"
+    }
+    coordinator -> env_local: {
+      class: [generic_edge]
+      label: "write\nVITE_BACKEND_PORT"
+    }
+    coordinator -> vite: {
+      class: [generic_edge]
+      label: "vite --port _\n--strictPort"
+    }
+    vite -> env_local: {
+      class: [generic_edge]
+      label: "loadEnv() reads\nVITE_BACKEND_PORT"
+    }
+    browser -> vite: {
+      class: [generic_edge]
+      label: "SPA routes \n+ assets"
+    }
+    vite -> express.api_proxy: {
+      class: [generic_edge]
+      label: proxy
+    }
+    vite -> express.svg_proxy: {
+      class: [generic_edge]
+      label: proxy
+    }
+    express -> d2watch: {
+      class: [generic_edge]
+      label: "spawn on /api/tech/watch"
+    }
+    d2watch -> sources: {
+      class: [generic_edge]
+      label: "compile"
+    }
+    express -> browser: {
+      class: [generic_edge]
+      label: "SSE: svg updated"
+    }
+  }
+  2_pages: {
+    direction: down
+    _quality: {class: [styled]}
+    browser: {
+      class: [obj_client]
+      label: browser
+    }
+    pages: {
+      class: [generic_node]
+      label: "GitHub Pages\nstatic dist/"
+      svg: {
+        shape: text
+        class: [generic_node]
+        label: "*.svg\n(precompiled)"
+      }
+      tags: {
+        shape: text
+        class: [generic_node]
+        label: "/tech/tags.json\n(no /api/tech/tags here)"
+      }
+      scenario_files: {
+        shape: text
+        class: [generic_node]
+        label: "*/scenarios.json\n(no /api/tech/scenarios here)"
+      }
+      source: {
+        shape: text
+        class: [generic_node]
+        label: "*.d2.txt\n(no /api/d2/source here)"
+      }
+    }
+    actions: {
+      class: [generic_node]
+      label: deploy.yml
+    }
+    actions_steps: {
+      class: [generic_node]
+      shape: page
+      style: {font-size: 20}
+      label: "Actions Steps [3]"
+    }
+    actions -- actions_steps: {
+      class: [invis]
+    }
+    artifacts: {
+      class: [obj_db]
+      label: Artifacts
+    }
+    artifacts_list: {
+      class: [generic_node]
+      shape: page
+      style: {font-size: 20}
+      label: "Artifacts List [4]"
+    }
+    artifacts -- artifacts_list: {
+      class: [invis]
+    }
+    actions -> artifacts: {
+      class: [generic_edge]
+      label: publish
+    }
+    artifacts -> pages: {
+      label: served as\n dist/tech/
+      class: [generic_edge]
+    }
+    browser -> pages.svg: {
+      class: [generic_edge]
+      label: GET
+    }
+    browser -> pages.tags: {
+      class: [generic_edge]
+      label: GET
+    }
+    browser -> pages.scenario_files: {
+      class: [generic_edge]
+      label: GET
+    }
+    browser -> pages.source: {
+      class: [generic_edge]
+      label: GET
+    }
+  }
+  3_fallbacks: {
+    direction: down
+    _quality: {class: [styled]}
+    browser: {
+      class: [obj_client]
+      label: browser
+    }
+    api: {
+      class: [obj_db]
+      api: {
+        class: [generic_node]
+        label: "API [5]"
+      }
+    }
+    browser -> api: {
+      class: [generic_edge]
+      label: "GET\n(404)"
+    }
+    artifacts: {
+      class: [obj_db]
+      label: "Artifacts [6]"
+    }
+    browser -> artifacts: {
+      class: [generic_edge]
+      label: "fallbacks: GET"
+    }
+  }
+  4_heroku: {
+    direction: down
+    _quality: {class: [styled]}
+    browser: {
+      class: [obj_client]
+      label: browser
+    }
+    heroku: {
+      class: [generic_node]
+      label: "Heroku\ndyno, assigns PORT env var"
+    }
+    express: {
+      class: [generic_node]
+      label: "express (server.js)\nserves dist/ + full API"
+    }
+    container: {
+      class: [generic_node]
+      label: Dockerfile
+    }
+    browser -> heroku: {
+      class: [generic_edge]
+      label: "SPA +\n/api/*"
+    }
+    container -- heroku: {
+      class: [invis]
+    }
+    container -> heroku: {
+      class: [generic_edge]
+      label: "deployed\n as image"
+    }
+    heroku -> express: {
+      class: [generic_edge]
+      label: "runs container,\nbinds PORT env var"
+    }
+  }
+  5_proxy_pattern: {
+    ...@"../design-patterns/proxy".layers.1_pattern
+    _markdown: {
+      class: [_pair_link]
+      label: ./setup.md
+      link: ./setup.md
+    }
+    client: {
+      label: "Browser\n:5173"
+    }
+    subject: {
+      label: "/tech/**, *.svg"
+    }
+    proxy: {
+      label: "Vite dev server"
+    }
+    proxy.request.label: "receive request"
+    proxy.control.label: "proxy rule match"
+    real: {
+      label: "server.js\n:3002"
+    }
+    real.request.label: "render + serve"
+    design_pattern: {
+      label: "design pattern: proxy"
+      link: ../design-patterns/proxy.d2
+      class: [_link]
+    }
+  }
+}

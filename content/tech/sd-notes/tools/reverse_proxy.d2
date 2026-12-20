@@ -1,0 +1,147 @@
+**.style.text-transform: none
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  1_proxy_pattern: {
+    _quality: {class: [compiles]}
+
+    ...@"../../design-patterns/proxy".layers.1_pattern
+    _markdown: {
+      class: [_pair_link]
+      label: ./reverse_proxy.md
+      link: ./reverse_proxy.md
+    }
+    _markdown: {
+      class: [_pair_link]
+      label: ./reverse_proxy.md
+      link: ./reverse_proxy.md
+    }
+    client: {
+      label: "Internet clients"
+    }
+    subject: {
+      label: "HTTP interface\n(host + path)"
+    }
+    proxy: {
+      label: "Reverse Proxy\n(Nginx/Apache)"
+    }
+    proxy.request.label: "accept :443"
+    proxy.control.label: "SSL termination,\nrouting, cache, rate limit"
+    real: {
+      label: "Backend Servers"
+    }
+    real.request.label: "web_servers / api_server"
+  }
+  2_reverse_proxy: {
+    _quality: {class: [compiles]}
+    # Internet users
+    clients: {
+      class: [generic_node]
+      style.multiple: true
+      label: Clients
+    }
+    # Reverse Proxy with its functions
+    reverse_proxy: {
+      label: Reverse Proxy\n(Nginx/Apache)
+      class: [generic_node]
+      ssl_termination: {
+        class: [generic_node]
+        label: SSL Termination
+        shape: hexagon
+      }
+      load_balancer: {
+        label: Load Balancing
+        class: [obj_lb]
+      }
+      cache: {
+        label: Static Cache
+        class: [generic_node]
+      }
+      request_router: {
+        class: [generic_node]
+        label: Request Router
+        shape: diamond
+      }
+      rate_limiter: {
+        class: [generic_node]
+        label: Rate Limiting
+        shape: hexagon
+      }
+    }
+    # Backend servers
+    backend_servers: {
+      class: [generic_node]
+      label: Backend Servers
+      web_servers: {
+        class: [generic_node; multiple]
+        label: Web Servers
+      }
+      api_server: {
+        class: [generic_node]
+        label: API Server
+      }
+    }
+    # Client requests flow
+    clients -> reverse_proxy.ssl_termination: {
+      class: [generic_edge]
+      label: HTTPS
+    }
+    # Internal proxy processing
+    reverse_proxy.ssl_termination -> reverse_proxy.rate_limiter: {
+      class: [generic_edge]
+      label: decrypt
+    }
+    reverse_proxy.rate_limiter -> reverse_proxy.cache: {
+      class: [generic_edge]
+      label: check limits
+    }
+    reverse_proxy.cache -> reverse_proxy.request_router: {
+      class: [generic_edge]
+      label: cache miss
+    }
+    reverse_proxy.request_router -> reverse_proxy.load_balancer: {
+      class: [generic_edge]
+      label: route decision
+    }
+    # Backend routing
+    reverse_proxy.load_balancer -> backend_servers.web_servers: {
+      class: [generic_edge]
+      label: /app
+    }
+    reverse_proxy.request_router -> backend_servers.api_server: {
+      class: [generic_edge]
+      label: /api
+    }
+    # Security features
+    security_features: {
+      class: [generic_node]
+      label: Security Features
+      ddos_protection: {
+        class: [generic_node]
+        label: DDoS Protection
+        shape: oval
+      }
+      compression: {
+        class: [generic_node]
+        label: Gzip Compression
+        shape: oval
+      }
+      header_manipulation: {
+        class: [generic_node]
+        label: Header Manipulation
+        shape: oval
+      }
+    }
+    reverse_proxy.rate_limiter -- security_features.ddos_protection: {
+      class: [generic_edge]
+    }
+    reverse_proxy.cache -- security_features.compression: {
+      class: [generic_edge]
+    }
+    reverse_proxy.ssl_termination -- security_features.header_manipulation: {
+      class: [generic_edge]
+    }
+  }
+}

@@ -1,0 +1,131 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_auth: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./frontend.md
+      link: ./frontend.md
+    }
+    _quality: {class: [styled]}
+    shape: sequence_diagram
+    browser: {
+      class: [user]
+      label: Browser
+    }
+    AuthProvider: {
+      label: "context\nAuthContext\nAuthProvider"
+      class: [generic_node]
+    }
+    Reader: {
+      label: "Reader.tsx\n/"
+      class: [generic_node]
+    }
+    Auth: {
+      label: "Auth.tsx\n/auth [1]"
+      class: [generic_node]
+    }
+    api: {
+      label: "FastAPI [2]"
+      class: [generic_node]
+    }
+    browser -> Reader: {
+      label: click "Sign in"
+      class: [user]
+    }
+    browser -> Auth: {
+      label: submit email address
+      class: [user]
+    }
+    Auth -> api: {
+      label: "POST /api/auth/request\n{email}"
+      class: [generic_node]
+    }
+    browser -> Auth: {
+      label: "/auth?token=…"
+      class: [user]
+    }
+    Auth -> api: {
+      label: "GET /api/auth/verify?token=…\n(credentials: include)"
+      class: [generic_node]
+    }
+    Auth -> api: {
+      label: "GET /api/auth/me\n(credentials: include)"
+      class: [generic_node]
+    }
+    Auth -> AuthProvider: {
+      label: setUser(user)
+      class: [generic_node]
+    }
+    Auth -> browser: {
+      label: navigate /
+      class: [generic_node]
+    }
+    Reader -> api: {
+      label: "POST /api/auth/logout\n(credentials: include)"
+      class: [generic_node]
+    }
+    Reader -> AuthProvider: {
+      label: setUser(null)
+      class: [generic_node]
+    }
+  }
+  2_load: {
+    _quality: {class: [styled]}
+    shape: sequence_diagram
+    browser: {
+      class: [user]
+      label: Browser
+    }
+    main_tsx: {
+      label: main.tsx
+      class: [generic_node]
+    }
+    App: {
+      label: App.tsx
+      class: [generic_node]
+    }
+    AuthProvider: {
+      label: "context\nAuthContext\nAuthProvider"
+      class: [generic_node]
+    }
+    Reader: {
+      label: "Reader.tsx\n/ [3]"
+      class: [generic_node]
+    }
+    api: {
+      label: FastAPI
+      class: [generic_node]
+    }
+    browser -> main_tsx: {
+      label: load page
+      class: [user]
+    }
+    main_tsx -> App: {
+      class: [generic_node]
+    }
+    App -> AuthProvider: {
+      label: mount
+      class: [generic_node]
+    }
+    AuthProvider -> api: {
+      label: "GET /api/auth/me\n(credentials: include)"
+      class: [generic_node]
+    }
+    App -> Reader: {
+      label: "route /"
+      class: [generic_node]
+    }
+    Reader -> api: {
+      label: GET /api/stories
+      class: [generic_node]
+    }
+    Reader -> api: {
+      label: "GET /api/stories/{id}/sentences?limit=500"
+      class: [generic_node]
+    }
+  }
+}

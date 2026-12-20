@@ -1,0 +1,443 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  **.style.text-transform: none
+
+  1_migration: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./alembic.md
+      link: ./alembic.md
+    }
+    _quality: {class: [styled]}
+    shape: sequence_diagram
+    developer: {
+      class: [user]
+      label: Developer
+    }
+    alembic: {
+      class: [generic_node]
+      label: Alembic
+    }
+    env_py: {
+      label: env.py
+      class: [generic_node]
+    }
+    models: {
+      label: app.models.Base
+      class: [generic_node]
+    }
+    versions: {
+      label: alembic/versions
+      class: [generic_node]
+    }
+    db: {
+      label: PostgreSQL
+      class: [generic_node]
+      icon: ../../icons/postgresql.svg
+      shape: image
+    }
+    developer -> alembic: {
+      label: alembic upgrade head
+      class: [user]
+    }
+    alembic -> env_py: {
+      label: load
+      class: [generic_node]
+    }
+    env_py -> models: {
+      label: import Base → target_metadata
+      class: [generic_node]
+    }
+    alembic -> env_py: {
+      label: run_migrations_online()
+      class: [generic_node]
+    }
+    env_py -> db: {
+      label: async connect (asyncpg, NullPool)
+      class: [generic_node]
+    }
+    env_py -> versions: {
+      label: run pending revisions in a transaction
+      class: [generic_node]
+    }
+    versions -> db: {
+      label: "1. create tables"
+      class: [generic_node]
+    }
+    versions -> db: {
+      label: "2. sentence_words: add word_audio_path"
+      class: [generic_node]
+    }
+    versions -> db: {
+      label: "3. stories: add title_en, drop title"
+      class: [generic_node]
+    }
+    versions -> db: {
+      label: "4. create word_sense_notes"
+      class: [generic_node]
+    }
+    versions -> db: {
+      label: "5. stories: add position (unique)"
+      class: [generic_node]
+    }
+    versions -> db: {
+      label: "6. bookmarks: one per user (PK user_id)"
+      class: [generic_node]
+    }
+  }
+  2_schema: {
+    _quality: {class: [styled]}
+    stories: {
+      class: [generic_node]
+      shape: sql_table
+      id: {
+        class: [generic_node]
+        label: uuid
+        constraint: primary_key
+      }
+      position: {
+        class: [generic_node]
+        label: int
+        constraint: unique
+      }
+      title_hi: {
+        class: [generic_node]
+        label: string
+      }
+      title_en: {
+        class: [generic_node]
+        label: string
+      }
+      author: {
+        class: [generic_node]
+        label: string
+      }
+      source_url: {
+        class: [generic_node]
+        label: string
+      }
+      created_at: {
+        class: [generic_node]
+        label: timestamptz
+      }
+      label: Stories
+    }
+    sentences: {
+      class: [generic_node]
+      shape: sql_table
+      id: {
+        class: [generic_node]
+        label: uuid
+        constraint: primary_key
+      }
+      story_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      sequence_num: {
+        class: [generic_node]
+        label: int
+      }
+      devanagari: {
+        class: [generic_node]
+        label: text
+      }
+      romanized: {
+        class: [generic_node]
+        label: text
+      }
+      english: {
+        class: [generic_node]
+        label: text
+      }
+      audio_path: {
+        class: [generic_node]
+        label: string
+      }
+      label: Sentences
+    }
+    lemmas: {
+      class: [generic_node]
+      shape: sql_table
+      id: {
+        class: [generic_node]
+        label: uuid
+        constraint: primary_key
+      }
+      devanagari: {
+        class: [generic_node]
+        label: string
+        constraint: unique
+      }
+      romanized: {
+        class: [generic_node]
+        label: string
+      }
+      part_of_speech: {
+        class: [generic_node]
+        label: string
+      }
+      gender: {
+        class: [generic_node]
+        label: string
+      }
+      label: Lemmas
+    }
+    word_senses: {
+      class: [generic_node]
+      shape: sql_table
+      id: {
+        class: [generic_node]
+        label: uuid
+        constraint: primary_key
+      }
+      lemma_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      english_definition: {
+        class: [generic_node]
+        label: text
+      }
+      usage_notes: {
+        class: [generic_node]
+        label: text
+      }
+      label: Word Senses
+    }
+    sentence_words: {
+      class: [generic_node]
+      shape: sql_table
+      id: {
+        class: [generic_node]
+        label: uuid
+        constraint: primary_key
+      }
+      sentence_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      position: {
+        class: [generic_node]
+        label: int
+      }
+      surface_devanagari: {
+        class: [generic_node]
+        label: string
+      }
+      surface_romanized: {
+        class: [generic_node]
+        label: string
+      }
+      english_gloss: {
+        class: [generic_node]
+        label: string
+      }
+      lemma_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      word_sense_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      word_audio_path: {
+        class: [generic_node]
+        label: string
+      }
+      label: Sentence Words
+    }
+    word_sense_notes: {
+      class: [generic_node]
+      shape: sql_table
+      word_sense_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: [primary_key; foreign_key]
+      }
+      display_gloss: {
+        class: [generic_node]
+        label: text
+      }
+      updated_at: {
+        class: [generic_node]
+        label: timestamptz
+      }
+      label: Word Sense Notes
+    }
+    users: {
+      class: [generic_node]
+      shape: sql_table
+      id: {
+        class: [generic_node]
+        label: uuid
+        constraint: primary_key
+      }
+      email: {
+        class: [generic_node]
+        label: string
+        constraint: unique
+      }
+      display_name: {
+        class: [generic_node]
+        label: string
+      }
+      created_at: {
+        class: [generic_node]
+        label: timestamptz
+      }
+      label: Users
+    }
+    magic_links: {
+      class: [generic_node]
+      shape: sql_table
+      id: {
+        class: [generic_node]
+        label: uuid
+        constraint: primary_key
+      }
+      user_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      token: {
+        class: [generic_node]
+        label: string
+        constraint: unique
+      }
+      expires_at: {
+        class: [generic_node]
+        label: timestamptz
+      }
+      used_at: {
+        class: [generic_node]
+        label: timestamptz
+      }
+      label: Magic Links
+    }
+    bookmarks: {
+      class: [generic_node]
+      shape: sql_table
+      user_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: [primary_key; foreign_key]
+      }
+      story_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      sentence_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      updated_at: {
+        class: [generic_node]
+        label: timestamptz
+      }
+      label: Bookmarks
+    }
+    user_word_reads: {
+      class: [generic_node]
+      shape: sql_table
+      id: {
+        class: [generic_node]
+        label: uuid
+        constraint: primary_key
+      }
+      user_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      sentence_word_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      read_at: {
+        class: [generic_node]
+        label: timestamptz
+      }
+      label: User Word Reads
+    }
+    user_sentence_reads: {
+      class: [generic_node]
+      shape: sql_table
+      id: {
+        class: [generic_node]
+        label: uuid
+        constraint: primary_key
+      }
+      user_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      sentence_id: {
+        class: [generic_node]
+        label: uuid
+        constraint: foreign_key
+      }
+      read_at: {
+        class: [generic_node]
+        label: timestamptz
+      }
+      label: User Sentence Reads
+    }
+    sentences.story_id -> stories.id: {
+      class: [generic_edge]
+    }
+    word_senses.lemma_id -> lemmas.id: {
+      class: [generic_edge]
+    }
+    sentence_words.sentence_id -> sentences.id: {
+      class: [generic_edge]
+    }
+    sentence_words.lemma_id -> lemmas.id: {
+      class: [generic_edge]
+    }
+    sentence_words.word_sense_id -> word_senses.id: {
+      class: [generic_edge]
+    }
+    word_sense_notes.word_sense_id -> word_senses.id: {
+      class: [generic_edge]
+    }
+    magic_links.user_id -> users.id: {
+      class: [generic_edge]
+    }
+    bookmarks.user_id -> users.id: {
+      class: [generic_edge]
+    }
+    bookmarks.story_id -> stories.id: {
+      class: [generic_edge]
+    }
+    bookmarks.sentence_id -> sentences.id: {
+      class: [generic_edge]
+    }
+    user_word_reads.user_id -> users.id: {
+      class: [generic_edge]
+    }
+    user_word_reads.sentence_word_id -> sentence_words.id: {
+      class: [generic_edge]
+    }
+    user_sentence_reads.user_id -> users.id: {
+      class: [generic_edge]
+    }
+    user_sentence_reads.sentence_id -> sentences.id: {
+      class: [generic_edge]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useId } from 'react'
+import { useState, useEffect, useRef, useId, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import mermaid from 'mermaid'
 import { normalizeToCanonical } from '../lib/yamlExtract'
@@ -35,7 +35,7 @@ const MermaidPanel: React.FC<MermaidPanelProps> = ({ diagramPath }) => {
   // Server endpoints take the repo-relative path (canonical minus the leading /)
   const serverPath = canonicalPath.startsWith('/') ? canonicalPath.slice(1) : canonicalPath
 
-  const renderMermaid = async (source: string, signal: AbortSignal) => {
+  const renderMermaid = useCallback(async (source: string, signal: AbortSignal) => {
     if (signal.aborted) return
     // Clean up any leftover element from a previous render (e.g. from HMR or StrictMode)
     if (lastMermaidIdRef.current) {
@@ -62,9 +62,9 @@ const MermaidPanel: React.FC<MermaidPanelProps> = ({ diagramPath }) => {
         setSvgContent('')
       }
     }
-  }
+  }, [diagramId])
 
-  const fetchAndRender = async (signal: AbortSignal, silent = false) => {
+  const fetchAndRender = useCallback(async (signal: AbortSignal, silent = false) => {
     try {
       let res = await fetch(`/api/mmd/source/${serverPath}?t=${Date.now()}`, { signal })
       if (!res.ok) {
@@ -84,7 +84,7 @@ const MermaidPanel: React.FC<MermaidPanelProps> = ({ diagramPath }) => {
         setError(err instanceof Error ? err.message : String(err))
       }
     }
-  }
+  }, [canonicalPath, serverPath, renderMermaid])
 
   useEffect(() => {
     if (!diagramPath) return
@@ -163,7 +163,7 @@ const MermaidPanel: React.FC<MermaidPanelProps> = ({ diagramPath }) => {
         lastMermaidIdRef.current = null
       }
     }
-  }, [diagramPath])
+  }, [diagramPath, canonicalPath, fetchAndRender])
 
   if (error) {
     return (

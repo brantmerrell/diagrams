@@ -1,0 +1,265 @@
+**.style.text-transform: none
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  1_architecture: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./RAG.md
+      link: ./RAG.md
+    }
+    _quality: {class: [compiles]}
+    user_interface: {
+      class: [generic_node]
+      label: User Interface
+      user: {
+        class: [generic_node]
+        shape: person
+        label: User
+      }
+      chat_interface: {
+        class: [obj_client]
+        label: Chat Interface\n(Web/Mobile/API)
+      }
+      user -> chat_interface: {
+        class: [generic_edge]
+        label: query/prompt
+      }
+    }
+    orchestration_layer: {
+      class: [generic_node]
+      label: Orchestration & Integration Layer
+      api_gateway: {
+        class: [generic_node]
+        label: API Gateway\n(Auth, Rate Limiting)
+      }
+      rag_orchestrator: {
+        class: [generic_node]
+        label: RAG Orchestrator\n(LangChain/LlamaIndex)
+      }
+      prompt_engineer: {
+        class: [generic_node]
+        label: Prompt Engineering\nService
+        wiki: {
+          link: https://en.wikipedia.org/wiki/Prompt_engineering
+          class: [_link]
+          label: Wiki
+        }
+      }
+      query_router: {
+        class: [cond]
+        label: Query Router\n& Intent Analysis
+      }
+      api_gateway -> rag_orchestrator: {
+        class: [generic_edge]
+      }
+      rag_orchestrator -> query_router: {
+        class: [generic_edge]
+      }
+      query_router -> prompt_engineer: {
+        class: [generic_edge]
+      }
+    }
+    retrieval_system: {
+      class: [generic_node]
+      label: Knowledge Retrieval System
+      ingestion_pipeline: {
+        class: [generic_node]
+        label: Data Ingestion Pipeline
+        data_sources: {
+          class: [generic_node; multiple]
+          label: Data Sources\n(PDFs, Docs, APIs,\nDatabases, Websites)
+        }
+        text_processor: {
+          class: [generic_node]
+          label: Text Processing\n(Chunking, Cleaning)
+          wiki: {
+            link: https://en.wikipedia.org/wiki/Text_segmentation
+            class: [_link]
+            label: Wiki
+          }
+        }
+        embedding_model: {
+          class: [generic_node]
+          label: Embedding Model\n(BERT, Sentence-T5)
+          wiki: {
+            link: https://en.wikipedia.org/wiki/Word_embedding
+            class: [_link]
+            label: Wiki
+          }
+        }
+        data_sources -> text_processor: {
+          class: [generic_edge]
+          label: extract & chunk
+        }
+        text_processor -> embedding_model: {
+          class: [generic_edge]
+          label: generate embeddings
+        }
+      }
+      vector_store: {
+        class: [obj_db]
+        label: Vector Database\n(Pinecone, Chroma,\nWeaviate, FAISS)
+      }
+      retrieval_engine: {
+        class: [generic_node]
+        label: Retrieval Engine\n(Similarity Search,\nHybrid Search)
+      }
+      metadata_store: {
+        class: [obj_db]
+        label: Metadata Store\n(Document Info,\nAccess Control)
+      }
+      ingestion_pipeline.embedding_model -> vector_store: {
+        class: [generic_edge]
+        label: store vectors
+      }
+      ingestion_pipeline.text_processor -> metadata_store: {
+        class: [generic_edge]
+        label: store metadata
+      }
+      retrieval_engine -> vector_store: {
+        class: [generic_edge]
+        label: vector search
+      }
+      retrieval_engine -> metadata_store: {
+        class: [generic_edge]
+        label: metadata lookup
+      }
+    }
+    generation_system: {
+      class: [generic_node]
+      label: Generation System
+      context_merger: {
+        class: [generic_node]
+        label: Context Merger\n(Retrieved + Query)
+      }
+      llm_engine: {
+        class: [generic_node]
+        label: Large Language Model\n(GPT-4, Claude, Llama)
+      }
+      response_validator: {
+        class: [generic_node]
+        label: Response Validator\n(Fact Check,\nHallucination Detection)
+      }
+      context_merger -> llm_engine: {
+        class: [generic_edge]
+        label: augmented prompt
+      }
+      llm_engine -> response_validator: {
+        class: [generic_edge]
+        label: generated response
+      }
+    }
+    memory_layer: {
+      class: [generic_node]
+      label: Memory & Caching
+      conversation_memory: {
+        class: [generic_node]
+        label: Conversation\nMemory
+      }
+      retrieval_cache: {
+        class: [generic_node]
+        label: Retrieval Cache\n(Redis)
+      }
+      response_cache: {
+        class: [generic_node]
+        label: Response Cache
+      }
+    }
+    security_monitoring: {
+      class: [generic_node]
+      label: Security & Monitoring
+      auth_service: {
+        class: [generic_node]
+        label: Authentication\n& Authorization
+      }
+      audit_logger: {
+        class: [generic_node]
+        label: Audit Logging\n& Compliance
+      }
+      performance_monitor: {
+        class: [generic_node]
+        label: Performance\nMonitoring
+      }
+      cost_tracker: {
+        class: [generic_node]
+        label: Cost Tracking\n& Analytics
+      }
+    }
+    user_interface.chat_interface -> orchestration_layer.api_gateway: {
+      class: [generic_edge]
+    }
+    orchestration_layer.query_router -> retrieval_system.retrieval_engine: {
+      class: [generic_edge]
+      label: retrieve context
+    }
+    orchestration_layer.prompt_engineer -> generation_system.context_merger: {
+      class: [generic_edge]
+      label: create augmented prompt
+    }
+    retrieval_system.retrieval_engine -> generation_system.context_merger: {
+      class: [generic_edge]
+      label: relevant documents
+    }
+    generation_system.response_validator -> user_interface.chat_interface: {
+      class: [generic_edge]
+      label: validated response
+    }
+    orchestration_layer.rag_orchestrator <-> memory_layer.conversation_memory: {
+      class: [generic_edge]
+    }
+    retrieval_system.retrieval_engine <-> memory_layer.retrieval_cache: {
+      class: [generic_edge]
+    }
+    generation_system.llm_engine <-> memory_layer.response_cache: {
+      class: [generic_edge]
+    }
+    orchestration_layer.api_gateway -- security_monitoring.auth_service: {
+      class: [generic_edge]
+    }
+    orchestration_layer.rag_orchestrator -- security_monitoring.audit_logger: {
+      class: [generic_edge]
+    }
+    generation_system.llm_engine -- security_monitoring.performance_monitor: {
+      class: [generic_edge]
+    }
+    retrieval_system.vector_store -- security_monitoring.cost_tracker: {
+      class: [generic_edge]
+    }
+  }
+  2_self_rag_pattern: {
+    label: Self-RAG
+    _quality: {class: [compiles]}
+    wiki: {
+      link: https://en.wikipedia.org/wiki/Retrieval-augmented_generation
+      class: [_link]
+      label: Wiki
+    }
+    self_reflector: {
+      class: [generic_node]
+      label: Self-Reflection\nModel
+    }
+    quality_assessor: {
+      class: [cond]
+      label: Quality\nAssessment
+    }
+    refinement_loop: {
+      class: [generic_node]
+      label: Iterative\nRefinement
+    }
+    self_reflector -> quality_assessor: {
+      class: [generic_edge]
+      label: evaluate response
+    }
+    quality_assessor -> refinement_loop: {
+      class: [generic_edge]
+      label: if inadequate
+    }
+    refinement_loop -> self_reflector: {
+      class: [generic_edge]
+      label: retry with feedback
+    }
+  }
+}

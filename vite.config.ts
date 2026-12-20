@@ -36,7 +36,13 @@ export default defineConfig(({ mode }) => {
         // Diagram SVGs are d2's compiled output, served from disk by the backend.
         // Any repo-relative .svg path qualifies (diagrams are no longer confined
         // to tech/), but vite's own module/asset routes must not be intercepted.
-        '^/(?!@|src/|node_modules/|assets/|vite\\.svg).*\\.svg$': {
+        // The navigator's pointers.yaml, polled from the backend.
+        '^/pointers\\.yaml': {
+          target: backendTarget,
+          changeOrigin: true,
+        },
+        // The viewer appends ?t=<timestamp> to bust caches, so allow a query string.
+        '^/(?!@|src/|node_modules/|assets/|vite\\.svg).*\\.svg(\\?.*)?$': {
           target: backendTarget,
           changeOrigin: true,
         },

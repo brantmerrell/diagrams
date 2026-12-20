@@ -1,0 +1,52 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_fetch_text: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./fetch_text.md
+      link: ./fetch_text.md
+    }
+    _quality: {class: [styled]}
+    shape: sequence_diagram
+    developer: {
+      shape: c4-person
+      class: [generic_node]
+      label: Developer
+    }
+    script: {
+      label: "fetch_text.py [1][2]"
+      class: [generic_node]
+    }
+    wikisource: "Hindi Wikisource" {
+      class: [generic_node]
+      icon: ../../icons/wikisource.png
+      shape: image
+    }
+    fs: {
+      label: data/raw
+      class: [generic_node]
+      icon: ../../icons/folder.svg
+      shape: image
+    }
+    developer -> script: {
+      label: "python fetch_text.py \"<page title>\""
+      class: [generic_node]
+    }
+    script -> wikisource: {
+      label: "GET /w/api.php?action=parse&page=<title>&prop=text"
+      class: [generic_node]
+    }
+    script -> fs: {
+      label: "write <slug>.txt (Devanagari prose)"
+      class: [generic_node]
+    }
+    script -> fs: {
+      label: "write <slug>.json (title_hi, slug, source_url, author, char_count)"
+      class: [generic_node]
+    }
+  }
+}

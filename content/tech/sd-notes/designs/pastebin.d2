@@ -1,0 +1,232 @@
+**.style.text-transform: none
+direction: down
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  **.style.text-transform: none
+
+  1_pastebin: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./pastebin.md
+      link: ./pastebin.md
+    }
+    _quality: {class: [compiles]}
+    Analytics: {
+      class: [generic_node; multiple]
+      label: Analytics
+    }
+    Client: {
+      class: [obj_client]
+    }
+    DNS: {
+      class: [generic_node]
+      grid-columns: 1
+      wiki: {
+        link: https://en.wikipedia.org/wiki/Domain_Name_System
+        class: [_link]
+        label: Wiki
+      }
+      diagram: {
+        link: ../../sd-notes/tools/dns.d2
+        class: [_link]
+        label: Diagram
+      }
+      label: DNS
+    }
+    CDN: {
+      class: [generic_node]
+      grid-columns: 1
+      wiki: {
+        link: https://en.wikipedia.org/wiki/Content_delivery_network
+        class: [_link]
+        label: Wiki
+      }
+      diagram: {
+        link: ../../sd-notes/tools/cdn.d2
+        class: [_link]
+        label: Diagram
+      }
+      label: CDN
+    }
+    ObjectStore: {
+      label: "Object\n Store [8]"
+      class: [obj_db]
+      wiki: {
+        link: https://en.wikipedia.org/wiki/Object_storage
+        class: [_link]
+        label: Wiki
+      }
+    }
+    LoadBalancer: {
+      label: Load\n Balancer
+      class: [generic_node; multiple]
+      grid-columns: 1
+      wiki: {
+        link: https://en.wikipedia.org/wiki/Load_balancing_(computing)
+        class: [_link]
+        label: Wiki
+      }
+      diagram: {
+        link: ../../sd-notes/tools/load_balancer.d2
+        class: [_link]
+        label: Diagram
+      }
+    }
+    MemoryCache: {
+      label: Memory\n Cache
+      class: [generic_node; multiple]
+      grid-columns: 1
+      wiki: {
+        link: https://en.wikipedia.org/wiki/Cache_(computing)
+        class: [_link]
+        label: Wiki
+      }
+      diagram: {
+        link: ../../sd-notes/tools/application_caching.d2
+        class: [_link]
+        label: Diagram
+      }
+    }
+    notes: {
+      class: [note]
+      label: "notes [1][2][3][4]"
+    }
+    ReadAPI: {
+      class: [generic_node; multiple]
+      label: "Read\n API [5]"
+    }
+    SQLAnalytics: {
+      label: SQL\n Analytics
+      class: [obj_db]
+      grid-columns: 1
+      wiki: {
+        link: https://en.wikipedia.org/wiki/Relational_database
+        class: [_link]
+        label: Wiki
+      }
+      diagram: {
+        link: ../../sd-notes/tools/rdbms.d2
+        class: [_link]
+        label: Diagram
+      }
+    }
+    SQLReadReplicas: {
+      label: SQL\n Read\n Replicas
+      class: [obj_db; multiple]
+      grid-columns: 1
+      wiki: {
+        link: https://en.wikipedia.org/wiki/Replication_(computing)
+        class: [_link]
+        label: Wiki
+      }
+      diagram: {
+        link: ../../sd-notes/tools/rdbms_scaling.d2
+        class: [_link]
+        label: Diagram
+      }
+    }
+    SQLWriteMasterSlave: {
+      label: "SQL\n Write\n Master-\n Slave [9]"
+      class: [obj_db; multiple]
+      pastes: {
+        class: [generic_node]
+        shape: sql_table
+        shortlink: {
+          class: [generic_node]
+          label: char(7) NOT NULL
+          constraint: primary_key
+        }
+        expiration_length_in_minutes: {
+          class: [generic_node]
+          label: int NOT NULL
+        }
+        created_at: {
+          class: [generic_node]
+          label: datetime NOT NULL
+          constraint: index
+        }
+        paste_path: {
+          class: [generic_node]
+          label: varchar(255) NOT NULL
+        }
+        label: Pastes
+      }
+      wiki: {
+        link: https://en.wikipedia.org/wiki/Replication_(computing)
+        class: [_link]
+        label: Wiki
+      }
+      diagram: {
+        link: ../../sd-notes/tools/rdbms_scaling.d2
+        class: [_link]
+        label: Diagram
+      }
+    }
+    WebServer: {
+      label: "Web\n Server [6]"
+      class: [generic_node; multiple]
+      wiki: {
+        link: https://en.wikipedia.org/wiki/Reverse_proxy
+        class: [_link]
+        label: Wiki
+      }
+      diagram: {
+        link: ../../sd-notes/tools/reverse_proxy.d2
+        class: [_link]
+        label: Diagram
+      }
+    }
+    WriteAPI: {
+      label: "Write\n API [7]"
+      class: [generic_node; multiple]
+    }
+    Analytics -> ObjectStore: {
+      class: [generic_edge]
+    }
+    Analytics -> SQLAnalytics: {
+      class: [generic_edge]
+    }
+    LoadBalancer -> WebServer: {
+      class: [generic_edge]
+    }
+    CDN -> ObjectStore: {
+      class: [generic_edge]
+    }
+    Client -> CDN: {
+      class: [generic_edge]
+    }
+    Client -> DNS: {
+      class: [generic_edge]
+    }
+    Client -> LoadBalancer: {
+      class: [generic_edge]
+    }
+    notes -- WebServer: {
+      class: [invis]
+    }
+    ReadAPI -> SQLReadReplicas: {
+      class: [generic_edge]
+    }
+    ReadAPI -> MemoryCache: {
+      class: [generic_edge]
+    }
+    ReadAPI -> ObjectStore: {
+      class: [generic_edge]
+    }
+    WebServer -> ReadAPI: {
+      class: [generic_edge]
+    }
+    WebServer -> WriteAPI: {
+      class: [generic_edge]
+    }
+    WriteAPI -> SQLWriteMasterSlave: {
+      class: [generic_edge]
+    }
+    WriteAPI -> SQLWriteMasterSlave: {
+      class: [generic_edge]
+    }
+  }
+}

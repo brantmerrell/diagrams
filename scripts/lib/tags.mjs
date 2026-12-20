@@ -14,7 +14,7 @@ const CLASS_FILE = 'tags.d2'
 // doesn't re-scan build output. Mirrors server.js's SVG_DENY list.
 const EXCLUDE_DIRS = new Set(['node_modules', 'dist', 'src', '.git', '.github', 'public', 'icons', 'scripts'])
 
-export function* walkD2Files(dir) {
+export function* walkFiles(dir, ext = '.d2') {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     // Private mounts (e.g. tech/cardforge → a Drive-synced folder outside the
     // repo) are symlinks, which Dirent reports as neither file nor directory.
@@ -25,11 +25,15 @@ export function* walkD2Files(dir) {
     }
     if (isDir) {
       if (EXCLUDE_DIRS.has(entry.name)) continue
-      yield* walkD2Files(path.join(dir, entry.name))
-    } else if (entry.name.endsWith('.d2')) {
+      yield* walkFiles(path.join(dir, entry.name), ext)
+    } else if (entry.name.endsWith(ext)) {
       yield path.join(dir, entry.name)
     }
   }
+}
+
+export function walkD2Files(dir) {
+  return walkFiles(dir, '.d2')
 }
 
 /** Top-level keys of the quality-classes d2 file, e.g. ["compiles", "styled", "coherent"]. */

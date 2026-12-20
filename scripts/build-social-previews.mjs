@@ -34,6 +34,7 @@ import { walkD2Files } from './lib/tags.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(root, 'dist')
+const content = path.join(root, 'content')
 const siteUrl = 'https://diagrams.jbm.eco'
 
 // Strip the root template's own generic og:/twitter: tags (and the comment
@@ -128,11 +129,11 @@ let pageCount = 0
 let pngCount = 0
 let failCount = 0
 
-for (const d2File of walkD2Files(root)) {
+for (const d2File of walkD2Files(content)) {
   // tags.d2 defines the quality-tag vocabulary rather than being a diagram
   // itself (see scripts/lib/tags.mjs) — skip it here for the same reason.
   if (path.basename(d2File) === 'tags.d2') continue
-  const relD2 = path.relative(root, d2File).replace(/\\/g, '/') // e.g. tech/foo/bar.d2
+  const relD2 = path.relative(content, d2File).replace(/\\/g, '/') // e.g. tech/foo/bar.d2
   const diagramName = path.basename(d2File, '.d2')
   const summary = extractSummary(fs.readFileSync(d2File, 'utf8'))
 

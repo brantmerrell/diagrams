@@ -1,0 +1,119 @@
+**.style.text-transform: none
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  1_producer_consumer_pattern: {
+    _quality: {class: [compiles]}
+    ...@"../../design-patterns/producer-consumer".layers.1_pattern
+    _markdown: {
+      class: [_pair_link]
+      label: ./asynchronism.md
+      link: ./asynchronism.md
+    }
+    _markdown: {
+      class: [_pair_link]
+      label: ./asynchronism.md
+      link: ./asynchronism.md
+    }
+    producers.p1.label: "web request"
+    producers.p2.label: "scheduled job"
+    queue: {
+      label: "Message Queue"
+    }
+    consumers.c1.label: "worker 1"
+    consumers.c2.label: "worker 2"
+    backpressure: {
+      label: "rate_limiter /\nbuffer_manager /\ncircuit_breaker /\nload_shedder"
+    }
+  }
+  2_unsorted: {
+    # System components that handle back pressure
+    producer: {
+      class: [generic_node]
+      label: Producer
+    }
+    queue: {
+      class: [obj_queue]
+      label: Message Queue
+    }
+    consumer: {
+      class: [generic_node]
+      label: Consumer
+    }
+    queue_monitor: {
+      class: [generic_node]
+      label: Queue Monitor
+      shape: diamond
+    }
+    # Back pressure strategies as system behaviors
+    strategies: {
+      class: [generic_node]
+      rate_limiter: {
+        class: [generic_node]
+        label: Rate Limiter
+        shape: hexagon
+      }
+      circuit_breaker: {
+        class: [generic_node]
+        label: Circuit Breaker
+        shape: hexagon
+      }
+      buffer_manager: {
+        class: [generic_node]
+        label: Buffer Manager
+        shape: hexagon
+      }
+      load_shedder: {
+        class: [generic_node]
+        label: Load Shedder
+        shape: hexagon
+      }
+      label: Strategies
+    }
+    producer -> queue: {
+      class: [generic_edge]
+    }
+    queue -> consumer: {
+      class: [generic_edge]
+    }
+    queue_monitor -> queue: {
+      class: [generic_edge]
+      label: monitors
+    }
+    queue_monitor -> strategies.rate_limiter: {
+      class: [generic_edge]
+      label: high load
+    }
+    queue_monitor -> strategies.circuit_breaker: {
+      class: [generic_edge]
+      label: system stress
+    }
+    queue_monitor -> strategies.buffer_manager: {
+      class: [generic_edge]
+      label: manageable load
+    }
+    queue_monitor -> strategies.load_shedder: {
+      class: [generic_edge]
+      label: overload
+    }
+    strategies.rate_limiter -> producer: {
+      class: [generic_edge]
+      label: slow down
+    }
+    strategies.circuit_breaker -> producer: {
+      class: [generic_edge]
+      label: reject requests
+    }
+    strategies.buffer_manager -> queue: {
+      class: [generic_edge]
+      label: expand capacity
+    }
+    strategies.load_shedder -> queue: {
+      class: [generic_edge]
+      label: drop requests
+    }
+    _quality: {class: [styled]}
+  }
+}

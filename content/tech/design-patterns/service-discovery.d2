@@ -1,0 +1,62 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_pattern: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./service-discovery.md
+      link: ./service-discovery.md
+    }
+    _quality: {class: [styled]}
+    registry: "Service registry" {
+      class: [generic_node]
+      entries: "name -> host:port" {
+        class: [data]
+      }
+      health: "health check" {
+        class: [generic_node]
+      }
+    }
+    instance_1: "Instance 1\n:ephemeral" {
+      class: [generic_node]
+    }
+    instance_2: "Instance 2\n:ephemeral" {
+      class: [generic_node]
+    }
+    client: {
+      label: "Client"
+      class: [obj_client]
+    }
+    registry.entries <- instance_1: {
+      label: "register"
+      class: [generic_edge]
+    }
+    registry.entries <- instance_2: {
+      label: "register"
+      class: [generic_edge]
+    }
+    registry.health -> instance_1: {
+      label: "probe"
+      class: [generic_edge]
+    }
+    registry.health -> instance_2: {
+      label: "probe"
+      class: [generic_edge]
+    }
+    client -> registry.entries: {
+      label: "resolve(name)"
+      class: [generic_edge]
+    }
+    client <- registry.entries: {
+      label: "host:port"
+      class: [generic_edge]
+    }
+    client -> instance_2: {
+      label: "connect"
+      class: [generic_edge]
+    }
+  }
+}

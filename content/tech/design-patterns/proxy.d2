@@ -1,0 +1,60 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_pattern: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./proxy.md
+      link: ./proxy.md
+    }
+    _quality: {class: [compiles]}
+    direction: down
+    client: {
+      label: "Client"
+      class: [obj_client]
+    }
+    subject: "Subject\n(shared interface)" {
+      class: [generic_node]
+      request: "request()" {
+        class: [generic_node]
+      }
+    }
+    proxy: "Proxy" {
+      class: [generic_node]
+      request: "request()" {
+        class: [generic_node]
+      }
+      control: "check / cache / route" {
+        class: [generic_node]
+      }
+    }
+    real: "RealSubject" {
+      class: [generic_node]
+      request: "request()" {
+        class: [generic_node]
+      }
+    }
+    client -> proxy.request: {
+      label: "calls"
+      class: [generic_edge]
+    }
+    proxy.request -> proxy.control: {
+      class: [generic_edge]
+    }
+    proxy.control -> real.request: {
+      label: "delegates"
+      class: [generic_edge]
+    }
+    proxy -> subject: {
+      label: "implements"
+      class: [invis]
+    }
+    real -> subject: {
+      label: "implements"
+      class: [invis]
+    }
+  }
+}

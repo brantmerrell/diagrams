@@ -1,0 +1,91 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_strategy_pattern: {
+    _quality: {class: [styled]}
+
+    ...@"../design-patterns/strategy".layers.1_pattern
+    _markdown: {
+      class: [_pair_link]
+      label: ./blender_renderer.md
+      link: ./blender_renderer.md
+    }
+    client: {
+      label: "blender"
+    }
+    context: {
+      label: "connector_service.py"
+    }
+    context.execute.label: "render()"
+    context.slot.label: "renderer backend"
+    iface: {
+      label: "renderer"
+    }
+    iface.run.label: "render(position)"
+    concrete_a: {
+      label: "Blender"
+    }
+    concrete_b: {
+      label: "diagon (ASCII)"
+    }
+    concrete_c: {
+      label: "SVG"
+    }
+  }
+  2_renderer: {
+    shape: sequence_diagram
+    _quality: {class: [styled]}
+    blender: {
+      class: [obj_client]
+      label: blender
+    }
+    init_py: {
+      label: __init__.py
+      class: [generic_node]
+    }
+    operator: {
+      label: operators.py
+      class: [generic_node]
+    }
+    connector_svc: {
+      label: connector_service.py
+      class: [generic_node]
+    }
+    connector: {
+      label: connector API
+      class: [generic_node]
+    }
+    blender -> init_py: {
+      class: [generic_edge]
+      label: "load addon"
+    }
+    blender -> operator: {
+      class: [generic_edge]
+      label: "click render button"
+    }
+    operator -> connector_svc: {
+      class: [generic_edge]
+      label: "fetch_<connection_type>(fen_string)"
+    }
+    connector_svc -> connector: {
+      class: [generic_edge]
+      label: "GET /<endpoint>?fen_string=<FEN>"
+    }
+    blender.note: 3D scene updated
+    blender -> operator: {
+      class: [generic_edge]
+      label: "submit move / undo"
+    }
+    operator -> connector_svc: {
+      class: [generic_edge]
+      label: "fetch_<connection_type>(new_fen)"
+    }
+    connector_svc -> connector: {
+      class: [generic_edge]
+      label: "GET /<endpoint>?fen_string=<new FEN>"
+    }
+  }
+}

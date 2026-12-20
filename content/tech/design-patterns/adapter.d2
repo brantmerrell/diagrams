@@ -1,0 +1,51 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  **.style.text-transform: none
+
+  1_pattern: {
+    _quality: {class: [styled]}
+    _markdown: {
+      class: [_pair_link]
+      label: ./adapter.md
+      link: ./adapter.md
+    }
+    client: {
+      label: "Client"
+      class: [obj_client]
+    }
+    target: "Target [1]" {
+      class: [generic_node]
+      request: "request()" {
+        class: [generic_node]
+      }
+    }
+    adapter: "Adapter [2]" {
+      class: [generic_node]
+      request: "request()" {
+        class: [generic_node]
+      }
+    }
+    adaptee: "Adaptee [3]" {
+      class: [generic_node]
+      specificRequest: "specificRequest()" {
+        class: [generic_node]
+      }
+    }
+    client -> target.request: {
+      label: "expects"
+      class: [generic_edge]
+    }
+    client -> adapter.request: {
+      label: "calls"
+      class: [generic_edge]
+    }
+    adapter.request -> adaptee.specificRequest: {
+      label: "translates to"
+      class: [generic_edge]
+    }
+  }
+}

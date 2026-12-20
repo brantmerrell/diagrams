@@ -1,0 +1,399 @@
+**.style.text-transform: none
+direction: right
+vars: @"../../vars/system-design.d2"
+classes: @"../../../classes"
+classes: @"../../../tags"
+
+layers: {
+  **.style.text-transform: none
+
+  1_mediator_pattern: {
+    _quality: {class: [compiles]}
+    ...@"../../design-patterns/mediator".layers.1_pattern
+    _markdown: {
+      class: [_pair_link]
+      label: ./connectors.md
+      link: ./connectors.md
+    }
+    _markdown: {
+      class: [_pair_link]
+      label: ./connectors.md
+      link: ./connectors.md
+    }
+    mediator: {
+      label: "Connector Management\n(registry)"
+    }
+    mediator.notify.label: "connect / execute / retry"
+    colleague_a: {
+      label: "AI Agent/Model"
+    }
+    colleague_b: {
+      label: "Connector"
+    }
+    colleague_c: {
+      label: "External System"
+    }
+  }
+  2_unsorted: {
+    direction: right
+    _quality: {class: [compiles]}
+    AIAgent: AI Agent/Model {
+      class: [generic_node]
+      shape: class
+      +model: {
+        class: [generic_node]
+        label: "+model"
+      }
+      +context: {
+        class: [generic_node]
+        label: "+context"
+      }
+      +plan(): {
+        class: [generic_node]
+        label: "+plan()"
+      }
+      +invokeConnector(): {
+        class: [generic_node]
+        label: "+invoke Connector()"
+      }
+      +augmentContext(): {
+        class: [generic_node]
+        label: "+augment Context()"
+      }
+      +learnFromResults(): {
+        class: [generic_node]
+        label: "+learn From Results()"
+      }
+    }
+    Connector: {
+      class: [generic_node]
+      shape: class
+      +name: {
+        class: [generic_node]
+        label: "+name"
+      }
+      +config: {
+        class: [generic_node]
+        label: "+config"
+      }
+      +credentials: {
+        class: [generic_node]
+        label: "+credentials"
+      }
+      +connect(): {
+        class: [generic_node]
+        label: "+connect()"
+      }
+      +execute(): {
+        class: [generic_node]
+        label: "+execute()"
+      }
+      +disconnect(): {
+        class: [generic_node]
+        label: "+disconnect()"
+      }
+      label: Connector
+    }
+    ConnectorManager: Connector Management {
+      class: [generic_node]
+      shape: class
+      +registry: {
+        class: [generic_node]
+        label: "+registry"
+      }
+      +authenticate(): {
+        class: [generic_node]
+        label: "+authenticate()"
+      }
+      +rateLimit(): {
+        class: [generic_node]
+        label: "+rate Limit()"
+      }
+      +monitor(): {
+        class: [generic_node]
+        label: "+monitor()"
+      }
+      +retry(): {
+        class: [generic_node]
+        label: "+retry()"
+      }
+    }
+    ExternalSystem: External System {
+      class: [generic_node]
+      shape: class
+      +endpoint: {
+        class: [generic_node]
+        label: "+endpoint"
+      }
+      +protocol: {
+        class: [generic_node]
+        label: "+protocol"
+      }
+    }
+    DataConnector: Data Connector {
+      class: [generic_node]
+      shape: class
+      +schema: {
+        class: [generic_node]
+        label: "+schema"
+      }
+      +fetch(): {
+        class: [generic_node]
+        label: "+fetch()"
+      }
+    }
+    ServiceConnector: Service Connector {
+      class: [generic_node]
+      shape: class
+      +scope: {
+        class: [generic_node]
+        label: "+scope"
+      }
+      +act(): {
+        class: [generic_node]
+        label: "+act()"
+      }
+    }
+    ToolConnector: Tool Connector {
+      class: [generic_node]
+      shape: class
+      +capability: {
+        class: [generic_node]
+        label: "+capability"
+      }
+      +run(): {
+        class: [generic_node]
+        label: "+run()"
+      }
+    }
+    RESTAPIConnector: REST API Connector {
+      class: [generic_node]
+      shape: class
+      +baseUrl: {
+        class: [generic_node]
+        label: "+base Url"
+      }
+      +invoke(): {
+        class: [generic_node]
+        label: "+invoke()"
+      }
+    }
+    DatabaseConnector: Database Connector {
+      class: [generic_node]
+      shape: class
+      +dsn: {
+        class: [generic_node]
+        label: "+dsn"
+      }
+      +query(): {
+        class: [generic_node]
+        label: "+query()"
+      }
+    }
+    FileSystemConnector: File System Connector {
+      class: [generic_node]
+      shape: class
+      +rootPath: {
+        class: [generic_node]
+        label: "+root Path"
+      }
+      +read(): {
+        class: [generic_node]
+        label: "+read()"
+      }
+      +write(): {
+        class: [generic_node]
+        label: "+write()"
+      }
+    }
+    StreamConnector: Real-time Stream Connector {
+      class: [generic_node]
+      shape: class
+      +topic: {
+        class: [generic_node]
+        label: "+topic"
+      }
+      +subscribe(): {
+        class: [generic_node]
+        label: "+subscribe()"
+      }
+    }
+    AuthConnector: Authentication Connector {
+      class: [generic_node]
+      shape: class
+      +provider: {
+        class: [generic_node]
+        label: "+provider"
+      }
+      +authenticate(): {
+        class: [generic_node]
+        label: "+authenticate()"
+      }
+    }
+    EmailSMSConnector: Email/SMS Connector {
+      class: [generic_node]
+      shape: class
+      +channel: {
+        class: [generic_node]
+        label: "+channel"
+      }
+      +send(): {
+        class: [generic_node]
+        label: "+send()"
+      }
+    }
+    CalendarConnector: Calendar Connector {
+      class: [generic_node]
+      shape: class
+      +calendarId: {
+        class: [generic_node]
+        label: "+calendar Id"
+      }
+      +schedule(): {
+        class: [generic_node]
+        label: "+schedule()"
+      }
+    }
+    PaymentConnector: Payment Connector {
+      class: [generic_node]
+      shape: class
+      +gateway: {
+        class: [generic_node]
+        label: "+gateway"
+      }
+      +charge(): {
+        class: [generic_node]
+        label: "+charge()"
+      }
+    }
+    WebSearchConnector: Web Search Connector {
+      class: [generic_node]
+      shape: class
+      +engine: {
+        class: [generic_node]
+        label: "+engine"
+      }
+      +search(): {
+        class: [generic_node]
+        label: "+search()"
+      }
+    }
+    CodeExecutionConnector: Code Execution Connector {
+      class: [generic_node]
+      shape: class
+      +runtime: {
+        class: [generic_node]
+        label: "+runtime"
+      }
+      +run(): {
+        class: [generic_node]
+        label: "+run()"
+      }
+    }
+    VisionConnector: Computer Vision Connector {
+      class: [generic_node]
+      shape: class
+      +model: {
+        class: [generic_node]
+        label: "+model"
+      }
+      +analyze(): {
+        class: [generic_node]
+        label: "+analyze()"
+      }
+    }
+    # Associations
+    AIAgent -- Connector: {
+      class: [generic_edge]
+      label: +invokes
+      source-arrowhead: 1
+      target-arrowhead: 1..*
+    }
+    ConnectorManager -- Connector: {
+      class: [generic_edge]
+      label: manages
+      source-arrowhead: 1
+      target-arrowhead: *
+    }
+    Connector -- ExternalSystem: {
+      class: [generic_edge]
+      label: connects to
+      source-arrowhead: *
+      target-arrowhead: 1
+    }
+    # Connector categories
+    DataConnector -> Connector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    ServiceConnector -> Connector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    ToolConnector -> Connector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    # Data connectors
+    RESTAPIConnector -> DataConnector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    DatabaseConnector -> DataConnector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    FileSystemConnector -> DataConnector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    StreamConnector -> DataConnector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    # Service connectors
+    AuthConnector -> ServiceConnector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    EmailSMSConnector -> ServiceConnector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    CalendarConnector -> ServiceConnector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    PaymentConnector -> ServiceConnector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    # Tool connectors
+    WebSearchConnector -> ToolConnector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    CodeExecutionConnector -> ToolConnector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+    VisionConnector -> ToolConnector: {
+      class: [generic_edge]
+      target-arrowhead.shape: triangle
+      target-arrowhead.style.filled: false
+    }
+  }
+}

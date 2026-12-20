@@ -1,0 +1,139 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  **.style.text-transform: none
+
+  1_recreate_attempt: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./docker-recreate-bug.md
+      link: ./docker-recreate-bug.md
+    }
+    label: "1. What make dev -> docker-compose up -d actually hit"
+    direction: down
+    _quality: {class: [compiles]}
+    make_dev: {
+      class: [obj_proc]
+      label: "make dev\n(hi repo)"
+    }
+    compose_up: {
+      class: [obj_proc]
+      label: "docker-compose up -d\nv1.29.2"
+    }
+    project_up: {
+      class: [obj_proc]
+      label: "project.up()\ncompose/project.py:697"
+    }
+    convergence: {
+      class: [obj_proc]
+      label: "execute_convergence_plan\nservice.py:579"
+    }
+    recreate: {
+      class: [obj_proc]
+      label: "_execute_convergence_recreate\nservice.py:499"
+    }
+    create_container: {
+      class: [obj_proc]
+      label: "create_container\nservice.py:330"
+    }
+    volume_merge: {
+      class: [obj_proc]
+      label: "_build_container_volume_options\nservice.py:960"
+    }
+    get_data_volumes: {
+      class: [obj_proc]
+      label: "get_container_data_volumes\nservice.py:1579"
+    }
+    make_dev -> compose_up: {
+      class: [generic_edge]
+    }
+    project_up <- compose_up: {
+      class: [generic_edge]
+    }
+    project_up -> convergence: {
+      class: [generic_edge]
+      label: "existing hi-db-1\nneeds recreating"
+    }
+    recreate <- convergence: {
+      class: [generic_edge]
+    }
+    recreate -> create_container: {
+      class: [generic_edge]
+    }
+    volume_merge <- create_container: {
+      class: [generic_edge]
+    }
+    volume_merge -> get_data_volumes: {
+      class: [generic_edge]
+    }
+    note: {
+      class: [generic_node]
+      shape: text
+      label: "get_container_data_volumes unconditionally reads\ncontainer.image_config['ContainerConfig'] to find the\nold container's declared volumes before merging them\ninto the new one. Both hi-db-1 and its child db\ncontainer failed here with the identical KeyError."
+    }
+  }
+  2_root_cause: {
+    label: "2. Why 'ContainerConfig' wasn't there"
+    direction: right
+    _quality: {class: [compiles]}
+    old_image: {
+      class: [generic_node]
+      shape: text
+      label: "hi-db-1's stored image config\n(created under an older\nDocker Engine)"
+    }
+    new_engine: {
+      class: [generic_node]
+      shape: text
+      label: "Docker Engine now running\n(newer image inspect schema)"
+    }
+    key_error: {
+      class: [obj_proc]
+      label: "KeyError: 'ContainerConfig'\ncompose 1.29.2, service.py:1579"
+    }
+    old_image -> key_error: {
+      class: [generic_edge]
+      label: "compose 1.29.2 assumes\nthe legacy top-level key\nstill exists"
+    }
+    new_engine -> key_error: {
+      class: [generic_edge]
+      label: "newer engines stopped\npopulating it the same way"
+    }
+    note: {
+      class: [generic_node]
+      shape: text
+      label: "This is a known docker-compose v1.29.2 incompatibility:\nit was last updated for an image metadata shape that\nnewer Docker Engine versions no longer produce, and v1 has\nno further releases to fix it. It only surfaces on\n*recreate* (an existing container already present) - never\non a first-time up with no prior container."
+    }
+  }
+  3_fix: {
+    direction: down
+    _quality: {class: [compiles]}
+    stale: {
+      class: [to_remove]
+      label: "hi-db-1 and the orphaned\n4a614cea4eac_hi-db-1\n(leftover from a prior\nfailed recreate)"
+    }
+    removed: {
+      class: [to_remove]
+      label: "docker rm <container>\n(no -v: volumes kept)"
+    }
+    fresh: {
+      class: [to_add]
+      label: "docker-compose up -d\ncreates a fresh container -\nno recreate path, no\nContainerConfig lookup"
+    }
+    stale -> removed: {
+      label: "remove by ID"
+      class: [generic_edge]
+    }
+    removed -> fresh: {
+      label: "compose sees no\nexisting container"
+      class: [generic_edge]
+    }
+    note: {
+      class: [generic_node]
+      shape: text
+      label: "The fix isn't a docker-compose upgrade (v1 is dead) - it's\nsidestepping the recreate code path entirely. Deleting the\nstale container (not its volumes) makes the next up a plain\ncreate, which never touches get_container_data_volumes. Safe\nto repeat any time this specific error resurfaces."
+    }
+  }
+}

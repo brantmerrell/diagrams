@@ -1,0 +1,63 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_pattern: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./producer-consumer.md
+      link: ./producer-consumer.md
+    }
+    _quality: {class: [styled]}
+    direction: right
+    producers: "Producers" {
+      class: [generic_node]
+      p1: "Producer 1" {
+        class: [generic_node]
+      }
+      p2: "Producer 2" {
+        class: [generic_node]
+      }
+    }
+    queue: "Bounded queue" {
+      class: [obj_queue]
+    }
+    consumers: "Consumers" {
+      class: [generic_node]
+      c1: "Consumer 1" {
+        class: [generic_node]
+      }
+      c2: "Consumer 2" {
+        class: [generic_node]
+      }
+    }
+    backpressure: "back-pressure\n(block / shed / buffer)" {
+      class: [cond]
+    }
+    producers.p1 -> queue: {
+      label: "enqueue"
+      class: [generic_edge]
+    }
+    producers.p2 -> queue: {
+      label: "enqueue"
+      class: [generic_edge]
+    }
+    queue -> consumers.c1: {
+      label: "dequeue"
+      class: [generic_edge]
+    }
+    queue -> consumers.c2: {
+      label: "dequeue"
+      class: [generic_edge]
+    }
+    queue -> backpressure: {
+      label: "full"
+      class: [generic_edge]
+    }
+    producers.p1 <- backpressure: {
+      class: [generic_edge]
+    }
+  }
+}

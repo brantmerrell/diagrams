@@ -1,0 +1,56 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+_markdown: {
+  class: [_pair_link]
+  label: ./data_sync.md
+  link: ./data_sync.md
+}
+_quality: {class: [styled]}
+seq_data_sync: {
+  class: [generic_node]
+  shape: sequence_diagram
+  developer: {
+    shape: c4-person
+    class: [generic_node]
+    label: Developer
+  }
+  heroku_cli: {
+    label: "Heroku CLI"
+    class: [generic_node]
+  }
+  docker: {
+    label: "Docker (hi-db-1)"
+    class: [generic_node]
+  }
+  local_db: {
+    label: "PostgreSQL (local)"
+    class: [generic_node]
+    icon: ../../icons/postgresql.svg
+    shape: image
+  }
+  heroku_db: {
+    label: "PostgreSQL (Heroku)"
+    class: [generic_node]
+    icon: ../../icons/postgresql.svg
+    shape: image
+  }
+  developer -> heroku_cli: {
+    label: "heroku config:get DATABASE_URL -a hi-api"
+    class: [generic_node]
+  }
+  developer -> docker: {
+    label: "docker exec hi-db-1 pg_dump -U postgres hindi_app"
+    class: [generic_node]
+  }
+  docker -> local_db: {
+    label: pg_dump
+    class: [generic_node]
+  }
+  local_db -> heroku_db: {
+    label: "psql \$DATABASE_URL (piped)"
+    class: [generic_node]
+  }
+  label: Seq Data Sync
+}

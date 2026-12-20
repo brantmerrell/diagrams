@@ -1,0 +1,18 @@
+# microservices
+
+[microservices.d2](./microservices.d2)
+
+```render d2
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+...@"./microservices.d2".layers.1_pattern
+```
+
+## Microservices
+One deployable per bounded context, each owning its own datastore. Services communicate over the network rather than in-process, and are released independently.
+
+The defining constraint is the private datastore, not the process count. Services that share one database are a distributed monolith — they gain the network's failure modes without gaining independent deployability.
+
+## Related Links
+- [application_layer.md](../sd-notes/tools/application_layer.md)

@@ -1,0 +1,51 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_pattern: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./cache-aside.md
+      link: ./cache-aside.md
+    }
+    direction: right
+    _quality: {class: [styled]}
+    app: "Application" {
+      class: [generic_node]
+    }
+    cache: "Cache" {
+      class: [generic_node]
+    }
+    db: "Database" {
+      class: [obj_db]
+    }
+    check: "in cache?" {
+      class: [cond]
+    }
+    app -> cache: {
+      label: "1. read"
+      class: [generic_edge]
+    }
+    cache -> check: {
+      class: [generic_edge]
+    }
+    check -> app: {
+      label: "hit — return"
+      class: [generic_edge]
+    }
+    check -> db: {
+      label: "miss — 2. read"
+      class: [generic_edge]
+    }
+    db -> cache: {
+      label: "3. populate (with TTL)"
+      class: [generic_edge]
+    }
+    cache -> app: {
+      label: "4. return"
+      class: [generic_edge]
+    }
+  }
+}

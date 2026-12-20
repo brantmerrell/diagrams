@@ -7,8 +7,9 @@ import { fileURLToPath } from 'url'
 import { buildTagsIndex } from './lib/tags.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
-const index = buildTagsIndex(root)
+const content = path.join(root, 'content')
+const index = buildTagsIndex(content)
 
-const outFile = path.join(root, 'tech', 'tags.json')
+const outFile = path.join(content, 'tech', 'tags.json')
 fs.writeFileSync(outFile, JSON.stringify(index, null, 2) + '\n')
-console.log(`wrote tech/tags.json (${index.vocabulary.length} tags, ${Object.keys(index.tags).length} tagged diagrams)`)
+console.log(`wrote content/tech/tags.json (${index.vocabulary.length} tags, ${Object.keys(index.tags).length} tagged diagrams)`)

@@ -1,0 +1,52 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  **.style.text-transform: none
+
+  1_pattern: {
+    _markdown: {
+      class: [_pair_link]
+      label: ./iterator.md
+      link: ./iterator.md
+    }
+    _quality: {class: [styled]}
+    client: {
+      label: "Client"
+      class: [obj_client]
+    }
+    aggregate: "Aggregate" {
+      class: [generic_node]
+      createIterator: "createIterator()" {
+        class: [generic_node]
+      }
+    }
+    iterator: "Iterator" {
+      class: [generic_node]
+      hasNext: "hasNext()" {
+        class: [generic_node]
+      }
+      next: "next()" {
+        class: [generic_node]
+      }
+    }
+    client -> aggregate.createIterator: {
+      label: "requests"
+      class: [generic_edge]
+    }
+    aggregate.createIterator -> iterator.hasNext: {
+      label: "returns"
+      class: [generic_edge]
+    }
+    client -> iterator.hasNext: {
+      label: "checks"
+      class: [generic_edge]
+    }
+    client -> iterator.next: {
+      label: "advances"
+      class: [generic_edge]
+    }
+  }
+}

@@ -92,8 +92,8 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
     setSearchParams(p, { replace: true })
   }
 
-  const matchesTag = useCallback(
-    makeMatchesTag(tagFilter, tags),
+  const matchesTag = useMemo(
+    () => makeMatchesTag(tagFilter, tags),
     [tagFilter, tags],
   )
 
