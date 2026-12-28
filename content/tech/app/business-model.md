@@ -4,11 +4,8 @@
 
 Contents:
 
-* [Added Value](#added-value)
-* [Monetization](#monetization)
-    - [Self-support phase](#self-support-phase)
-    - [Individual subscription](#individual-subscription)
-    - [Team subscription](#team-subscription)
+* [Intro](#intro)
+* [Career Growth](#career-growth)
 * [Scaling](#scaling)
     - [Core Content](#core-content)
     - [Content Management](#content-management)
@@ -19,7 +16,7 @@ Contents:
     - [Assisting the Technical Organization](#assisting-the-technical-organization)
     - [Assisting the Non-Technical Organization](#assisting-the-non-technical-organization)
 
-## Added Value
+## Intro
 
 Diagrams viewer is meant to provide an environment in which human intuition can thrive while processing information.  
 
@@ -55,11 +52,9 @@ _markdown: null
 
 The next level of maturity will be capable of collaboration. So it'll have roles-based edit & read access to particular diagrams.
 
-## Monetization
+## Career Growth
 
-### Self-support phase
-
-The diagrams app currently justifies itself financially by supporting its author's efforts as a software engineer.
+This app assists its author in a career as a software engineer. The workflow looks something like:
 
 ```render d2
 **.style.text-transform: none
@@ -97,14 +92,6 @@ More will be said about this at [workflow.md](./workflow.md), but for the purpos
 
 See the [Roadmap](#roadmap) table for how this phase maps to scaling.
 
-### Individual subscription
-
-Individual subscriptions will purchase AI integration and help desk support. 
-
-### Team subscription
-
-Enterprise subscriptions will purchase the same as personal subscriptions, but with automated AI responses to activities in Jira and Github, as well as proactive AI suggestions based on content. 
-
 ## Scaling
 
 ### Core Content
@@ -127,7 +114,7 @@ For example, a team that uses Google Drive can access a shared Drive folder thro
 
 Scaling describes what the app can do. The roadmap describes who it serves as those capabilities mature. Each phase leans on a scaling level and a monetization tier:
 
-| Roadmap phase | Scaling level it needs | Monetization |
+| Roadmap phase | Scaling level it needs | Career Growth |
 |---|---|---|
 | Superuser | Core Content | Self-support |
 | Technical Team | Content Management | Individual subscription |
@@ -156,4 +143,4 @@ Assisting a non-technical organization such as a school will come with its own s
 
 ## See Also
 
-[Corpus Code business model](../corpus-code/business-model.md)
+[Corpus Code business model](../digital-extensions/business-model.md)

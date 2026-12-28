@@ -6,7 +6,9 @@ classes: @"../tags"
 
 layers: {
   1_content: {
-    _quality: {class: [compiles]}
+    _quality: {
+      class: [compiles]
+    }
     _markdown: {
       class: [_pair_link]
       label: ./clipboard.md
@@ -34,7 +36,7 @@ layers: {
       }
     }
     registers: {
-      class: [generic_node]
+      class: [generic_node; bookmark]
       label: "Vim Registers"
       style: {
         fill: "#f0e8f8"
@@ -90,7 +92,6 @@ layers: {
       xclip: {
         class: [generic_node]
         label: "xclip (X11 only)"
-        style: {stroke: crimson; font-color: crimson}
       }
     }
     clipboards: {
@@ -181,7 +182,7 @@ layers: {
     clipboards.wayland_primary -> paste.middle_click: {
       class: [generic_edge]
     }
-    clipboards.wayland_clip -> commands.wl_paste: {
+    commands.wl_paste <- clipboards.wayland_clip: {
       class: [generic_edge]
       style: {stroke-dash: 3}
     }

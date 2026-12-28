@@ -7,7 +7,7 @@ A d2 file holds one or more boards. The viewer lists them in declaration order, 
 - **`layers:`** — independent views. Layers don't inherit from each other.
 - **`steps:`** — a sequence of states. Each step inherits everything from the steps before it, and changes only what differs.
 
-Use steps when each state builds on the one before, as in `content/chess_windmill.d2` or `content/tech/dev/ports.d2` (steps 0–2). Use layers when the views are unrelated.
+Use steps when each state builds on the one before, as in `content/chess/chess_windmill.d2` or `content/tech/dev/ports.d2` (steps 0–2). Use layers when the views are unrelated.
 
 Steps rules:
 

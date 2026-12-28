@@ -1,6 +1,17 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useSearchParams, useLocation } from 'react-router-dom'
 import { marked, type Token, type Tokens } from 'marked'
+import hljs from 'highlight.js/lib/core'
+import javascript from 'highlight.js/lib/languages/javascript'
+import typescript from 'highlight.js/lib/languages/typescript'
+import bash from 'highlight.js/lib/languages/bash'
+import json from 'highlight.js/lib/languages/json'
+import yaml from 'highlight.js/lib/languages/yaml'
+import xml from 'highlight.js/lib/languages/xml'
+import css from 'highlight.js/lib/languages/css'
+import makefile from 'highlight.js/lib/languages/makefile'
+import go from 'highlight.js/lib/languages/go'
+import python from 'highlight.js/lib/languages/python'
 import CodeView from './CodeView'
 import { useDiagramTheme, DiagramTheme } from '../hooks/useDiagramTheme'
 import { openLinkAnchorsInNewTab, resolveRelativeDiagramLinks, diagramDirOf } from '../lib/svgLinks'
@@ -23,8 +34,39 @@ type Segment =
 // contents) have nothing to land on. Give each heading a GitHub-style slug;
 // duplicates get -1, -2 … like GitHub does. `seenSlugs` resets per page.
 let seenSlugs = new Map<string, number>()
+
+// Fenced code blocks: highlight when the fence names a known language,
+// otherwise leave plain (never auto-detect, it mislabels prose and logs).
+hljs.registerLanguage('javascript', javascript)
+hljs.registerLanguage('typescript', typescript)
+hljs.registerLanguage('bash', bash)
+hljs.registerLanguage('json', json)
+hljs.registerLanguage('yaml', yaml)
+hljs.registerLanguage('xml', xml)
+hljs.registerLanguage('css', css)
+hljs.registerLanguage('go', go)
+hljs.registerLanguage('makefile', makefile)
+hljs.registerLanguage('python', python)
+hljs.registerAliases(['js', 'jsx', 'mjs'], { languageName: 'javascript' })
+hljs.registerAliases(['ts', 'tsx'], { languageName: 'typescript' })
+hljs.registerAliases(['sh', 'shell', 'zsh'], { languageName: 'bash' })
+hljs.registerAliases(['make'], { languageName: 'makefile' })
+hljs.registerAliases(['py'], { languageName: 'python' })
+hljs.registerAliases(['yml'], { languageName: 'yaml' })
+hljs.registerAliases(['html'], { languageName: 'xml' })
+
+const escapeHtml = (t: string) =>
+  t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
 marked.use({
   renderer: {
+    code({ text, lang }) {
+      const name = (lang ?? '').trim().split(/\s+/)[0]
+      const body = name && hljs.getLanguage(name)
+        ? hljs.highlight(text, { language: name, ignoreIllegals: true }).value
+        : escapeHtml(text)
+      return `<pre class="md-code"><code class="hljs${name ? ` language-${escapeHtml(name)}` : ''}">${body}</code></pre>\n`
+    },
     heading({ tokens, depth, text }) {
       const base = text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-')
       const n = seenSlugs.get(base) ?? 0

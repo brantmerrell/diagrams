@@ -2,21 +2,31 @@
 
 [asynchronism.d2](./asynchronism.d2)
 
+## Producer-consumer pattern
+
+This board applies the [producer-consumer](../../design-patterns/producer-consumer.md) pattern to asynchronism:
+
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./asynchronism.d2".layers.1_producer_consumer_pattern
+_markdown: null
+_quality: null
 ```
+
+## Unsorted
+
+The parts of asynchronism that don't fit the pattern yet:
 
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./asynchronism.d2".layers.2_unsorted
+_markdown: null
+_quality: null
 ```
-
-- [producer-consumer.md](../../design-patterns/producer-consumer.md)
 
 ## TODO
 
@@ -31,3 +41,7 @@ Questions on the back-pressure strategies:
 - unless there's a strategy called the "rate limiter" strategy, the "circuit breaker" strategy, etc
 - in which case these objects should have nodes and edges inside of them
 - TODO: do these deserve their own layers?
+
+## Related Links
+
+- [producer-consumer.md](../../design-patterns/producer-consumer.md)

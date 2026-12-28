@@ -18,11 +18,13 @@ steps: {
       link: ./business-model.md
     }
     person: {
+      class: [generic_node]
       label: user
       shape: person
     }
     agent: {
       label: AI
+      class: [generic_node]
       note: |md
         * Summary block of text
         * Summary block of text
@@ -30,10 +32,13 @@ steps: {
         * ...
         * ...
         * ...
-      |
+      | {
+        class: [note]
+      }
     }
     internet: {
       label: internet
+      class: [generic_node]
       note: |md
         * trivia
         * trivia
@@ -50,29 +55,43 @@ steps: {
         * documentation
         * news
         * ...
-      |
+      | {
+        class: [note]
+      }
     }
-    person -- agent
-    agent -- internet
+    person -- agent: {
+      class: [generic_edge]
+    }
+    agent -- internet: {
+      class: [generic_edge]
+    }
   }
   environment: {
     direction: right
     internet: null
     diagrams: {
       label: Diagrams
+      class: [generic_node]
       note: |md
         * A causes B
         * A correlates to C
         * ...
-      |
+      | {
+        class: [note]
+      }
     }
-    person -- diagrams
-    diagrams -- agent
+    person -- diagrams: {
+      class: [generic_edge]
+    }
+    diagrams -- agent: {
+      class: [generic_edge]
+    }
   }
   forward: {
     agent: null
     diagrams.note: null
     team: {
+      class: [generic_edge]
       shape: person
       style: {
         multiple: true
@@ -80,6 +99,7 @@ steps: {
     }
     team -> diagrams: {
       label: view
+      class: [generic_edge]
     }
   }
 }

@@ -7,58 +7,106 @@ classes: @"../../tags.d2"
 layers: {
   **.style.text-transform: none
 
-  1_raw_itertools: {
+  1_itertools: {
+    direction: down
     _markdown: {
       class: [_pair_link]
       label: ./minTasksToCancelForNoConflict.md
       link: ./minTasksToCancelForNoConflict.md
     }
     _quality: {class: [compiles]}
-    python: |py
-      def minTasksToCancelForNoConflict(digits):
-          import itertools
-          phone_keys = [
-              '0', '1', 'abc', 'def', 'ghi', 'jkl', 'mno', 'pqrs', 'tuv', 'wxyz'
-          ]
-          my_map = []
-          for digit in digits:
-              my_map.append(phone_keys[int(digit)])
-          output = []
-          for m in itertools.product(*my_map):
-              output.append(''.join(m))
-          return(output)
-    |
+    digits: {
+      class: [generic_node]
+      label: "digits"
+    }
+    map: {
+      class: [op]
+      label: "my_map\none string of letters per digit\n(phone_keys[int(digit)])"
+    }
+    product: {
+      class: [op]
+      label: "itertools.product(*my_map)"
+    }
+    join: {
+      class: [iter]
+      label: "''.join(m) for each combination"
+    }
+    output: {
+      class: [generic_node]
+      label: "output"
+    }
+    digits -> map: {
+      class: [generic_edge]
+    }
+    map -> product: {
+      class: [generic_edge]
+    }
+    product -> join: {
+      class: [generic_edge]
+    }
+    join -> output: {
+      class: [generic_edge]
+    }
   }
-  2_raw_dfs: {
+  2_dfs: {
+    direction: down
     _quality: {class: [compiles]}
-    python: |py
-      def minTasksToCancelForNoConflict(digits):
-          if not len(digits):
-              return []
-          keypad_map = {
-              '0': ['0'],
-              '1': ['1'],
-              '2': ['a', 'b','c'],
-              '3': ['d', 'e', 'f'],
-              '4': ['g', 'h', 'i'],
-              '5': ['j', 'k', 'l'],
-              '6': ['m', 'n', 'o'],
-              '7': ['p', 'q', 'r', 's'],
-              '8': ['t', 'u', 'v'],
-              '9': ['w', 'x', 'y', 'z']
-          }
-          result = []
-          path = []
-          def dfs(depth_i):
-              if depth_i == len(digits):
-                  result.append(''.join(path))
-                  return
-              for ch in keypad_map[digits[depth_i]]:
-                  path.append(ch)
-                  lexical(i + 1)
-                  path.pop()
-          dfs(0)
-          return result
-    |
+    keypad: {
+      class: [generic_node]
+      label: "keypad_map\ndigit -> letters"
+    }
+    dfs: {
+      class: [op]
+      label: "dfs(depth_i)"
+    }
+    end: {
+      class: [cond]
+      label: "depth_i == len(digits)?"
+    }
+    append: {
+      class: [generic_node]
+      label: "result.append(''.join(path))"
+    }
+    letters: {
+      class: [iter]
+      label: "for ch in keypad_map[digits[depth_i]]"
+    }
+    push: {
+      class: [generic_node]
+      label: "path.append(ch)"
+    }
+    recurse: {
+      class: [op]
+      label: "dfs(depth_i + 1)"
+    }
+    pop: {
+      class: [generic_node]
+      label: "path.pop()"
+    }
+    keypad -> dfs: {
+      class: [generic_edge]
+    }
+    dfs -> end: {
+      class: [generic_edge]
+    }
+    end -> append: {
+      class: [positive]
+    }
+    end -> letters: {
+      class: [negative]
+    }
+    letters -> push: {
+      class: [generic_edge]
+    }
+    push -> recurse: {
+      class: [generic_edge]
+    }
+    recurse -> pop: {
+      class: [generic_edge]
+    }
+    pop -> letters: {
+      class: [generic_edge]
+      label: "next ch"
+    }
   }
 }

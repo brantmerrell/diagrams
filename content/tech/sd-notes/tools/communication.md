@@ -2,27 +2,38 @@
 
 [communication.d2](./communication.d2)
 
+## HTTP
+
+A plain HTTP request, step by step:
+
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./communication.d2".layers.1_http
+_markdown: null
+_quality: null
 ```
+
+* DNS Lookup
+* TCP Handshake
+* HTTP Request
+* Server Processing
+* HTTP Response
+* TCP Close
+
+## WebSocket
+
+WebSocket communication:
 
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./communication.d2".layers.2_websocket
+_markdown: null
+_quality: null
 ```
-
-## Request Flow
-  * DNS Lookup
-  * TCP Handshake
-  * HTTP Request
-  * Server Processing
-  * HTTP Response
-  * TCP Close
 
 ## 3_grpc
 

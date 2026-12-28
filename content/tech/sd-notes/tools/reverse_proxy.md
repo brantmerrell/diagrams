@@ -2,21 +2,31 @@
 
 [reverse_proxy.d2](./reverse_proxy.d2)
 
+## Proxy pattern
+
+This board applies the [proxy](../../design-patterns/proxy.md) pattern to a reverse proxy:
+
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./reverse_proxy.d2".layers.1_proxy_pattern
+_markdown: null
+_quality: null
 ```
+
+## Unsorted
+
+The parts of a reverse proxy that don't fit the pattern yet:
 
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./reverse_proxy.d2".layers.2_reverse_proxy
+_markdown: null
+_quality: null
 ```
-
-- [proxy.md](../../design-patterns/proxy.md)
 
 ## TODO
 
@@ -33,3 +43,7 @@ classes: @"../../../tags"
 - `request_router`: why diamond? Is it a condition?
 - `request_router`: TODO class
 - `rate_limiter`: TODO class
+
+## Related Links
+
+- [proxy.md](../../design-patterns/proxy.md)

@@ -6,4 +6,4 @@
 
 What's an effective way to synergize the diagrams viewer with Corpus Code (CC)?
 
-See [diagrams business model](../diagrams/business-model.md)
+See [diagrams business model](../app/business-model.md)

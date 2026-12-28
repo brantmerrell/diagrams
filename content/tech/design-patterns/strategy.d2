@@ -11,16 +11,17 @@ layers: {
       label: ./strategy.md
       link: ./strategy.md
     }
+    direction: right
     client: {
       label: "Client"
       class: [obj_client]
     }
     context: "Context" {
       class: [generic_node]
-      execute: "execute()" {
+      slot: "strategy" {
         class: [generic_node]
       }
-      slot: "strategy" {
+      execute: "execute()" {
         class: [generic_node]
       }
     }

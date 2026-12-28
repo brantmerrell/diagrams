@@ -2,18 +2,30 @@
 
 [cdn.d2](./cdn.d2)
 
+## Proxy pattern
+
+This board applies the [proxy](../../design-patterns/proxy.md) pattern to a CDN:
+
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./cdn.d2".layers.1_proxy_pattern
+_markdown: null
+_quality: null
 ```
+
+## Unsorted
+
+The parts of a CDN that don't fit the pattern yet:
 
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./cdn.d2".layers.2_unsorted
+_markdown: null
+_quality: null
 ```
 
 ## Notes
@@ -23,11 +35,15 @@ classes: @"../../../tags"
 * **Cache-Control**: max-age, no-cache, no-store
 * **ETag**: Version-based validation
 * **Last-Modified**: Time-based validation
-## Cache Invalidation
+
+**Cache Invalidation**
+
 * **Purge**: Remove specific content
 * **Ban**: Remove by pattern/tag
 * **TTL Expiration**: Automatic cleanup
-## Cache Levels
+
+**Cache Levels**
+
 * **Browser Cache**: Client-side caching
 * **Edge Cache**: CDN point-of-presence
 * **Origin Shield**: Additional caching layer
@@ -49,3 +65,5 @@ TODO:
 - layers
 
 ## Related Links
+
+- [proxy.md](../../design-patterns/proxy.md)

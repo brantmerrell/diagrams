@@ -1,13 +1,14 @@
 ---
 about:
   - ./about.md
-  - ./tech/diagrams/business-model.md
+  - ./tech/app/business-model.md
 focus:
-  - ./tech/corpus-code/business-model.md
-  - ./tech/diagrams/business-model.d2
+  - ./tech/digital-extensions/business-model.md
+  - ./tech/app/business-model.d2
 chess:
-  - ./chess_windmill.md
-  - ./chessboard.md
+  - ./chess/chess_windmill.md
+  - ./chess/chess_windmill.d2
+  - ./chess/chessboard.md
 stories:
   - ./stories/mahabharat/lineage.d2
   - ./stories/mahabharat/lineage.md
@@ -84,37 +85,31 @@ jbm.eco:
       repository: https://github.com/brantmerrell/diagrams
       description: this viewer, described by itself
     setup:
-      - ./tech/diagrams/setup.d2
-      - ./tech/diagrams/setup.md
+      - ./tech/app/setup.d2
+      - ./tech/app/setup.md
     index.html:
     src/:
       components/:
         D2Panel.tsx:
-          - ./tech/diagrams/view.d2
-          - ./tech/diagrams/view.md
+          - ./tech/app/view.d2
+          - ./tech/app/view.md
         Navigator.tsx:
-          - ./tech/diagrams/view.d2
-          - ./tech/diagrams/view.md
-          - ./tech/diagrams/tagging.d2
-          - ./tech/diagrams/tagging.md
+          - ./tech/app/view.d2
+          - ./tech/app/view.md
     scripts/:
       dev.sh:
-        - ./tech/diagrams/drive.d2
-        - ./tech/diagrams/drive.md
+        - ./tech/app/drive.d2
+        - ./tech/app/drive.md
       lib/:
         tags.mjs:
-          - ./tech/diagrams/tagging.d2
-          - ./tech/diagrams/tagging.md
-          - ./tech/diagrams/drive.d2
-          - ./tech/diagrams/drive.md
+          - ./tech/app/drive.d2
+          - ./tech/app/drive.md
       private-mounts/:
-        - ./tech/diagrams/drive.d2
-        - ./tech/diagrams/drive.md
+        - ./tech/app/drive.d2
+        - ./tech/app/drive.md
     server.js:
-      - ./tech/diagrams/view.d2
-      - ./tech/diagrams/view.md
-      - ./tech/diagrams/tagging.d2
-      - ./tech/diagrams/tagging.md
+      - ./tech/app/view.d2
+      - ./tech/app/view.md
   chess.jbm.eco:
     details:
       - ./tech/my-chess/vision.md
@@ -129,10 +124,6 @@ jbm.eco:
           - ./tech/my-chess/ascii_chess_ts.md
       public/:
         index.html:
-    prototype-shiny/:
-      app.R:
-        - ./tech/my-chess/prototype_shiny.d2
-        - ./tech/my-chess/prototype_shiny.md
     blender-renderer/:
       __init__.py:
         - ./tech/my-chess/blender_renderer.d2
@@ -140,18 +131,6 @@ jbm.eco:
   hi.jbm.eco:
     frontend/:
       index.html:
-      src/:
-        main.tsx:
-          - ./tech/hi/frontend.d2
-          - ./tech/hi/frontend.md
-        context/:
-          AuthContext.tsx:
-            - ./tech/hi/frontend.d2
-            - ./tech/hi/frontend.md
-        pages/:
-          Auth.tsx:
-            - ./tech/hi/frontend.d2
-            - ./tech/hi/frontend.md
     backend/:
       alembic/:
         env.py:
@@ -167,22 +146,6 @@ jbm.eco:
     data/:
       audio/:
       raw/:
-    pipeline/:
-      enrich_glosses.py:
-        - ./tech/hi/enrich_glosses.d2
-        - ./tech/hi/enrich_glosses.md
-      fetch_text.py:
-        - ./tech/hi/fetch_text.d2
-        - ./tech/hi/fetch_text.md
-      generate_audio.py:
-        - ./tech/hi/generate_audio.d2
-        - ./tech/hi/generate_audio.md
-      process_sentences.py:
-        - ./tech/hi/process_sentences.d2
-        - ./tech/hi/process_sentences.md
-dev:
-  - ./tech/dev/docker-recreate-bug.d2
-  - ./tech/dev/docker-recreate-bug.md
 hackerrank/:
   - ./tech/hackerrank/canPlaceSecurityCameras.d2
   - ./tech/hackerrank/canPlaceSecurityCameras.md
@@ -196,9 +159,9 @@ exercises/:
   - ./tech/exercises/pantrypal.d2
   - ./tech/exercises/pantrypal.md
 cf:
-- ./tech/cardforge/architecture.d2
-- ./tech/cardforge/automations.d2
-- ./tech/cardforge/consent_deletion.d2
-- ./tech/cardforge/data_model.d2
-- ./tech/cardforge/live_session.d2
-- ./tech/cardforge/testing.d2
+  - ./tech/cardforge/architecture.d2
+  - ./tech/cardforge/automations.d2
+  - ./tech/cardforge/consent_deletion.d2
+  - ./tech/cardforge/data_model.d2
+  - ./tech/cardforge/live_session.d2
+  - ./tech/cardforge/testing.d2

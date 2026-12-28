@@ -1,0 +1,34 @@
+**.style.text-transform: none
+vars: @"../vars/jbm.d2"
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  2_observer_pattern: {
+    ...@"../design-patterns/observer".layers.1_pattern
+    _markdown: {
+      class: [_pair_link]
+      label: ./view.md
+      link: ./view.md
+    }
+    subject: {
+      label: "server.js\nfs.watch(tech/)"
+    }
+    subject.state.label: "*.d2 mtime"
+    subject.attach.label: "GET /events (SSE)"
+    subject.notify.label: "SSE broadcast"
+    observer_a: {
+      label: "D2Panel.tsx"
+    }
+    observer_a.update.label: "re-fetch SVG"
+    observer_b: {
+      label: "Navigator.tsx"
+    }
+    observer_b.update.label: "re-fetch pointers"
+    design_pattern: {
+      label: "design pattern: observer"
+      link: ../design-patterns/observer.d2
+      class: [_link]
+    }
+  }
+}

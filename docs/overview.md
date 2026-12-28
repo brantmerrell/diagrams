@@ -4,7 +4,7 @@ A viewer for d2 and mermaid diagrams. A Vite + React frontend reads `content/`, 
 
 ## What the content covers
 
-- this repo itself: `content/tech/self/`
+- this repo itself: `content/tech/app/`
 - sibling personal apps: `hi` (`content/tech/hi/`), `my-chess` (`content/tech/my-chess/`), the jbm.eco home domain (`content/tech/jbm-eco/`)
 - local dev environment issues that span apps: `content/tech/dev/`
 - interview prep: system design (`content/tech/sd-notes/`), coding (`content/tech/hackerrank/`)

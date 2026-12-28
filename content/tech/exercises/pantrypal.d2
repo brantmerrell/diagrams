@@ -12,9 +12,10 @@ classes: {
 
 layers: {
   1_facade_pattern: {
-    _quality: {class: [styled]}
-
     ...@"../design-patterns/facade".layers.1_pattern
+    _quality: {
+      class: [styled]
+    }
     _markdown: {
       class: [_pair_link]
       label: ./pantrypal.md
@@ -66,7 +67,9 @@ layers: {
   }
   3_architecture: {
     direction: down
-    _quality: {class: [styled]}
+    _quality: {
+      class: [styled]
+    }
     legend: {
       class: [generic_node]
       label: "priority key"
@@ -170,11 +173,6 @@ layers: {
     channel_adapter: {
       class: [generic_node; to_add]
       label: "channel adapter"
-      note: {
-        class: [generic_node]
-        shape: text
-        label: "build now: normalizes input/output so\nvoice can plug in later without touching\nthe core. No voice implementation yet."
-      }
       c1: {
         class: [chip_ceo]
         label: ""
@@ -268,11 +266,6 @@ layers: {
       allergen_mw: {
         class: [generic_node; to_add]
         label: "allergen disclosure\ninjector"
-        note: {
-          class: [generic_node]
-          shape: text
-          label: "v1: unconditional visible warning on\nevery recipe/ingredient response — not\nyet conditional on detected allergens"
-        }
         c1: {
           class: [chip_legal]
           label: ""
@@ -281,11 +274,6 @@ layers: {
       health_note: {
         class: [generic_node; to_add]
         label: "health-mention\ndisclaimer"
-        note: {
-          class: [generic_node]
-          shape: text
-          label: "not a route/UI redirect — phrasing the\nagent includes in its own reply: acknowledge\ngenerically, suggest a professional. No\ntoast or UI element needed."
-        }
         c1: {
           class: [chip_legal]
           label: ""
@@ -298,11 +286,6 @@ layers: {
       profile_store: {
         class: [obj_db; to_add]
         label: "durable user profile"
-        note: {
-          class: [generic_node]
-          shape: text
-          label: "schema/DB now; stores stated\npreferences only (\"vegetarian\" — legal-\nsafe). Health-condition fields stay out\nuntil Diane signs off on retention."
-        }
         grid-columns: 2
         c1: {
           class: [chip_ceo]

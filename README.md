@@ -63,4 +63,3 @@ TODO
     * we don't want to defy the formatting of our custom linter
         - no moving to more concise form
         - no adjusting the rules of the linter
-* tag filters should include an "untagged" filter

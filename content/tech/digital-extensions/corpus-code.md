@@ -14,25 +14,36 @@ Both apps are still in development, so the integration requires that they both h
 
 Dv development is currently trying to narrow down the highly flexible options provided by the d2 language. The `pointers.yaml` file is a developer and AI tool, not a user-friendly navigation system. We're considering adding features like a standardized "upstream" node in each diagram that allows us to visit things the diagram inherits, a "downstream" node that allows links to thinks that inherit from the diagram, etc. The way in which diagrams and markdown files work together. Etc.
 
+## Document
+
 The most immediately appliable business model for diagrams starts as a documentation mechanism allowing a developer to collaborate effectively with AI:
 
 ```render d2
 ...@"corpus-code.d2"
+_markdown: null
 # ...@"corpus-code.d2".steps.document
 ```
+
+## Present
 
 As the app matures it can be ready for an interactive audience, still requiring an architect or forward-deployed engineer to drive, but will be able to keep up with the process of planning and brainstorming:
 
 ```render d2
 ...@"corpus-code.d2"
+_markdown: null
 # ...@"corpus-code.d2".steps.present
 ```
+
+## Collaborate
 
 The next level of maturity will be capable of collaboration. So it'll have roles-based edit & read access to particular diagrams.
 
 ```render d2
 ...@"corpus-code.d2"
+_markdown: null
 # ...@"corpus-code.d2".steps.1_forward
 ```
 
 ## Related Links
+
+- [business-model.md](./business-model.md)

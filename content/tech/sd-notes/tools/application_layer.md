@@ -2,32 +2,46 @@
 
 [application_layer.d2](./application_layer.d2)
 
+## Microservices pattern
+
+This board applies the [microservices](../../design-patterns/microservices.md) pattern to the application layer:
+
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./application_layer.d2".layers.1_microservices_pattern
+_markdown: null
+_quality: null
 ```
+
+## Unsorted
+
+The parts of the application layer that don't fit the pattern yet:
 
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./application_layer.d2".layers.2_unsorted
+_markdown: null
+_quality: null
 ```
-
-- [microservices.md](../../design-patterns/microservices.md)
 
 ## Notes
 
 [1] **Monolithic Architecture**
 
-# Asynchronism
-## Benefits
+**Asynchronism**
+
+**Benefits**
+
 * Improved user experience (non-blocking)
 * Better resource utilization
 * Fault tolerance and resilience
-## Implementation Approaches
+
+**Implementation Approaches**
+
 * **Message Queues**: Decouple producers/consumers
 * **Event Streaming**: Real-time data processing
 * **Background Jobs**: Long-running tasks
@@ -47,3 +61,7 @@ TODO:
 - Asynchonism and Scaling Patterns can each be their own diagram
 - Link to the diagrams for asynchronism and scaling patterns
 - Microservices and Monolithic can be their own layers
+
+## Related Links
+
+- [microservices.md](../../design-patterns/microservices.md)

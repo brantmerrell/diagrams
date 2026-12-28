@@ -25,6 +25,7 @@ import {
   toggleTag,
   makeMatchesTag,
   tagsForPath,
+  UNTAGGED,
 } from '../lib/tagFilter'
 
 type YamlValue = string | number | boolean | null | YamlValue[] | { [key: string]: YamlValue }
@@ -116,7 +117,9 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
   const tagCounts = useMemo(() => {
     const counts = new Map<string, number>()
     for (const p of collectAllDiagramPaths(yamlData)) {
-      for (const t of tagsForPath(tags, p)) counts.set(t, (counts.get(t) ?? 0) + 1)
+      const own = tagsForPath(tags, p)
+      if (own.length === 0) counts.set(UNTAGGED, (counts.get(UNTAGGED) ?? 0) + 1)
+      for (const t of own) counts.set(t, (counts.get(t) ?? 0) + 1)
     }
     return counts
   }, [yamlData, tags])
@@ -419,7 +422,7 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
         {vocabulary.length > 0 && (
           <div className="tag-filter-bar" role="group" aria-label="Filter diagrams by quality tag">
             <span className="tag-filter-label">tags</span>
-            {vocabulary.map(t => {
+            {[...vocabulary, UNTAGGED].map(t => {
               const active = tagFilter.includes(t)
               return (
                 <button
@@ -428,7 +431,7 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
                   aria-pressed={active}
                   className={`tag-chip tag-chip--${t}${active ? ' tag-chip--active' : ''}`}
                   onClick={() => updateTagFilter(toggleTag(tagFilter, t, vocabulary))}
-                  title={`${active ? 'Remove' : 'Add'} "${t}" (${tagCounts.get(t) ?? 0} diagrams)`}
+                  title={`${active ? 'Remove' : 'Add'} "${t}" (${tagCounts.get(t) ?? 0} diagrams${t === UNTAGGED ? ' with no quality tag' : ''})`}
                 >
                   {t}
                   <span className="tag-chip-count">{tagCounts.get(t) ?? 0}</span>
@@ -480,7 +483,7 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
               })}
             </div>
           ) : tagFilter.length > 0 && !containsDiagram(treeData) ? (
-            <div className="pointers-search-empty">No diagrams tagged {tagFilter.map(t => `"${t}"`).join(' or ')}</div>
+            <div className="pointers-search-empty">No diagrams {tagFilter.map(t => t === UNTAGGED ? 'without a tag' : `tagged "${t}"`).join(' or ')}</div>
           ) : (
             <YamlNavigator
               data={treeData}

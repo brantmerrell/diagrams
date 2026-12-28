@@ -2,11 +2,17 @@
 
 [NoSQL.d2](./NoSQL.d2)
 
+## NoSQL comparison
+
+The four main NoSQL database types compared:
+
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./NoSQL.d2".layers.1_nosql_comparison
+_markdown: null
+_quality: null
 ```
 
 ## Notes

@@ -2,18 +2,30 @@
 
 [mint.d2](./mint.d2)
 
+## Initial
+
+The starting design:
+
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./mint.d2".layers.1_initial
+_markdown: null
+_quality: null
 ```
+
+## Final
+
+The design after the changes:
 
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./mint.d2".layers.2_final
+_markdown: null
+_quality: null
 ```
 
 ## 3_proxy_pattern

@@ -26,13 +26,13 @@ layers: {
     colleague_c: "ColleagueC" {
       class: [generic_node]
     }
-    colleague_a -> mediator.notify: {
+    mediator.notify <- colleague_a: {
       class: [generic_edge]
     }
-    colleague_b -> mediator.notify: {
+    mediator.notify <- colleague_b: {
       class: [generic_edge]
     }
-    colleague_c -> mediator.notify: {
+    mediator.notify <- colleague_c: {
       class: [generic_edge]
     }
     mediator.notify -> colleague_a: {

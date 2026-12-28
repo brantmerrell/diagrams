@@ -298,6 +298,13 @@
 .tag-chip--compiles { color: #7aa2f7; }
 .tag-chip--styled { color: #c39bd3; }
 .tag-chip--coherent { color: #6bcf8e; }
+/* "untagged" is the absence of a tag: hollow dot */
+.tag-chip--untagged::before {
+  background: transparent;
+  border: 1px solid currentColor;
+  box-sizing: border-box;
+  opacity: 1;
+}
 
 .tag-chip-count {
   color: #777;
@@ -828,6 +835,23 @@
 }
 
 .md-content a { color: #82aaff; }
+.md-content pre.md-code {
+  padding: 0.75rem 1rem;
+  overflow: auto;
+  background-color: #1a1a2e;
+  color: #c3e88d;
+  border-radius: 4px;
+  font-family: 'Courier New', 'Consolas', monospace;
+}
+/* highlight.js tokens (Material-ish, matches the dark code-view) */
+.md-code .hljs-keyword, .md-code .hljs-literal, .md-code .hljs-built_in { color: #c792ea; }
+.md-code .hljs-string, .md-code .hljs-regexp, .md-code .hljs-template-variable { color: #c3e88d; }
+.md-code .hljs-number, .md-code .hljs-attr, .md-code .hljs-attribute { color: #f78c6c; }
+.md-code .hljs-title, .md-code .hljs-function, .md-code .hljs-name { color: #82aaff; }
+.md-code .hljs-variable, .md-code .hljs-params, .md-code .hljs-property { color: #eeffff; }
+.md-code .hljs-comment, .md-code .hljs-quote { color: #697098; font-style: italic; }
+.md-code .hljs-meta, .md-code .hljs-symbol, .md-code .hljs-bullet { color: #ffcb6b; }
+
 .md-content :not(pre) > code {
   background: rgba(255, 255, 255, 0.08);
   padding: 0.1em 0.35em;

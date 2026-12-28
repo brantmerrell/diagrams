@@ -1,31 +1,20 @@
 # ascii_chess_ts
 
-[ascii_chess_ts.d2](./ascii_chess_ts.d2?layer=2_strategy_pattern)
+[ascii_chess_ts.d2](./ascii_chess_ts.d2)
 
-```render d2
-vars: @"../vars/jbm.d2"
-classes: @"../../classes"
-classes: @"../../tags"
-...@"./ascii_chess_ts.d2".layers.0_main
-```
+## Strategy pattern
 
-```render d2
-vars: @"../vars/jbm.d2"
-classes: @"../../classes"
-classes: @"../../tags"
-...@"./ascii_chess_ts.d2".layers.1_login
-```
+The board's presentation mode is a [strategy](../design-patterns/strategy.md): one `render(fen)` interface with interchangeable renderers for the ASCII board, the link graph and the heatmap:
 
 ```render d2
 vars: @"../vars/jbm.d2"
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"./ascii_chess_ts.d2".layers.2_strategy_pattern
+_markdown: null
+_quality: null
 ```
 
-* positions
-* puzzles
-* setups
-* slices
-
 ## Related Links
+
+- [strategy.md](../design-patterns/strategy.md)

@@ -101,42 +101,5 @@ layers: {
         class: [generic_edge]
       }
     }
-    note: {
-      class: [generic_node]
-      shape: text
-      label: "Job control is what normally puts a backgrounded job in its\nown process group, so Ctrl+C (sent to the foreground group\nonly) skips it. Dash never does this for a non-interactive\nrecipe shell, so background and foreground share one group.\nA signal that actually reached pgid 243370 would have killed\neverything together, uvicorn and its worker included."
-    }
-  }
-  3_dash_jobspec_bug: {
-    label: "3. The Makefile's own cleanup line is dead code"
-    direction: down
-    _quality: {class: [compiles]}
-    demo: |sh
-      dash -c 'sleep 50 & bg=$!; kill %1; kill "$bg"'
-    |
-    result: {
-      class: [generic_node]
-      shape: text
-      label: "kill %1        -> \"No such process\" (exit 1)\nkill <real pid> -> succeeds (exit 0)\n\ndash has no %-jobspec table outside interactive monitor\nmode. `kill %1` in the Makefile never killed the\nbackgrounded uvicorn, on any run, regardless of pane focus."
-    }
-  }
-  4_fix: {
-    direction: down
-    _quality: {class: [compiles]}
-    makefile: {
-      class: [to_add]
-      label: |makefile
-        dev:
-        	docker-compose up -d
-        	trap 'kill 0' EXIT; \
-        	cd backend && .venv/bin/uvicorn app.main:app --reload & \
-        	cd frontend && npm run dev
-      |
-    }
-    note: {
-      class: [generic_node]
-      shape: text
-      label: "trap 'kill 0' EXIT fires on normal exit and on the shell's\ndefault termination from an unhandled INT/TERM, sending the\nsignal to pgid 0 (the caller's own group) - which already\ncontains every process here, since dash never splits them\nout. Replaces the dead `kill %1` line.\n\nThis only helps once the signal is actually delivered - it\ndoes not fix the tmux pane-focus miss, which is a separate,\nunrelated failure mode (see 1_tmux_focus layer)."
-    }
   }
 }
