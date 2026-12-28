@@ -1,12 +1,12 @@
 {
   "scenarios": [
     {
-      "name": "1_raw_itertools",
-      "path": "/tech/hackerrank/minTasksToCancelForNoConflict/1_raw_itertools.svg"
+      "name": "1_itertools",
+      "path": "/tech/hackerrank/minTasksToCancelForNoConflict/1_itertools.svg"
     },
     {
-      "name": "2_raw_dfs",
-      "path": "/tech/hackerrank/minTasksToCancelForNoConflict/2_raw_dfs.svg"
+      "name": "2_dfs",
+      "path": "/tech/hackerrank/minTasksToCancelForNoConflict/2_dfs.svg"
     }
   ]
 }

@@ -6,90 +6,12 @@ classes: @"../../tags"
 layers: {
   **.style.text-transform: none
 
-  1_migration: {
+  2_schema: {
     _markdown: {
       class: [_pair_link]
       label: ./alembic.md
       link: ./alembic.md
     }
-    _quality: {class: [styled]}
-    shape: sequence_diagram
-    developer: {
-      class: [user]
-      label: Developer
-    }
-    alembic: {
-      class: [generic_node]
-      label: Alembic
-    }
-    env_py: {
-      label: env.py
-      class: [generic_node]
-    }
-    models: {
-      label: app.models.Base
-      class: [generic_node]
-    }
-    versions: {
-      label: alembic/versions
-      class: [generic_node]
-    }
-    db: {
-      label: PostgreSQL
-      class: [generic_node]
-      icon: ../../icons/postgresql.svg
-      shape: image
-    }
-    developer -> alembic: {
-      label: alembic upgrade head
-      class: [user]
-    }
-    alembic -> env_py: {
-      label: load
-      class: [generic_node]
-    }
-    env_py -> models: {
-      label: import Base → target_metadata
-      class: [generic_node]
-    }
-    alembic -> env_py: {
-      label: run_migrations_online()
-      class: [generic_node]
-    }
-    env_py -> db: {
-      label: async connect (asyncpg, NullPool)
-      class: [generic_node]
-    }
-    env_py -> versions: {
-      label: run pending revisions in a transaction
-      class: [generic_node]
-    }
-    versions -> db: {
-      label: "1. create tables"
-      class: [generic_node]
-    }
-    versions -> db: {
-      label: "2. sentence_words: add word_audio_path"
-      class: [generic_node]
-    }
-    versions -> db: {
-      label: "3. stories: add title_en, drop title"
-      class: [generic_node]
-    }
-    versions -> db: {
-      label: "4. create word_sense_notes"
-      class: [generic_node]
-    }
-    versions -> db: {
-      label: "5. stories: add position (unique)"
-      class: [generic_node]
-    }
-    versions -> db: {
-      label: "6. bookmarks: one per user (PK user_id)"
-      class: [generic_node]
-    }
-  }
-  2_schema: {
     _quality: {class: [styled]}
     stories: {
       class: [generic_node]

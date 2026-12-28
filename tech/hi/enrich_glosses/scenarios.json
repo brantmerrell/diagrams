@@ -1,8 +1,0 @@
-{
-  "scenarios": [
-    {
-      "name": "1_enrich_glosses",
-      "path": "/tech/hi/enrich_glosses/1_enrich_glosses.svg"
-    }
-  ]
-}

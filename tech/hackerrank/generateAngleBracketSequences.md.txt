@@ -2,14 +2,23 @@
 
 [generateAngleBracketSequences.d2](./generateAngleBracketSequences.d2)
 
+## Problem
+
+The problem statement [1]:
+
 ```render d2
 direction: down
 vars: @"../vars/hackerrank.d2"
 classes: @"../../classes.d2"
 classes: @"../../tags.d2"
 ...@"./generateAngleBracketSequences.d2".layers.1_problem
-
+_markdown: null
+_quality: null
 ```
+
+## Erratum
+
+HackerRank's page has a wrong "Input Format" section [2]:
 
 ```render d2
 direction: down
@@ -17,7 +26,8 @@ vars: @"../vars/hackerrank.d2"
 classes: @"../../classes.d2"
 classes: @"../../tags.d2"
 ...@"./generateAngleBracketSequences.d2".layers.2_err
-
+_markdown: null
+_quality: null
 ```
 
 ## Notes

@@ -2,18 +2,30 @@
 
 [RAG.d2](./RAG.d2)
 
+## Architecture
+
+The end-to-end retrieval-augmented generation architecture:
+
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./RAG.d2".layers.1_architecture
+_markdown: null
+_quality: null
 ```
+
+## Self-RAG
+
+A variant where the model decides when to retrieve and critiques its own output:
 
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./RAG.d2".layers.2_self_rag_pattern
+_markdown: null
+_quality: null
 ```
 
 ## 3_corrective_rag_pattern
@@ -89,35 +101,21 @@ nodes:
   "e2e_metrics.cost_efficiency": {"label": "Cost Efficiency (\\$/Query)", "shape": "oval"}
 ```
 
+## Architecture components
+
+The layers of the architecture board, top to bottom:
+
+* **User**
+* **Chat Interface** (Web/Mobile/API)
+* **Orchestration Layer** (Gateway, Routing, Prompt Engineering) - [wiki/Orchestration_(computing)](https://en.wikipedia.org/wiki/Orchestration_(computing))
+* **Knowledge Retrieval** (Similarity Search)
+* **Vector Database** - [wiki](https://en.wikipedia.org/wiki/Vector_database)
+* **Ingestion Pipeline** (Chunk → Embed)
+* **Data Sources** (PDFs, Docs, APIs)
+* **LLM Generation** (+ Validation) - [wiki](https://en.wikipedia.org/wiki/Large_language_model)
+* **Memory & Caches** - [wiki](https://en.wikipedia.org/wiki/Cache_(computing))
+* **Security & Monitoring**
+
 ## Related Links
+
 - [wiki/Retrieval-augmented_generation](https://en.wikipedia.org/wiki/Retrieval-augmented_generation)
-## User
-
-## Chat Interface
-(Web/Mobile/API)
-
-## Orchestration Layer
-(Gateway, Routing,
-Prompt Engineering)
-
-- [wiki/Orchestration_(computing)](https://en.wikipedia.org/wiki/Orchestration_(computing))
-## Knowledge Retrieval
-(Similarity Search)
-
-## Vector Database
-
-- [wiki](https://en.wikipedia.org/wiki/Vector_database)
-## Ingestion Pipeline
-(Chunk → Embed)
-
-## Data Sources
-(PDFs, Docs, APIs)
-
-## LLM Generation
-(+ Validation)
-
-- [wiki](https://en.wikipedia.org/wiki/Large_language_model)
-## Memory & Caches
-
-- [wiki](https://en.wikipedia.org/wiki/Cache_(computing))
-## Security & Monitoring

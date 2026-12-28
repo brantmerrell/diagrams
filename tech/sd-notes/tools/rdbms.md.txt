@@ -2,18 +2,30 @@
 
 [rdbms.d2](./rdbms.d2)
 
+## RDBMS
+
+The parts of a relational database system:
+
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./rdbms.d2".layers.1_rdbms
+_markdown: null
+_quality: null
 ```
+
+## Scaling
+
+How a relational database scales as load grows:
 
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./rdbms.d2".layers.2_scaling
+_markdown: null
+_quality: null
 ```
 
 ## Notes

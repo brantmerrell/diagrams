@@ -1,0 +1,8 @@
+{
+  "scenarios": [
+    {
+      "name": "2_observer_pattern",
+      "path": "/tech/app/view/2_observer_pattern.svg"
+    }
+  ]
+}

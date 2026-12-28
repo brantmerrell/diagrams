@@ -1,8 +1,8 @@
 {
   "scenarios": [
     {
-      "name": "1_raw",
-      "path": "/tech/hackerrank/canPlaceSecurityCameras/1_raw.svg"
+      "name": "1_backtracking",
+      "path": "/tech/hackerrank/canPlaceSecurityCameras/1_backtracking.svg"
     }
   ]
 }

@@ -1,0 +1,67 @@
+**.style.text-transform: none
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-id: 100
+    dark-theme-id: 201
+  }
+}
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  1_superuser: {
+    direction: right
+    _markdown: {
+      class: [_pair_link]
+      label: ./workflow.md
+      link: ./workflow.md
+    }
+    developer: {
+      class: [generic_node]
+      label: Developer
+    }
+    tasks: {
+      class: [generic_node]
+      shape: queue
+    }
+    browser: {
+      class: [generic_node]
+      viewer: {
+        class: [generic_node]
+        label: Viewer\n rendered content
+      }
+    }
+    editor: {
+      agent: {
+        class: [generic_node]
+        icon: ../../icons/ai.jpg
+        shape: image
+      }
+      content: {
+        class: [generic_node]
+        label: Core\n Content
+      }
+      agent -> content: {
+        class: [generic_node]
+        label: 1b) write
+      }
+    }
+    tasks <- editor.agent: {
+      class: [generic_node]
+      label: 1a) query\n 3a) perform
+    }
+    developer -- browser.viewer: {
+      class: [generic_node]
+      label: 2a) inspect
+    }
+    developer -- editor.content: {
+      class: [generic_node]
+      label: 2b) edit
+    }
+    editor.content -- browser.viewer: {
+      class: [generic_node]
+      label: render
+    }
+  }
+}

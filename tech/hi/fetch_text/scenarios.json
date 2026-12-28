@@ -1,8 +1,0 @@
-{
-  "scenarios": [
-    {
-      "name": "1_fetch_text",
-      "path": "/tech/hi/fetch_text/1_fetch_text.svg"
-    }
-  ]
-}

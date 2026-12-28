@@ -2,21 +2,31 @@
 
 [mcp.d2](./mcp.d2)
 
+## API gateway pattern
+
+This board applies the [api gateway](../../design-patterns/api-gateway.md) pattern to MCP:
+
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./mcp.d2".layers.1_api_gateway_pattern
+_markdown: null
+_quality: null
 ```
+
+## Unsorted
+
+The parts of MCP that don't fit the pattern yet:
 
 ```render d2
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./mcp.d2".layers.2_unsorted
+_markdown: null
+_quality: null
 ```
-
-- [api-gateway.md](../../design-patterns/api-gateway.md)
 
 ## MCP Implementation Details
 ### Protocol Features
@@ -39,3 +49,7 @@ classes: @"../../../tags"
 
 - `2_unsorted`: TODO: links
 - `2_unsorted`: TODO: too big a block of text for a diagram
+
+## Related Links
+
+- [api-gateway.md](../../design-patterns/api-gateway.md)

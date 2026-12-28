@@ -8,6 +8,13 @@
     "/stories/mahabharat/lineage.d2": [
       "compiles"
     ],
+    "/tech/app/drive.d2": [
+      "compiles"
+    ],
+    "/tech/app/setup.d2": [
+      "compiles",
+      "styled"
+    ],
     "/tech/clipboard.d2": [
       "compiles"
     ],
@@ -50,9 +57,6 @@
     "/tech/design-patterns/strategy.d2": [
       "styled"
     ],
-    "/tech/dev/docker-recreate-bug.d2": [
-      "compiles"
-    ],
     "/tech/dev/make.d2": [
       "compiles"
     ],
@@ -61,19 +65,6 @@
     ],
     "/tech/dev/zombie-processes.d2": [
       "compiles"
-    ],
-    "/tech/diagrams/drive.d2": [
-      "compiles"
-    ],
-    "/tech/diagrams/setup.d2": [
-      "compiles",
-      "styled"
-    ],
-    "/tech/diagrams/tagging.d2": [
-      "styled"
-    ],
-    "/tech/diagrams/view.d2": [
-      "styled"
     ],
     "/tech/exercises/pantrypal.d2": [
       "styled"
@@ -94,44 +85,7 @@
     "/tech/hi/alembic.d2": [
       "styled"
     ],
-    "/tech/hi/auth.d2": [
-      "styled"
-    ],
-    "/tech/hi/basic_usage.d2": [
-      "styled"
-    ],
-    "/tech/hi/data_sync.d2": [
-      "styled"
-    ],
-    "/tech/hi/enrich_glosses.d2": [
-      "styled"
-    ],
-    "/tech/hi/fetch_text.d2": [
-      "styled"
-    ],
-    "/tech/hi/frontend.d2": [
-      "styled"
-    ],
-    "/tech/hi/generate_audio.d2": [
-      "styled"
-    ],
-    "/tech/hi/migration.d2": [
-      "styled"
-    ],
-    "/tech/hi/process_sentences.d2": [
-      "styled"
-    ],
-    "/tech/my-chess/ascii_chess_ts.d2": [
-      "styled",
-      "compiles"
-    ],
     "/tech/my-chess/blender_renderer.d2": [
-      "styled"
-    ],
-    "/tech/my-chess/connector.d2": [
-      "styled"
-    ],
-    "/tech/my-chess/prototype_shiny.d2": [
       "styled"
     ],
     "/tech/sd-notes/GeneralMotors/sd.d2": [

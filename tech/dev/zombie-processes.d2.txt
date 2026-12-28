@@ -106,11 +106,6 @@ layers: {
     node_server -> d2_watchers.w3: {
       class: [generic_edge]
     }
-    note: {
-      class: [generic_node]
-      shape: text
-      label: "Confirmed on a live session: node server.js, every d2 -w child,\nvite and esbuild all share ONE process group (pgid = bun run\nstart's own pid). Before the fix, nothing ever told a watcher to\nstop when the frontend navigated to a different diagram, so each\nview leaked one process for the life of the server, and a fast\nrevisit could orphan the previous process from the tracking Map\nbefore it had actually exited (see stopWatcher in server.js)."
-    }
   }
   1_ctrlc: {
     label: "2. What Ctrl+C actually does to this tree"
@@ -148,11 +143,6 @@ layers: {
       class: [generic_edge]
       label: "SIGINT still arrives -\npgid membership survives\nbeing dropped from the Map"
     }
-    note: {
-      class: [generic_node]
-      shape: text
-      label: "Measured directly: d2 does catch SIGINT (\"received signal\ninterrupt: shutting down...\") and exits roughly 1-2s later, and\nevery process here shares the terminal's foreground process\ngroup, so the signal reaches all of them without node forwarding\nanything. Before the fix, node itself had no SIGINT/SIGTERM\nhandler at all - it just died instantly, leaving cleanup entirely\nto the OS delivering the same signal to the rest of the group by\nluck, not by design."
-    }
   }
   2_wrong_pane: {
     label: "3. The likelier real-world miss: wrong tmux pane"
@@ -189,49 +179,6 @@ layers: {
     }
     keyboard -> tmux.pane_server.proc: {
       class: [generic_edge]
-    }
-    note: {
-      class: [generic_node]
-      shape: text
-      label: "Same failure mode already diagrammed for the hi/make setup (see\ndev/make.d2, layer 1): tmux routes a keystroke to whichever pane\nhas focus, not to the pane the user means to target. If bun run\nstart is running in a background pane, Ctrl+C typed in the active\npane never reaches pgid 2114546 at all - the whole tree, including\nevery already-leaked d2 -w process, just keeps running."
-    }
-  }
-  3_fix: {
-    direction: down
-    _quality: {class: [compiles]}
-    server_js: {
-      class: [to_add]
-      label: |js
-        function stopWatcher(diagramPath) {
-          const proc = watchProcesses.get(diagramPath)
-          if (!proc) return
-          watchProcesses.delete(diagramPath)
-          const forceKillTimer = setTimeout(() => {
-            if (proc.exitCode === null && proc.signalCode === null) proc.kill('SIGKILL')
-          }, 3_000)
-          proc.once('exit', () => clearTimeout(forceKillTimer))
-          proc.kill('SIGTERM')
-        }
-        process.on('SIGINT', () => { stopAllWatchers(); process.exit(0) })
-        process.on('SIGTERM', () => { stopAllWatchers(); process.exit(0) })
-      |
-    }
-    frontend: {
-      class: [to_add]
-      label: |js
-        // hook cleanup, on navigate-away or unmount
-        fetch('/api/tech/unwatch', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ diagramPath: dp }),
-          keepalive: true,
-        })
-      |
-    }
-    note: {
-      class: [generic_node]
-      shape: text
-      label: "Fixes the accumulation itself (leaving a diagram now stops its\nwatcher immediately) and makes the server's own shutdown path\nforceful (SIGKILL fallback after 3s). Doesn't fix the tmux\npane-focus miss in layer 3 - that's a terminal-routing problem,\nnot a process-lifecycle one."
     }
   }
 }

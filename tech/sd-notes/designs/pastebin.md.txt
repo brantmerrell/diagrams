@@ -2,12 +2,18 @@
 
 [pastebin.d2](./pastebin.d2)
 
+## Pastebin
+
+The pastebin design. The numbered notes below ([1]-[9]) go with the numbered nodes:
+
 ```render d2
 direction: down
 vars: @"../../vars/system-design.d2"
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./pastebin.d2".layers.1_pastebin
+_markdown: null
+_quality: null
 ```
 
 ## Notes
