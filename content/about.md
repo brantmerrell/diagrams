@@ -14,12 +14,8 @@ It's significant work to get a declarative diagram to resemble an elephant. Howe
 
 ```render d2
 direction: right
-vars: {
-  d2-config: {
-    layout-engine: tala
-    theme-id: 105
-  }
-}
+vars: @"vars.d2"
+vars: {d2-config.dark-theme-id: 200; d2-config.theme-id: 105}
 trunk: {
   note: |md
     * snake? tentacle?

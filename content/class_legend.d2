@@ -1,60 +1,89 @@
 **.style.text-transform: none
-vars: @"tech/vars/jbm.d2"
+vars: @"vars.d2"
+vars: {d2-config.layout-engine: elk}
 classes: @classes
 classes: @tags
 
 layers: {
-  1_legend: {
+  1_basic: {
     _markdown: {
       class: [_pair_link]
       label: ./class_legend.md
       link: ./class_legend.md
     }
-    grid-columns: 5
-    cond: {
-      class: [cond]
-      label: "cond"
+    # grid-columns: 5
+    generic_node: {
+      class: [generic_node]
+      label: "generic_node"
     }
-    ndx: {
-      class: [ndx]
-      label: "ndx"
+    debug: {
+      class: [debug]
+      label: "debug"
     }
-    edge_down: {
-      class: [edge_down]
-      label: "edge_down"
+    note: {
+      class: [note]
+      label: "note"
     }
-    positive: {
-      class: [positive]
-      label: "positive"
+    generic_edge_demo: {
+      class: [generic_node]
+      label: "generic_edge"
+      A: {
+        class: [generic_node]
+        label: "A"
+      }
+      B: {
+        class: [generic_node]
+        label: "B"
+      }
+      A -> B: {
+        class: [generic_edge]
+      }
     }
-    negative: {
-      class: [negative]
-      label: "negative"
+    obj_proc: {
+      class: [obj_proc]
+      label: "obj_proc"
+    }
+    user: {
+      class: [user]
+      label: "user"
+    }
+  }
+  2_function: {
+    direction: right
+    _div: {
+      grid-columns: 3
+      class: [invis]
+      cond: {
+        class: [cond]
+        label: "cond"
+      }
+      ndx: {
+        class: [ndx]
+        label: "ndx"
+      }
+      edge_down: {
+        class: [edge_down; bookmark]
+        label: "edge_down"
+      }
+      positive: {
+        class: [positive]
+        label: "positive"
+      }
+      negative: {
+        class: [negative]
+        label: "negative"
+      }
+      op: {
+        class: [op]
+        label: "op"
+      }
     }
     iter: {
       class: [iter]
       label: "iter"
     }
-    iter_step: {
-      class: [iter_step]
-      label: "iter_step"
-    }
-    op: {
-      class: [op]
-      label: "op"
-    }
-    scalar: {
-      class: [scalar]
-      label: "scalar"
-    }
-    data: {
-      class: [data]
-      label: "data"
-    }
-    generic_node: {
-      class: [generic_node]
-      label: "generic_node"
-    }
+  }
+  3_boolean: {
     gate_and: {
       class: [gate_and]
       label: "gate_and"
@@ -83,6 +112,8 @@ layers: {
       class: [gate_not]
       label: "gate_not"
     }
+  }
+  4_ports: {
     obj_socket: {
       class: [obj_socket]
       label: "obj_socket"
@@ -136,18 +167,8 @@ layers: {
         class: [edge_forward]
       }
     }
-    debug: {
-      class: [debug]
-      label: "debug"
-    }
-    notes: {
-      class: [note]
-      label: "notes"
-    }
-    note: {
-      class: [note]
-      label: "note"
-    }
+  }
+  5_system_design: {
     obj_client: {
       class: [obj_client]
       label: "obj_client"
@@ -164,21 +185,8 @@ layers: {
       class: [obj_queue]
       label: "obj_queue"
     }
-    generic_edge_demo: {
-      class: [generic_node]
-      label: "generic_edge"
-      A: {
-        class: [generic_node]
-        label: "A"
-      }
-      B: {
-        class: [generic_node]
-        label: "B"
-      }
-      A -> B: {
-        class: [generic_edge]
-      }
-    }
+  }
+  6_contrast: {
     to_add: {
       class: [to_add]
       label: "to_add"
@@ -190,14 +198,6 @@ layers: {
     unchanged: {
       class: [unchanged]
       label: "unchanged"
-    }
-    obj_proc: {
-      class: [obj_proc]
-      label: "obj_proc"
-    }
-    user: {
-      class: [user]
-      label: "user"
     }
   }
 }

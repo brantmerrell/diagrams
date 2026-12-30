@@ -242,6 +242,38 @@ const MarkdownPanel: React.FC<MarkdownPanelProps> = ({ mdPath, initialTheme, onT
     else panelRef.current?.scrollTo({ top: 0 })
   }, [hash, loaded, showCode])
 
+  // Space / Shift+Space / PageUp / PageDown / Up / Down scroll the page wherever focus is. The
+  // browser only scrolls the focused scroller, so with focus in the navigator
+  // these keys would never reach .md-panel.
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return
+      const panel = panelRef.current
+      const target = e.target as HTMLElement
+      // Form fields keep their own keys (typing, picking a search result)
+      if (!panel || target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return
+
+      // The source view scrolls inside its own <pre>, not the panel
+      const scroller = panel.querySelector(':scope > .code-view') ?? panel
+      const page = scroller.clientHeight * 0.9
+      let top: number
+      if (e.key === ' ') top = e.shiftKey ? -page : page
+      else if (e.shiftKey) return
+      else if (e.key === 'PageDown') top = page
+      else if (e.key === 'PageUp') top = -page
+      else if (e.key === 'ArrowDown') top = 40
+      else if (e.key === 'ArrowUp') top = -40
+      else return
+
+      e.preventDefault()
+      // A button left focused by a click would also be pressed by Space
+      if (e.key === ' ' && target.tagName === 'BUTTON') target.blur()
+      scroller.scrollBy({ top })
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
   const toggleCode = useCallback(() => {
     setSearchParams(prev => {
       const p = new URLSearchParams(prev)

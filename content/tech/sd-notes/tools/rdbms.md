@@ -7,7 +7,8 @@
 The parts of a relational database system:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./rdbms.d2".layers.1_rdbms
@@ -20,7 +21,8 @@ _quality: null
 How a relational database scales as load grows:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./rdbms.d2".layers.2_scaling
@@ -131,6 +133,7 @@ edges:
   - {"from": "sharding_system.shard_key_hasher", "to": "sharding_system.shard_b", "label": "hash(user_id) % 3 = 1"}
   - {"from": "sharding_system.shard_key_hasher", "to": "sharding_system.shard_c", "label": "hash(user_id) % 3 = 2"}
 ```
+<!-- TODO: what is with this weird blend of YAML and d2?-->
 
 ## 4_tuning
 
@@ -156,6 +159,7 @@ edges:
   - {"from": "diagnostic_tools.explain_plan", "to": "optimization_strategies.query_optimization", "label": "3.inefficient queries"}
   - {"from": "diagnostic_tools.profiler", "to": "optimization_strategies.cache_optimization", "label": "4.cache misses"}
 ```
+<!-- TODO: what is with this weird blend of YAML and d2?-->
 
 ## TODO
 

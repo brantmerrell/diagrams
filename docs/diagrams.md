@@ -44,6 +44,19 @@ Never put `direction:` in a classes file. Inside a `classes: @` import it's read
 
 Write a single class in brackets: `class: [obj_socket]`. The linter enforces this.
 
+## Layout and theme
+
+`content/vars.d2` sets the defaults for every diagram: TALA layout, theme `300` (Terminal) and dark theme `201`. Import it, then override only what differs:
+
+```d2
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk}
+```
+
+Keep the braces. `vars: d2-config.layout-engine: elk` compiles, but d2 ignores it.
+
+In a note's `render d2` block, add `vars: {d2-config.dark-theme-id: 200}` (Dark Mauve). Put that override **after** any `...@` line: an imported board brings its file's config with it, and the later setting wins.
+
 ## Links
 
 - A `link:` to another diagram starts with `./` or `../`. Write `link: ./data_model.d2`, never `link: data_model.d2`, or the viewer can't follow it.

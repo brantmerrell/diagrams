@@ -7,10 +7,12 @@
 How zombie processes come to be:
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"./zombie-processes.d2".layers.0_spawn
+direction: right
 _markdown: null
 _quality: null
 ```
@@ -21,7 +23,8 @@ Confirmed on a live session: `node server.js`, every `d2 -w child`, `vite` and `
 Why CTRL + C doesn't prevent Zombie processes:
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"./zombie-processes.d2".layers.1_ctrlc
@@ -33,7 +36,8 @@ Measured directly: d2 does catch SIGINT ("received signal interrupt: shutting do
 Claude was asked to investigate and claimed we were using the wrong tmux pane:
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"./zombie-processes.d2".layers.2_wrong_pane

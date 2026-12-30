@@ -7,7 +7,11 @@
 Backtracking one row at a time: sets track the columns and both diagonals already holding a camera, and a square is skipped if it is blocked or attacked:
 
 ```render d2
-direction: down
+**.style.text-transform: none
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
+classes: @"../../classes.d2"
+classes: @"../../tags.d2"
 ...@"./canPlaceSecurityCameras.d2".layers.1_backtracking
 _markdown: null
 _quality: null

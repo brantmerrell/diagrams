@@ -25,6 +25,7 @@ One of the reasons this is so necessary is that AI and the internet provide info
 ```render d2
 ...@"business-model.d2".steps.overload
 _markdown: null
+vars: {d2-config.dark-theme-id: 200}
 ```
 
 So diagrams provide an environment for absorbing this:
@@ -32,6 +33,7 @@ So diagrams provide an environment for absorbing this:
 ```render d2
 ...@"business-model.d2".steps.environment
 _markdown: null
+vars: {d2-config.dark-theme-id: 200}
 ```
 
 The most immediately applicable business model for diagrams starts as a documentation mechanism allowing a developer to collaborate effectively with agents:
@@ -48,6 +50,7 @@ As the app matures, it becomes ready for an interactive audience, still requirin
 ```render d2
 ...@"business-model.d2".steps.forward
 _markdown: null
+vars: {d2-config.dark-theme-id: 200}
 ```
 
 The next level of maturity will be capable of collaboration. So it'll have roles-based edit & read access to particular diagrams.
@@ -58,13 +61,8 @@ This app assists its author in a career as a software engineer. The workflow loo
 
 ```render d2
 **.style.text-transform: none
-vars: {
-  d2-config: {
-    layout-engine: elk
-    theme-id: 100
-    dark-theme-id: 201
-  }
-}
+vars: @"../../vars.d2"
+vars: {d2-config.dark-theme-id: 200; d2-config.layout-engine: elk; d2-config.theme-id: 100}
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"workflow.d2".layers.1_superuser
@@ -84,7 +82,7 @@ Third development workflow phase: Agent performs the task
 
 Other aspects of the software development workflow, such as code review by other team members, are not included here but are implicit. 
 
-More will be said about this at [workflow.md](./workflow.md), but for the purposes of app monetization, suffice to say that this stage builds _Core Content_, including:
+More will be said about this at [workflow.md](./workflow.md), but suffice to say that this stage builds _Core Content_, including:
 
 * Inheritance patterns for diagrams
 * Markdown instructions for agents
@@ -112,7 +110,7 @@ For example, a team that uses Google Drive can access a shared Drive folder thro
 
 ## Roadmap
 
-Scaling describes what the app can do. The roadmap describes who it serves as those capabilities mature. Each phase leans on a scaling level and a monetization tier:
+Scaling describes what the app can do. The roadmap describes who it serves as those capabilities mature. Each phase leans on a scaling level:
 
 | Roadmap phase | Scaling level it needs | Career Growth |
 |---|---|---|

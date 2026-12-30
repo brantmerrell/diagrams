@@ -1,10 +1,10 @@
 ---
+queue:
+  - ./tech/sd-notes/tools/connectors.d2
+  - ./review.md
 about:
   - ./about.md
   - ./tech/app/business-model.md
-focus:
-  - ./tech/digital-extensions/business-model.md
-  - ./tech/app/business-model.d2
 chess:
   - ./chess/chess_windmill.md
   - ./chess/chess_windmill.d2

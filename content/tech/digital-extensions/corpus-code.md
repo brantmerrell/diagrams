@@ -22,6 +22,7 @@ The most immediately appliable business model for diagrams starts as a documenta
 ...@"corpus-code.d2"
 _markdown: null
 # ...@"corpus-code.d2".steps.document
+vars: {d2-config.dark-theme-id: 200}
 ```
 
 ## Present
@@ -32,6 +33,7 @@ As the app matures it can be ready for an interactive audience, still requiring 
 ...@"corpus-code.d2"
 _markdown: null
 # ...@"corpus-code.d2".steps.present
+vars: {d2-config.dark-theme-id: 200}
 ```
 
 ## Collaborate
@@ -42,6 +44,7 @@ The next level of maturity will be capable of collaboration. So it'll have roles
 ...@"corpus-code.d2"
 _markdown: null
 # ...@"corpus-code.d2".steps.1_forward
+vars: {d2-config.dark-theme-id: 200}
 ```
 
 ## Related Links

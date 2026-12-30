@@ -8,7 +8,8 @@ The input is read from stdin and loaded into a `SinglyLinkedList` with `insert_n
 
 ```render d2
 direction: down
-vars: @"../vars/hackerrank.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes.d2"
 classes: @"../../tags.d2"
 ...@"./removeKthNodeFromEnd.d2".layers.1_context
@@ -21,11 +22,12 @@ _quality: null
 Copy the list into an array, pop the element `k` from the end, and rebuild the list from the array:
 
 ```render d2
-direction: down
-vars: @"../vars/hackerrank.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes.d2"
 classes: @"../../tags.d2"
 ...@"./removeKthNodeFromEnd.d2".layers.2_solution
+direction: right
 _markdown: null
 _quality: null
 ```
@@ -36,7 +38,8 @@ The example and the two samples from the problem page:
 
 ```render d2
 direction: down
-vars: @"../vars/hackerrank.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes.d2"
 classes: @"../../tags.d2"
 ...@"./removeKthNodeFromEnd.d2".layers.3_cases
@@ -50,7 +53,8 @@ _quality: null
 
 ```render d2
 direction: down
-vars: @"../vars/hackerrank.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes.d2"
 classes: @"../../tags.d2"
 ...@"./removeKthNodeFromEnd.d2".layers.4_iterator_pattern

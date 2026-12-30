@@ -7,10 +7,12 @@
 A plain HTTP request, step by step:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./communication.d2".layers.1_http
+direction: right
 _markdown: null
 _quality: null
 ```
@@ -27,10 +29,12 @@ _quality: null
 WebSocket communication:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./communication.d2".layers.2_websocket
+direction: right
 _markdown: null
 _quality: null
 ```
@@ -51,6 +55,7 @@ edges:
   - {"from": "http2_layer", "to": "protobuf_layer", "label": "transport"}
   - {"from": "protobuf_layer", "to": "client_service", "label": "deserialize"}
 ```
+<!-- what is with the combination of YAML and d2? Should be one or the other -->
 
 ## TODO
 

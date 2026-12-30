@@ -8,7 +8,8 @@ How a yank in Vim reaches the system clipboard on Wayland: the keystrokes write 
 
 ```render d2
 direction: right
-vars: @"vars/jbm.d2"
+vars: @"../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../classes"
 classes: @"../tags"
 ...@"./clipboard.d2".layers.1_content
@@ -22,7 +23,8 @@ The autocmd is an [adapter](../design-patterns/adapter.md): Vim only knows its r
 
 ```render d2
 direction: right
-vars: @"vars/jbm.d2"
+vars: @"../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../classes"
 classes: @"../tags"
 ...@"./clipboard.d2".layers.2_adapter_pattern

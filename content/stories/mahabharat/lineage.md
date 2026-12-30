@@ -7,13 +7,8 @@
 Krishna's family: Ugrasena and his son Kansa, Devaki and Vasudeva, and their children Krishna, Balarama and Subhadra, along with Krishna's foster parents Nanda and Yashoda:
 
 ```render d2
-vars: {
-  d2-config: {
-    layout-engine: elk
-    theme-id: 3
-    dark-theme-id: 200
-  }
-}
+vars: @"../../vars.d2"
+vars: {d2-config.dark-theme-id: 200; d2-config.layout-engine: elk; d2-config.theme-id: 3}
 classes: @"../../classes"
 classes: @"../../story_classes"
 classes: @"../../tags"
@@ -27,13 +22,8 @@ _quality: null
 The royal line from Dushyanta and Shakuntala through Bharata, down to the generation of the Pandavas and Kauravas:
 
 ```render d2
-vars: {
-  d2-config: {
-    layout-engine: elk
-    theme-id: 3
-    dark-theme-id: 200
-  }
-}
+vars: @"../../vars.d2"
+vars: {d2-config.dark-theme-id: 200; d2-config.layout-engine: elk; d2-config.theme-id: 3}
 classes: @"../../classes"
 classes: @"../../story_classes"
 classes: @"../../tags"
@@ -47,13 +37,8 @@ _quality: null
 Pandu and Kunti, and the Pandavas, their sons:
 
 ```render d2
-vars: {
-  d2-config: {
-    layout-engine: elk
-    theme-id: 3
-    dark-theme-id: 200
-  }
-}
+vars: @"../../vars.d2"
+vars: {d2-config.dark-theme-id: 200; d2-config.layout-engine: elk; d2-config.theme-id: 3}
 classes: @"../../classes"
 classes: @"../../story_classes"
 classes: @"../../tags"
@@ -67,13 +52,8 @@ _quality: null
 Subala and Gandhari, and the Kauravas, their sons:
 
 ```render d2
-vars: {
-  d2-config: {
-    layout-engine: elk
-    theme-id: 3
-    dark-theme-id: 200
-  }
-}
+vars: @"../../vars.d2"
+vars: {d2-config.dark-theme-id: 200; d2-config.layout-engine: elk; d2-config.theme-id: 3}
 classes: @"../../classes"
 classes: @"../../story_classes"
 classes: @"../../tags"

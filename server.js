@@ -472,6 +472,18 @@ app.get('/api/md/source/:mdPath(*)', (req, res) => {
   })
 })
 
+// d2 resolves `..` in an import against the physical cwd, so a snippet run inside
+// a symlinked folder (content/tech/cardforge) can't reach content/classes.d2.
+// Run those from CONTENT_DIR with each import prefixed by the note's folder.
+function snippetContext(fullPath, code) {
+  const dir = path.dirname(fullPath)
+  if (!fs.existsSync(dir) || fs.realpathSync(dir) === fs.realpathSync(CONTENT_DIR) + dir.slice(CONTENT_DIR.length)) {
+    return { cwd: dir, code }
+  }
+  const rel = path.relative(CONTENT_DIR, dir)
+  return { cwd: CONTENT_DIR, code: code.replace(/@"([^"]+)"/g, (_, target) => `@"${path.join(rel, target)}"`) }
+}
+
 app.post('/api/md/render', (req, res) => {
   const { mdPath, code } = req.body
   if (typeof mdPath !== 'string' || typeof code !== 'string') {
@@ -484,7 +496,8 @@ app.post('/api/md/render', (req, res) => {
   const d2Env = { ...process.env }
   delete d2Env.PORT
   delete d2Env.HOST
-  const d2 = spawn('d2', ['-', '-'], { cwd: path.dirname(fullPath), env: d2Env })
+  const snippet = snippetContext(fullPath, code)
+  const d2 = spawn('d2', ['-', '-'], { cwd: snippet.cwd, env: d2Env })
 
   let stdout = ''
   let stderr = ''
@@ -504,7 +517,7 @@ app.post('/api/md/render', (req, res) => {
     }
     res.json({ svg: stdout })
   })
-  d2.stdin.end(code)
+  d2.stdin.end(snippet.code)
 })
 
 // SSE: fires {type:'change'} when the .md, or any .d2 in a directory its

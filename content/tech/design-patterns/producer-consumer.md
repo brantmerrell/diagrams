@@ -7,7 +7,8 @@
 Producers append work to a bounded queue; consumers drain it at their own rate. The queue decouples the two in time, absorbs bursts, and makes back-pressure explicit.
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"./producer-consumer.d2".layers.1_pattern

@@ -7,7 +7,8 @@
 When `hi make dev` is running in a background tmux pane, Ctrl+C goes to whichever pane has focus:
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"./make.d2".layers.1_tmux_focus
@@ -22,7 +23,8 @@ Was pts/18 confirmed active *at the moment* of the failed Ctrl+C, or inferred af
 Even a signal that did arrive wouldn't have reached every process the way you'd expect:
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"./make.d2".layers.2_process_group

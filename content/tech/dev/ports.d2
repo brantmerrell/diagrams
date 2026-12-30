@@ -1,5 +1,6 @@
 **.style.text-transform: none
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk}
 classes: @"../../classes"
 classes: @"../../tags"
 
@@ -72,37 +73,37 @@ steps: {
         label: ":3002"
       }
       p5173: {
-        class: [obj_port]
-        label: ":5173"
+        class: [obj_port; to_remove]
+        label: ":5173\nCONFLICT"
       }
       p5432: {
         class: [obj_port]
         label: ":5432"
       }
       p8000: {
-        class: [obj_port]
-        label: ":8000"
+        class: [obj_port; to_remove]
+        label: ":8000\nCONFLICT"
       }
     }
     # Ownership: which service listens on which port. Fan-in onto the same port is the conflict.
     diagrams.vite_dev -> ports.p5173: {
-      class: [edge_own]
+      class: [edge_own; to_remove]
     }
     diagrams.express_server -> ports.p3002: {
       class: [edge_own]
     }
     hi.vite_frontend -> ports.p5173: {
-      class: [edge_own]
+      class: [edge_own; to_remove]
       label: "falls back to :5174 if taken"
     }
     hi.fastapi_backend -> ports.p8000: {
-      class: [edge_own]
+      class: [edge_own; to_remove]
     }
     hi.postgres -> ports.p5432: {
       class: [edge_own]
     }
     my_chess.connector -> ports.p8000: {
-      class: [edge_own]
+      class: [edge_own; to_remove]
     }
     my_chess.ascii_chess_ts.dev_server -> ports.p3000: {
       class: [edge_own]
@@ -132,7 +133,18 @@ steps: {
     (my_chess.connector -> ports.p8000)[0]: null
     (my_chess.ascii_chess_ts.dev_server -> ports.p8000)[0]: null
     (my_chess.blender_renderer -> ports.p8000)[0]: null
+    # The collisions are resolved: clear step 0's conflict marking.
+    (diagrams.vite_dev -> ports.p5173)[0].class: [edge_own]
+    (hi.fastapi_backend -> ports.p8000)[0].class: [edge_own]
     ports: {
+      p5173: {
+        class: [obj_port]
+        label: ":5173"
+      }
+      p8000: {
+        class: [obj_port]
+        label: ":8000"
+      }
       p5180: {
         class: [obj_port]
         label: ":5180"

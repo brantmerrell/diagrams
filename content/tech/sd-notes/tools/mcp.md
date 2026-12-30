@@ -7,7 +7,8 @@
 This board applies the [api gateway](../../design-patterns/api-gateway.md) pattern to MCP:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./mcp.d2".layers.1_api_gateway_pattern
@@ -20,7 +21,8 @@ _quality: null
 The parts of MCP that don't fit the pattern yet:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./mcp.d2".layers.2_unsorted

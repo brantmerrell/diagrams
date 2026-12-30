@@ -7,9 +7,11 @@
 A subject keeps a list of dependents and notifies them when its state changes. Observers register and unregister themselves; the subject knows nothing about them beyond the notify interface.
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
+direction: right
 ...@"./observer.d2".layers.1_pattern
 _markdown: null
 _quality: null

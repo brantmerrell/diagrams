@@ -8,7 +8,8 @@ The pastebin design. The numbered notes below ([1]-[9]) go with the numbered nod
 
 ```render d2
 direction: down
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./pastebin.d2".layers.1_pastebin

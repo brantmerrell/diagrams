@@ -1,6 +1,7 @@
 **.style.text-transform: none
 direction: down
-vars: @"../vars/hackerrank.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk}
 classes: @"../../classes.d2"
 classes: @"../../tags.d2"
 
@@ -51,7 +52,7 @@ layers: {
     }
     head: {
       class: [generic_node]
-      height: 30
+      height: 35
       label: "head [1]"
     }
     iter: {
@@ -66,17 +67,17 @@ layers: {
       }
       "head = node": {
         class: [generic_node]
-        height: 30
+        height: 35
         label: "Head = Node"
       }
       "tail.next = node": {
         class: [generic_node]
-        height: 30
+        height: 35
         label: "Tail.next = Node"
       }
       "tail = node": {
         class: [generic_node]
-        height: 30
+        height: 35
         label: "Tail = Node"
       }
       head -> "head = node": {

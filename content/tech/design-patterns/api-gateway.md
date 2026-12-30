@@ -7,7 +7,8 @@
 A single entry point that fronts a set of backend services. It owns cross-cutting concerns — authentication, rate limiting, request routing, response aggregation — so no individual service has to, and so clients need to know only one address.
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"./api-gateway.d2".layers.1_pattern
