@@ -8,7 +8,8 @@ The problem statement [1]:
 
 ```render d2
 direction: down
-vars: @"../vars/hackerrank.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes.d2"
 classes: @"../../tags.d2"
 ...@"./generateAngleBracketSequences.d2".layers.1_problem
@@ -22,7 +23,8 @@ HackerRank's page has a wrong "Input Format" section [2]:
 
 ```render d2
 direction: down
-vars: @"../vars/hackerrank.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes.d2"
 classes: @"../../tags.d2"
 ...@"./generateAngleBracketSequences.d2".layers.2_err

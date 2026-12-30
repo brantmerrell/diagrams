@@ -7,7 +7,8 @@
 The end-to-end retrieval-augmented generation architecture:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./RAG.d2".layers.1_architecture
@@ -20,7 +21,8 @@ _quality: null
 A variant where the model decides when to retrieve and critiques its own output:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./RAG.d2".layers.2_self_rag_pattern
@@ -42,6 +44,7 @@ edges:
   - {"from": "retrieval_evaluator", "to": "document_refiner", "label": "if adequate"}
   - {"from": "web_search_fallback", "to": "document_refiner", "label": "additional context"}
 ```
+<!-- what is this weird blend of yaml and d2?-->
 
 ## 4_agentic_rag_pattern
 
@@ -58,6 +61,7 @@ edges:
   - {"from": "reasoning_agent", "to": "action_agent", "label": "action plan"}
   - {"from": "action_agent", "to": "planning_agent", "label": "feedback loop"}
 ```
+<!-- what is this weird blend of yaml and d2?-->
 
 ## 5_multimodal_rag_pattern
 
@@ -76,6 +80,7 @@ edges:
   - {"from": "audio_embedder", "to": "unified_vector_store"}
   - {"from": "unified_vector_store", "to": "multimodal_llm", "label": "multimodal context"}
 ```
+<!-- what is this weird blend of yaml and d2?-->
 
 ## 6_evaluation
 
@@ -100,6 +105,7 @@ nodes:
   "e2e_metrics.latency": {"label": "Response Latency (Time to Answer)", "shape": "oval"}
   "e2e_metrics.cost_efficiency": {"label": "Cost Efficiency (\\$/Query)", "shape": "oval"}
 ```
+<!-- what is this weird blend of yaml and d2?-->
 
 ## Architecture components
 

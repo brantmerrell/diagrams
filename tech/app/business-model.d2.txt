@@ -1,11 +1,6 @@
 **.style.text-transform: none
-vars: {
-  d2-config: {
-    layout-engine: elk
-    theme-id: 100
-    dark-theme-id: 201
-  }
-}
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.theme-id: 100}
 classes: @"../../classes.d2"
 classes: @"../../tags.d2"
 

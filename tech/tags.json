@@ -15,6 +15,9 @@
       "compiles",
       "styled"
     ],
+    "/tech/app/workflow.d2": [
+      "coherent"
+    ],
     "/tech/clipboard.d2": [
       "compiles"
     ],
@@ -87,9 +90,6 @@
     ],
     "/tech/my-chess/blender_renderer.d2": [
       "styled"
-    ],
-    "/tech/sd-notes/GeneralMotors/sd.d2": [
-      "compiles"
     ],
     "/tech/sd-notes/designs/mint.d2": [
       "compiles"

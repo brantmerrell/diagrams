@@ -1,4 +1,5 @@
 **.style.text-transform: none
+vars: @"../vars.d2"
 
 steps: {
   0_init: {

@@ -1,6 +1,7 @@
 **.style.text-transform: none
 direction: down
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk}
 classes: @"../../../classes"
 classes: @"../../../tags"
 

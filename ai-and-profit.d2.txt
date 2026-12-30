@@ -1,0 +1,44 @@
+vars: @"vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.theme-id: 303}
+classes: @"classes.d2"
+
+layers: {
+  software_development: {
+    direction: right
+    _talent: {
+      label: Talent
+    }
+    _consumerism: {
+      label: Consumerism
+      revenue: |md
+        ## Advertising
+        * Revenue ~ $756 B
+      | {
+        class: [note]
+        style: {
+          stroke: Orange
+          stroke-width: 4
+          font-color: Orange
+        }
+      }
+    }
+    _contribution: {
+      label: Contribution
+      revenue: |md
+        # Support of Science
+        * ~ $40 B
+      | {
+        class: [note; dim]
+      }
+    }
+    _talent -- _consumerism.revenue: {
+      style: {
+        stroke: Orange
+        stroke-width: 5
+      }
+    }
+    _talent -- _contribution.revenue: {
+      class: [dim]
+    }
+  }
+}

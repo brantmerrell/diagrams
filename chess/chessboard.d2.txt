@@ -1,12 +1,6 @@
 **.style.text-transform: none
-vars: {
-  d2-config: {
-    layout-engine: tala
-    theme-id: 201
-    dark-theme-id: 201
-  }
-}
-classes: @../classes
+vars: @"../vars.d2"
+vars: {d2-config.theme-id: 201}
 classes: {
   # Square colour and size live on the square itself (set by the globs below),
   # so a piece class can replace whitesquare/blacksquare without losing them.

@@ -1,8 +1,28 @@
 {
   "scenarios": [
     {
-      "name": "1_legend",
-      "path": "/class_legend/1_legend.svg"
+      "name": "1_basic",
+      "path": "/class_legend/1_basic.svg"
+    },
+    {
+      "name": "2_function",
+      "path": "/class_legend/2_function.svg"
+    },
+    {
+      "name": "3_boolean",
+      "path": "/class_legend/3_boolean.svg"
+    },
+    {
+      "name": "4_ports",
+      "path": "/class_legend/4_ports.svg"
+    },
+    {
+      "name": "5_system_design",
+      "path": "/class_legend/5_system_design.svg"
+    },
+    {
+      "name": "6_contrast",
+      "path": "/class_legend/6_contrast.svg"
     }
   ]
 }

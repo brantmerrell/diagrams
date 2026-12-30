@@ -7,7 +7,12 @@
 Map each digit to its keypad letters, then take their Cartesian product:
 
 ```render d2
+**.style.text-transform: none
 direction: down
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
+classes: @"../../classes.d2"
+classes: @"../../tags.d2"
 ...@"./minTasksToCancelForNoConflict.d2".layers.1_itertools
 _markdown: null
 _quality: null
@@ -33,7 +38,12 @@ def minTasksToCancelForNoConflict(digits):
 Build each combination one digit at a time, depth first:
 
 ```render d2
+**.style.text-transform: none
 direction: down
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
+classes: @"../../classes.d2"
+classes: @"../../tags.d2"
 ...@"./minTasksToCancelForNoConflict.d2".layers.2_dfs
 _markdown: null
 _quality: null

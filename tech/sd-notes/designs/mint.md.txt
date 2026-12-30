@@ -7,10 +7,12 @@
 The starting design:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./mint.d2".layers.1_initial
+direction: right
 _markdown: null
 _quality: null
 ```
@@ -20,28 +22,27 @@ _quality: null
 The design after the changes:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./mint.d2".layers.2_final
+direction: right
 _markdown: null
 _quality: null
 ```
 
 ## 3_proxy_pattern
 
-```yaml
-extends:
-  - "../../design-patterns/proxy.layers.1_pattern"
-nodes:
-  "client": {"label": "Browser"}
-  "subject": {"label": "public HTTP API"}
-  "proxy": {"label": "Web Server"}
-  "proxy.request": {"label": "handle request"}
-  "proxy.control": {"label": "auth / route"}
-  "real": {"label": "Internal services"}
-  "real.request": {"label": "handle request"}
-  "design_pattern": {"label": "design pattern: proxy", "link": "../../design-patterns/proxy.d2", "class": "_link"}
+```render d2
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
+classes: @"../../../classes"
+classes: @"../../../tags"
+...@"./mint.d2".layers.3_proxy_pattern
+direction: right
+_markdown: null
+_quality: null
 ```
 
 ## TODO

@@ -7,7 +7,8 @@
 The board's presentation mode is a [strategy](../design-patterns/strategy.md): one `render(fen)` interface with interchangeable renderers for the ASCII board, the link graph and the heatmap:
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"./ascii_chess_ts.d2".layers.2_strategy_pattern

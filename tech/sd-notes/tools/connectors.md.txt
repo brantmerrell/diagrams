@@ -8,7 +8,8 @@ This board applies the [mediator](../../design-patterns/mediator.md) pattern to 
 
 ```render d2
 direction: right
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./connectors.d2".layers.1_mediator_pattern
@@ -22,7 +23,8 @@ The parts of connectors that don't fit the pattern yet:
 
 ```render d2
 direction: right
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./connectors.d2".layers.2_unsorted

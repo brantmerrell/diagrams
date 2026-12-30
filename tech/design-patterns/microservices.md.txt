@@ -7,9 +7,11 @@
 One deployable per bounded context, each owning its own datastore. Services communicate over the network rather than in-process, and are released independently.
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
+direction: right
 ...@"./microservices.d2".layers.1_pattern
 _markdown: null
 _quality: null

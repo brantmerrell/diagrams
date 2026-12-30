@@ -1,5 +1,6 @@
 **.style.text-transform: none
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk}
 classes: @"../../../classes"
 classes: @"../../../tags"
 
@@ -44,6 +45,9 @@ layers: {
     }
     _domain: {
       label: Domain\nwww.google.com\n173.194.115.96
+      """
+      TODO: missing classes cause all-caps for terminal themes
+      """
     }
     _devices -> _isp: {
       class: [generic_edge]

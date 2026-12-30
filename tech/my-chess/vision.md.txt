@@ -3,12 +3,8 @@
 Currently, the my-chess monorepo has two active apps and a blender app in development:
 
 ```render d2
-vars: {
-  d2-config: {
-    layout-engine: elk
-    dark-theme-id: 200
-  }
-}
+vars: @"../../vars.d2"
+vars: {d2-config.dark-theme-id: 200; d2-config.layout-engine: elk}
 direction: down
 _lichess: {
   label: lichess.org
@@ -69,12 +65,8 @@ _backend: {
   * provides 
   |
 }
-vars: {
-  d2-config: {
-    layout-engine: elk
-    dark-theme-id: 200
-  }
-}
+vars: @"../../vars.d2"
+vars: {d2-config.dark-theme-id: 200; d2-config.layout-engine: elk}
 _preview: {
   label: Preview
   icon: ../../icons/typescript.png

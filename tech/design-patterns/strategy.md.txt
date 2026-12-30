@@ -7,7 +7,8 @@
 A family of interchangeable algorithms behind one interface. The context holds a reference to the interface and delegates; swapping the concrete strategy changes behaviour without touching the context.
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"./strategy.d2".layers.1_pattern

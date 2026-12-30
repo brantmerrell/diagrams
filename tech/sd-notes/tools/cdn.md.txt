@@ -7,10 +7,12 @@
 This board applies the [proxy](../../design-patterns/proxy.md) pattern to a CDN:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./cdn.d2".layers.1_proxy_pattern
+direction: right
 _markdown: null
 _quality: null
 ```
@@ -20,13 +22,16 @@ _quality: null
 The parts of a CDN that don't fit the pattern yet:
 
 ```render d2
-vars: @"../../vars/system-design.d2"
+vars: @"../../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../../classes"
 classes: @"../../../tags"
 ...@"./cdn.d2".layers.2_unsorted
 _markdown: null
 _quality: null
 ```
+
+These are disconnected from each other and this is a call for restructuring.
 
 ## Notes
 

@@ -7,10 +7,12 @@
 A stand-in object that shares the real subject's interface and controls access to it. The client believes it is talking to the real thing; the proxy adds caching, routing, protection, or indirection before delegating.
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
 ...@"./proxy.d2".layers.1_pattern
+direction: right
 _markdown: null
 _quality: null
 ```

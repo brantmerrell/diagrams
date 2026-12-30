@@ -7,9 +7,11 @@
 Converts the interface of a class into another interface clients expect, letting otherwise-incompatible things work together. Used here to describe a component that normalizes messages between multiple client channels and a single backend request shape.
 
 ```render d2
-vars: @"../vars/jbm.d2"
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../../classes"
 classes: @"../../tags"
+direction: right
 ...@"./adapter.d2".layers.1_pattern
 _markdown: null
 _quality: null
