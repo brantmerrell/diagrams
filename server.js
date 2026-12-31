@@ -600,7 +600,7 @@ app.get('/api/md/events/:mdPath(*)', (req, res) => {
 // Quality-tag index — { vocabulary: string[], tags: { '/tech/foo.d2': string[] } }.
 // Rescans on each request so tag edits show up without a server restart;
 // the scan reads ~100 small files, cheap enough to skip caching.
-app.get('/api/tech/tags', (req, res) => {
+app.get('/api/tags', (req, res) => {
   try {
     res.json(buildTagsIndex(CONTENT_DIR))
   } catch (err) {

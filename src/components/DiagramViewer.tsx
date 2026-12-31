@@ -186,7 +186,7 @@ const DiagramViewer: React.FC = () => {
           const data = yaml.load(text) as YamlValue
           const firstPath = findFirstDiagramPath(data)
           const urlPath = firstPath ? yamlPathToUrlSegment(firstPath) : null
-          if (urlPath) navigate({ pathname: `/${urlPath}`, search: location.search }, { replace: true })
+          if (urlPath) navigate({ pathname: `/${urlPath}`, search: window.location.search }, { replace: true })
           else setLoading(false)
         })
         .catch((err) => { if (err?.name !== 'AbortError') setLoading(false) })

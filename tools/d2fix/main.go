@@ -811,7 +811,7 @@ func main() {
 			if skipDirs[e.Name()] && p != root {
 				return filepath.SkipDir
 			}
-			// Only the repo's own tools/ folder (the d2fix tool); tech/sd-notes/tools
+			// Only the repo's own tools/ folder (the d2fix tool); tech/tools
 			// holds diagrams.
 			if p == filepath.Join(root, "tools") {
 				return filepath.SkipDir

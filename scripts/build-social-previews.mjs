@@ -149,7 +149,9 @@ for (const d2File of walkD2Files(content)) {
 
   layers.forEach((layer, i) => {
     const layerUrlPath = layer ? `${relD2}/${layer}` : relD2
-    const target = layer && layer !== 'base' ? `--target=layers.${layer}` : '--target='
+    // Quoted: board names like "6...Kh8" contain dots, which d2 would read as
+    // nesting. No `layers.` prefix: the board may be a step or a scenario.
+    const target = layer && layer !== 'base' ? `--target="${layer}"` : '--target='
 
     const bareTitle = summary.title || diagramName
     // Title skips the layer name for the bare-path fallback below: nobody

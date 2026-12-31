@@ -106,6 +106,7 @@ jobs:
             cp "$f" "dist/$rel.txt"
           done
           cp content/pointers.yaml dist/
+          cp content/tags.json dist/
           cp dist/index.html dist/404.html
 
       - name: Pre-render markdown pages (```render d2 snippets)

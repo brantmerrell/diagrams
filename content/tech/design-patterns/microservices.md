@@ -21,4 +21,4 @@ The defining constraint is the private datastore, not the process count. Service
 
 ## Related Links
 
-- [application_layer.md](../sd-notes/tools/application_layer.md)
+- [application_layer.md](../tools/application_layer.md)

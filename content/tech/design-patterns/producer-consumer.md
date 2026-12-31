@@ -20,4 +20,4 @@ The interesting design work is not the queue — it is what happens when it fill
 
 ## Related Links
 
-- [asynchronism.md](../sd-notes/tools/asynchronism.md)
+- [asynchronism.md](../tools/asynchronism.md)

@@ -23,7 +23,7 @@ Steps rules:
 - `styled` once the layout reads well
 - `coherent` once it accurately represents the concept it's meant to convey
 
-`content/tags.d2` defines the vocabulary, and `content/tech/tags.json` indexes it. See [indexes.md](indexes.md).
+`content/tags.d2` defines the vocabulary, and `content/tags.json` indexes it. See [indexes.md](indexes.md).
 
 ## Shared styling
 
@@ -34,8 +34,7 @@ classes: @"../../classes"
 classes: @"../../tags"
 ```
 
-- `classes.d2` holds the visual classes: `obj_*` and `edge_*`, `_link`, `to_add`, `to_remove`, `unchanged`, `future`, sequence and gate classes, plus `generic_node` and `generic_edge`, which the linter applies by default. `class_legend.d2` shows them all.
-- `story_classes.d2` holds classes for the story diagrams.
+- `classes.d2` holds the visual classes: `obj_*` and `edge_*`, `_link`, `to_add`, `to_remove`, `unchanged`, `future`, sequence, gate and story classes, plus `generic_node` and `generic_edge`, which the linter applies by default. `class_legend.d2` shows them all.
 - `tags.d2` holds the `_quality` vocabulary.
 
 Class **names** are a contract with `src/diagramSemanticThemes.css`. Renaming one silently breaks its light and dark colours.

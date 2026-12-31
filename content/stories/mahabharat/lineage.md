@@ -10,7 +10,6 @@ Krishna's family: Ugrasena and his son Kansa, Devaki and Vasudeva, and their chi
 vars: @"../../vars.d2"
 vars: {d2-config.dark-theme-id: 200; d2-config.layout-engine: elk; d2-config.theme-id: 3}
 classes: @"../../classes"
-classes: @"../../story_classes"
 classes: @"../../tags"
 ...@"./lineage.d2".layers.1_vasudeva
 _markdown: null
@@ -25,7 +24,6 @@ The royal line from Dushyanta and Shakuntala through Bharata, down to the genera
 vars: @"../../vars.d2"
 vars: {d2-config.dark-theme-id: 200; d2-config.layout-engine: elk; d2-config.theme-id: 3}
 classes: @"../../classes"
-classes: @"../../story_classes"
 classes: @"../../tags"
 ...@"./lineage.d2".layers.2_lineage
 _markdown: null
@@ -40,7 +38,6 @@ Pandu and Kunti, and the Pandavas, their sons:
 vars: @"../../vars.d2"
 vars: {d2-config.dark-theme-id: 200; d2-config.layout-engine: elk; d2-config.theme-id: 3}
 classes: @"../../classes"
-classes: @"../../story_classes"
 classes: @"../../tags"
 ...@"./lineage.d2".layers.3_pandavas
 _markdown: null
@@ -55,7 +52,6 @@ Subala and Gandhari, and the Kauravas, their sons:
 vars: @"../../vars.d2"
 vars: {d2-config.dark-theme-id: 200; d2-config.layout-engine: elk; d2-config.theme-id: 3}
 classes: @"../../classes"
-classes: @"../../story_classes"
 classes: @"../../tags"
 ...@"./lineage.d2".layers.4_kauravas
 _markdown: null
@@ -65,4 +61,3 @@ _quality: null
 ## Related Links
 - [wiki: Mahabharata (text)](https://en.wikipedia.org/wiki/Mahabharata)
 - [wiki: Mahabharat (1988 TV series)](https://en.wikipedia.org/wiki/Mahabharat_(1988_TV_series))
-- [wiki.md](../../wiki/wiki.md)

@@ -21,4 +21,4 @@ The client only calls `hasNext()`/`next()` on the iterator — it never touches 
 
 ## Related Links
 
-- [removeKthNodeFromEnd.md](../hackerrank/removeKthNodeFromEnd.md)
+- [removeKthNodeFromEnd.md](../exercises/removeKthNodeFromEnd.md)

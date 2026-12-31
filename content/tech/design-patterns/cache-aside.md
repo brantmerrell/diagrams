@@ -20,4 +20,4 @@ Contrast with read-through, where the cache itself loads from the database. Cach
 
 ## Related Links
 
-- [application_caching.md](../sd-notes/tools/application_caching.md)
+- [application_caching.md](../tools/application_caching.md)

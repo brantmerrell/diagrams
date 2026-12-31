@@ -12,7 +12,7 @@ Hand-maintained. It maps real source files, in this repo and in sibling repos su
 - A diagram about a change that spans several files or repos can be listed under each place it touches.
 - `spotlight:` is a manually curated top-level bucket. It has no special code and no fixed meaning. Rename or restructure it when it stops fitting.
 
-## `content/tech/tags.json` — the quality filter
+## `content/tags.json` — the quality filter
 
 Generated, not hand-edited, and gitignored. It is rebuilt at deploy time.
 

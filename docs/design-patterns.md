@@ -45,5 +45,5 @@ layers: {
 ## Matching and not matching
 
 - A diagram that matches no pattern gets no pattern node at all. Don't mark "no pattern" anywhere in the repo.
-- Algorithm walkthroughs (`content/tech/hackerrank/`) and d2 syntax demos (`content/tech/examples/`) usually match none.
+- Algorithm walkthroughs (`content/tech/exercises/`) usually match none.
 - Board indices are per file. They only need to avoid collisions within that file.

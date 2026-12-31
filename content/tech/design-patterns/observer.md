@@ -18,7 +18,3 @@ _quality: null
 ```
 
 The subject broadcasts that *something* changed; observers decide what to do about it. That one-way dependency is what lets a file watcher drive an arbitrary number of browser panels it has never heard of.
-
-## Related Links
-
-- [view.md](../app/view.md)

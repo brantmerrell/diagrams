@@ -1,4 +1,4 @@
-// Quality-tag extraction shared by server.js (/api/tech/tags) and
+// Quality-tag extraction shared by server.js (/api/tags) and
 // scripts/build-tags-manifest.mjs (static tags.json for GitHub Pages).
 //
 // The tag vocabulary is the set of top-level class names defined in

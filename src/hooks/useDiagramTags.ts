@@ -15,8 +15,8 @@ interface TagsPayload {
 const EMPTY: DiagramTagsResult = { vocabulary: [], tags: new Map() }
 
 /**
- * Quality-tag index for all diagrams. Fetches /api/tech/tags, falling back
- * to the static /tech/tags.json manifest on GitHub Pages (no backend).
+ * Quality-tag index for all diagrams. Fetches /api/tags, falling back
+ * to the static /tags.json manifest on GitHub Pages (no backend).
  */
 export function useDiagramTags(): DiagramTagsResult {
   const [result, setResult] = useState<DiagramTagsResult>(EMPTY)
@@ -25,9 +25,9 @@ export function useDiagramTags(): DiagramTagsResult {
     const ac = new AbortController()
     const load = async () => {
       try {
-        let res = await fetch('/api/tech/tags', { signal: ac.signal })
+        let res = await fetch('/api/tags', { signal: ac.signal })
         if (!res.ok) {
-          res = await fetch('/tech/tags.json', { signal: ac.signal })
+          res = await fetch('/tags.json', { signal: ac.signal })
         }
         if (!res.ok) return
         const data = (await res.json()) as TagsPayload

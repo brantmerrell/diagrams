@@ -6,7 +6,7 @@ dist/
 # Diagram icons are source files, not build output (any extension).
 !content/icons/**
 *.json
-content/tech/tags.json
+content/tags.json
 
 # Private mounts: symlinks to cloud-synced folders outside the repo (Drive,
 # OneDrive, Dropbox…) holding diagrams that must never be published. Their

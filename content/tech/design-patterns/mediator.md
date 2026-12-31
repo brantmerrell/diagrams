@@ -17,7 +17,3 @@ _quality: null
 ```
 
 Without the mediator these three colleagues need six directed edges and mutual knowledge of each other. With it, each knows exactly one collaborator and the coupling collapses from N² to N.
-
-## Related Links
-
-- [connectors.md](../sd-notes/tools/connectors.md)

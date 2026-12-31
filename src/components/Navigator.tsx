@@ -315,7 +315,7 @@ const Navigator: React.FC<NavigatorProps> = ({ onCollapseChange, onRequestClose 
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [searchResults, allDiagramEntries, diagramStatus, urlPath, searchParams, handleDiagramClick, onRequestClose])
+  }, [searchResults, allDiagramEntries, diagramStatus, urlPath, searchParams, handleDiagramClick, onRequestClose, setIsPanelCollapsed])
 
   // Report collapse changes from every source (button or N key) to the parent,
   // which forces the panel width to 0 while collapsed.

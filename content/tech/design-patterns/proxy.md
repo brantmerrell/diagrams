@@ -21,7 +21,5 @@ The client holds a reference typed as `Subject` and cannot tell the proxy from t
 
 ## Related Links
 
-- [reverse_proxy.md](../sd-notes/tools/reverse_proxy.md)
-- [cdn.md](../sd-notes/tools/cdn.md)
-- [mint.md](../sd-notes/designs/mint.md)
-- [setup.md](../app/setup.md)
+- [reverse_proxy.md](../tools/reverse_proxy.md)
+- [cdn.md](../tools/cdn.md)

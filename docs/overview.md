@@ -4,11 +4,10 @@ A viewer for d2 and mermaid diagrams. A Vite + React frontend reads `content/`, 
 
 ## What the content covers
 
-- this repo itself: `content/tech/app/`
-- sibling personal apps: `hi` (`content/tech/hi/`), `my-chess` (`content/tech/my-chess/`), the jbm.eco home domain (`content/tech/jbm-eco/`)
+- this repo itself: `content/app/`
+- sibling personal apps: `hi` (`content/tech/hi/`), `my-chess` (`content/tech/my-chess/`)
 - local dev environment issues that span apps: `content/tech/dev/`
-- interview prep: system design (`content/tech/sd-notes/`), coding (`content/tech/hackerrank/`)
-- d2 language reference: `content/tech/examples/`
+- interview prep: system design (`content/tech/tools/`), coding (`content/tech/exercises/`)
 - design patterns, shared by the diagrams that use them: `content/tech/design-patterns/`
 
 ## Commands
@@ -20,14 +19,14 @@ A viewer for d2 and mermaid diagrams. A Vite + React frontend reads `content/`, 
 | `bun run lint:d2` | Checks `content/` against the d2 linter. See [linter.md](linter.md) |
 | `bun run lint:d2:fix` | Applies the d2 linter's fixes |
 | `bun run report` | Line counts for `.d2` and `.md`. See [bandwidth.md](bandwidth.md) |
-| `node scripts/build-tags-manifest.mjs` | Rebuilds `content/tech/tags.json`. See [indexes.md](indexes.md) |
+| `node scripts/build-tags-manifest.mjs` | Rebuilds `content/tags.json`. See [indexes.md](indexes.md) |
 | `d2 validate <file>` | Checks one `.d2` file before committing |
 
 ## Layout
 
 - `content/` — every diagram and note. Its path is the diagram's URL.
 - `content/pointers.yaml` — the navigator tree. See [indexes.md](indexes.md).
-- `content/classes.d2`, `content/story_classes.d2`, `content/tags.d2` — shared styling and the quality vocabulary. See [diagrams.md](diagrams.md).
+- `content/classes.d2`, `content/tags.d2` — shared styling and the quality vocabulary. See [diagrams.md](diagrams.md).
 - Common d2 mistakes and their fixes: [d2-mistakes.md](d2-mistakes.md).
 - `tools/d2fix/` — the d2 linter, written in Go.
 - `scripts/` — build and report scripts. `scripts/lib/tags.mjs` holds the shared file walkers.

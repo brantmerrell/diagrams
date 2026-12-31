@@ -3,7 +3,7 @@
 The project guide lives in `docs/`. Read the file that covers what you're changing before you edit it:
 
 - [docs/overview.md](docs/overview.md) — what the repo holds, commands, layout, deployment, private content
-- [docs/indexes.md](docs/indexes.md) — `content/pointers.yaml` (navigator) and `content/tech/tags.json` (quality filter)
+- [docs/indexes.md](docs/indexes.md) — `content/pointers.yaml` (navigator) and `content/tags.json` (quality filter)
 - [docs/diagrams.md](docs/diagrams.md) — d2 boards (layers and steps), quality tags, shared classes, links
 - [docs/markdown.md](docs/markdown.md) — note and diagram pairs, the Related Links format, link rules
 - [docs/design-patterns.md](docs/design-patterns.md) — pattern files, how diagrams consume them
