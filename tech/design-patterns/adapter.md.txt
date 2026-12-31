@@ -26,4 +26,4 @@ For example, `channel_adapter` lets `chat_ui` and `voice_ui` talk to `api_chat` 
 ## Related Links
 
 - [pantrypal.md](../exercises/pantrypal.md)
-- [clipboard.md](../clipboard.md)
+- [clipboard.md](../dev/clipboard.md)

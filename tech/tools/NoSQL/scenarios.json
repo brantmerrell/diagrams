@@ -1,0 +1,8 @@
+{
+  "scenarios": [
+    {
+      "name": "1_nosql_comparison",
+      "path": "/tech/tools/NoSQL/1_nosql_comparison.svg"
+    }
+  ]
+}

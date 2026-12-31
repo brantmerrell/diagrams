@@ -17,8 +17,3 @@ _quality: null
 ```
 
 Unlike a plain Proxy, the gateway fans out to *many* services and may compose their responses. Clients get one address, one auth scheme, and one failure surface.
-
-## Related Links
-
-- [sd.md](../sd-notes/GeneralMotors/sd.md)
-- [mcp.md](../sd-notes/tools/mcp.md)

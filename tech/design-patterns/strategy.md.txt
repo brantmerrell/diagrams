@@ -20,6 +20,6 @@ The context never branches on which algorithm is in use — the choice is data, 
 
 ## Related Links
 
-- [load_balancer.md](../sd-notes/tools/load_balancer.md)
+- [load_balancer.md](../tools/load_balancer.md)
 - [ascii_chess_ts.md](../my-chess/ascii_chess_ts.md)
 - [blender_renderer.md](../my-chess/blender_renderer.md)

@@ -1,8 +1,0 @@
-{
-  "scenarios": [
-    {
-      "name": "1_vector_database",
-      "path": "/tech/sd-notes/tools/vector_database/1_vector_database.svg"
-    }
-  ]
-}

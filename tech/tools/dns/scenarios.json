@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "name": "1_chain_of_responsibility_pattern",
+      "path": "/tech/tools/dns/1_chain_of_responsibility_pattern.svg"
+    },
+    {
+      "name": "2_unsorted",
+      "path": "/tech/tools/dns/2_unsorted.svg"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "name": "1_strategy_pattern",
+      "path": "/tech/tools/load_balancer/1_strategy_pattern.svg"
+    },
+    {
+      "name": "2_unsorted",
+      "path": "/tech/tools/load_balancer/2_unsorted.svg"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "name": "1_rdbms",
+      "path": "/tech/tools/rdbms/1_rdbms.svg"
+    },
+    {
+      "name": "2_scaling",
+      "path": "/tech/tools/rdbms/2_scaling.svg"
+    }
+  ]
+}

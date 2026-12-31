@@ -1,20 +1,20 @@
 ---
-queue:
-  - ./tech/sd-notes/tools/connectors.d2
-  - ./review.md
 about:
-  - ./about.md
-  - ./tech/app/business-model.md
-chess:
-  - ./chess/chess_windmill.md
-  - ./chess/chess_windmill.d2
-  - ./chess/chessboard.md
-stories:
-  - ./stories/mahabharat/lineage.d2
-  - ./stories/mahabharat/lineage.md
-  - ./wiki/wiki.md
-memes:
-  - ./ai-news-cycle.md
+  - ./app.md
+  - ./app/workflow.d2
+  - ./app/workflow.md
+  - ./app/business-value.d2
+  - ./app/business-value.md
+blog:
+  - ./blog/ai-and-profit.d2
+  - ./blog/ai-and-profit.md
+classes:
+  - ./classes.d2
+  - ./classes.md
+  - ./class_legend.d2
+  - ./class_legend.md
+  - ./tags.d2
+  - ./tags.md
 design-patterns:
   - ./tech/design-patterns/adapter.d2
   - ./tech/design-patterns/adapter.md
@@ -42,126 +42,79 @@ design-patterns:
   - ./tech/design-patterns/service-discovery.md
   - ./tech/design-patterns/strategy.d2
   - ./tech/design-patterns/strategy.md
+dev/:
+  - ./tech/dev/clipboard.d2
+  - ./tech/dev/clipboard.md
+  - ./tech/dev/make.d2
+  - ./tech/dev/make.md
+  - ./tech/dev/ports.d2
+  - ./tech/dev/ports.md
+  - ./tech/dev/zombie-processes.d2
+  - ./tech/dev/zombie-processes.md
+my-chess/:
+  - ./tech/my-chess/ascii_chess_ts.d2
+  - ./tech/my-chess/ascii_chess_ts.md
+  - ./tech/my-chess/blender_renderer.d2
+  - ./tech/my-chess/blender_renderer.md
+  - ./tech/my-chess/connector.d2
+  - ./tech/my-chess/connector.md
+digital-extensions/:
+  - ./tech/digital-extensions/business-model.d2
+  - ./tech/digital-extensions/business-model.md
+  - ./tech/digital-extensions/corpus-code.d2
+  - ./tech/digital-extensions/corpus-code.md
 sd-notes/:
-  designs/:
-    mint/:
-      - ./tech/sd-notes/designs/mint.d2
-      - ./tech/sd-notes/designs/mint.md
-    pastebin/:
-      - ./tech/sd-notes/designs/pastebin.d2
-      - ./tech/sd-notes/designs/pastebin.md
-  tools/:
-    - ./tech/sd-notes/tools/application_caching.d2
-    - ./tech/sd-notes/tools/application_caching.md
-    - ./tech/sd-notes/tools/application_layer.d2
-    - ./tech/sd-notes/tools/application_layer.md
-    - ./tech/sd-notes/tools/asynchronism.d2
-    - ./tech/sd-notes/tools/asynchronism.md
-    - ./tech/sd-notes/tools/cdn.d2
-    - ./tech/sd-notes/tools/cdn.md
-    - ./tech/sd-notes/tools/communication.d2
-    - ./tech/sd-notes/tools/communication.md
-    - ./tech/sd-notes/tools/connectors.d2
-    - ./tech/sd-notes/tools/connectors.md
-    - ./tech/sd-notes/tools/dns.d2
-    - ./tech/sd-notes/tools/dns.md
-    - ./tech/sd-notes/tools/load_balancer.d2
-    - ./tech/sd-notes/tools/load_balancer.md
-    - ./tech/sd-notes/tools/mcp.d2
-    - ./tech/sd-notes/tools/mcp.md
-    - ./tech/sd-notes/tools/NoSQL.d2
-    - ./tech/sd-notes/tools/NoSQL.md
-    - ./tech/sd-notes/tools/RAG.d2
-    - ./tech/sd-notes/tools/RAG.md
-    - ./tech/sd-notes/tools/rdbms.d2
-    - ./tech/sd-notes/tools/rdbms.md
-    - ./tech/sd-notes/tools/reverse_proxy.d2
-    - ./tech/sd-notes/tools/reverse_proxy.md
-    - ./tech/sd-notes/tools/vector_database.d2
-    - ./tech/sd-notes/tools/vector_database.md
-jbm.eco:
-  diagrams.jbm.eco:
-    details:
-      repository: https://github.com/brantmerrell/diagrams
-      description: this viewer, described by itself
-    setup:
-      - ./tech/app/setup.d2
-      - ./tech/app/setup.md
-    index.html:
-    src/:
-      components/:
-        D2Panel.tsx:
-          - ./tech/app/view.d2
-          - ./tech/app/view.md
-        Navigator.tsx:
-          - ./tech/app/view.d2
-          - ./tech/app/view.md
-    scripts/:
-      dev.sh:
-        - ./tech/app/drive.d2
-        - ./tech/app/drive.md
-      lib/:
-        tags.mjs:
-          - ./tech/app/drive.d2
-          - ./tech/app/drive.md
-      private-mounts/:
-        - ./tech/app/drive.d2
-        - ./tech/app/drive.md
-    server.js:
-      - ./tech/app/view.d2
-      - ./tech/app/view.md
-  chess.jbm.eco:
-    details:
-      - ./tech/my-chess/vision.md
-    connector/:
-      main.py:
-        - ./tech/my-chess/connector.d2
-        - ./tech/my-chess/connector.md
-    ascii-chess-ts/:
-      src/:
-        index.tsx:
-          - ./tech/my-chess/ascii_chess_ts.d2
-          - ./tech/my-chess/ascii_chess_ts.md
-      public/:
-        index.html:
-    blender-renderer/:
-      __init__.py:
-        - ./tech/my-chess/blender_renderer.d2
-        - ./tech/my-chess/blender_renderer.md
-  hi.jbm.eco:
-    frontend/:
-      index.html:
-    backend/:
-      alembic/:
-        env.py:
-          - ./tech/hi/alembic.d2
-          - ./tech/hi/alembic.md
-        script.py.mako:
-          - ./tech/hi/alembic.d2
-          - ./tech/hi/alembic.md
-      app/:
-        models.py:
-          - ./tech/hi/alembic.d2
-          - ./tech/hi/alembic.md
-    data/:
-      audio/:
-      raw/:
-hackerrank/:
-  - ./tech/hackerrank/canPlaceSecurityCameras.d2
-  - ./tech/hackerrank/canPlaceSecurityCameras.md
-  - ./tech/hackerrank/minTasksToCancelForNoConflict.d2
-  - ./tech/hackerrank/minTasksToCancelForNoConflict.md
-  - ./tech/hackerrank/generateAngleBracketSequences.d2
-  - ./tech/hackerrank/generateAngleBracketSequences.md
-  - ./tech/hackerrank/removeKthNodeFromEnd.d2
-  - ./tech/hackerrank/removeKthNodeFromEnd.md
+  - ./tech/tools/application_caching.d2
+  - ./tech/tools/application_caching.md
+  - ./tech/tools/application_layer.d2
+  - ./tech/tools/application_layer.md
+  - ./tech/tools/asynchronism.d2
+  - ./tech/tools/asynchronism.md
+  - ./tech/tools/cdn.d2
+  - ./tech/tools/cdn.md
+  - ./tech/tools/communication.d2
+  - ./tech/tools/communication.md
+  - ./tech/tools/dns.d2
+  - ./tech/tools/dns.md
+  - ./tech/tools/load_balancer.d2
+  - ./tech/tools/load_balancer.md
+  - ./tech/tools/NoSQL.d2
+  - ./tech/tools/NoSQL.md
+  - ./tech/tools/RAG.d2
+  - ./tech/tools/RAG.md
+  - ./tech/tools/rdbms.d2
+  - ./tech/tools/rdbms.md
+  - ./tech/tools/reverse_proxy.d2
+  - ./tech/tools/reverse_proxy.md
+chess:
+  - ./chess/chess_windmill.md
+  - ./chess/chess_windmill.d2
+  - ./chess/chessboard.d2
+  - ./chess/chessboard.md
+stories:
+  - ./stories/mahabharat/lineage.d2
+  - ./stories/mahabharat/lineage.md
 exercises/:
+  - ./tech/exercises/canPlaceSecurityCameras.d2
+  - ./tech/exercises/canPlaceSecurityCameras.md
+  - ./tech/exercises/minTasksToCancelForNoConflict.d2
+  - ./tech/exercises/minTasksToCancelForNoConflict.md
+  - ./tech/exercises/generateAngleBracketSequences.d2
+  - ./tech/exercises/generateAngleBracketSequences.md
+  - ./tech/exercises/removeKthNodeFromEnd.d2
+  - ./tech/exercises/removeKthNodeFromEnd.md
   - ./tech/exercises/pantrypal.d2
   - ./tech/exercises/pantrypal.md
 cf:
   - ./tech/cardforge/architecture.d2
+  - ./tech/cardforge/architecture.md
   - ./tech/cardforge/automations.d2
+  - ./tech/cardforge/automations.md
   - ./tech/cardforge/consent_deletion.d2
+  - ./tech/cardforge/consent_deletion.md
   - ./tech/cardforge/data_model.d2
+  - ./tech/cardforge/data_model.md
   - ./tech/cardforge/live_session.d2
+  - ./tech/cardforge/live_session.md
   - ./tech/cardforge/testing.d2
+  - ./tech/cardforge/testing.md

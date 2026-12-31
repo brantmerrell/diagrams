@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "name": "1_content",
+      "path": "/tech/dev/clipboard/1_content.svg"
+    },
+    {
+      "name": "2_adapter_pattern",
+      "path": "/tech/dev/clipboard/2_adapter_pattern.svg"
+    }
+  ]
+}

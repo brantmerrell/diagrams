@@ -21,4 +21,4 @@ Each handler gets a chance to act on the request/response before passing it to t
 ## Related Links
 
 - [pantrypal.md](../exercises/pantrypal.md)
-- [dns.md](../sd-notes/tools/dns.md)
+- [dns.md](../tools/dns.md)

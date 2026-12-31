@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "name": "1_producer_consumer_pattern",
+      "path": "/tech/tools/asynchronism/1_producer_consumer_pattern.svg"
+    },
+    {
+      "name": "2_unsorted",
+      "path": "/tech/tools/asynchronism/2_unsorted.svg"
+    }
+  ]
+}

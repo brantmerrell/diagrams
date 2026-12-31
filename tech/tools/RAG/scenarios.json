@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "name": "1_architecture",
+      "path": "/tech/tools/RAG/1_architecture.svg"
+    },
+    {
+      "name": "2_self_rag_pattern",
+      "path": "/tech/tools/RAG/2_self_rag_pattern.svg"
+    }
+  ]
+}

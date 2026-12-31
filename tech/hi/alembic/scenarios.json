@@ -1,8 +1,0 @@
-{
-  "scenarios": [
-    {
-      "name": "2_schema",
-      "path": "/tech/hi/alembic/2_schema.svg"
-    }
-  ]
-}

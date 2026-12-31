@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "name": "1_problem",
+      "path": "/tech/exercises/generateAngleBracketSequences/1_problem.svg"
+    },
+    {
+      "name": "2_err",
+      "path": "/tech/exercises/generateAngleBracketSequences/2_err.svg"
+    }
+  ]
+}

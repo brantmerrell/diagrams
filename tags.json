@@ -1,0 +1,120 @@
+{
+  "vocabulary": [
+    "compiles",
+    "styled",
+    "coherent"
+  ],
+  "tags": {
+    "/app/workflow.d2": [
+      "coherent"
+    ],
+    "/stories/mahabharat/lineage.d2": [
+      "compiles"
+    ],
+    "/tech/design-patterns/adapter.d2": [
+      "styled"
+    ],
+    "/tech/design-patterns/api-gateway.d2": [
+      "styled"
+    ],
+    "/tech/design-patterns/cache-aside.d2": [
+      "styled"
+    ],
+    "/tech/design-patterns/chain-of-responsibility.d2": [
+      "styled"
+    ],
+    "/tech/design-patterns/facade.d2": [
+      "styled"
+    ],
+    "/tech/design-patterns/iterator.d2": [
+      "styled"
+    ],
+    "/tech/design-patterns/mediator.d2": [
+      "styled"
+    ],
+    "/tech/design-patterns/microservices.d2": [
+      "styled"
+    ],
+    "/tech/design-patterns/observer.d2": [
+      "styled"
+    ],
+    "/tech/design-patterns/producer-consumer.d2": [
+      "styled"
+    ],
+    "/tech/design-patterns/proxy.d2": [
+      "compiles"
+    ],
+    "/tech/design-patterns/service-discovery.d2": [
+      "styled"
+    ],
+    "/tech/design-patterns/strategy.d2": [
+      "styled"
+    ],
+    "/tech/dev/clipboard.d2": [
+      "compiles"
+    ],
+    "/tech/dev/make.d2": [
+      "compiles"
+    ],
+    "/tech/dev/ports.d2": [
+      "coherent"
+    ],
+    "/tech/dev/zombie-processes.d2": [
+      "compiles"
+    ],
+    "/tech/exercises/canPlaceSecurityCameras.d2": [
+      "compiles"
+    ],
+    "/tech/exercises/generateAngleBracketSequences.d2": [
+      "compiles"
+    ],
+    "/tech/exercises/minTasksToCancelForNoConflict.d2": [
+      "compiles"
+    ],
+    "/tech/exercises/pantrypal.d2": [
+      "styled"
+    ],
+    "/tech/exercises/removeKthNodeFromEnd.d2": [
+      "coherent",
+      "compiles"
+    ],
+    "/tech/my-chess/blender_renderer.d2": [
+      "styled"
+    ],
+    "/tech/tools/NoSQL.d2": [
+      "compiles"
+    ],
+    "/tech/tools/RAG.d2": [
+      "compiles"
+    ],
+    "/tech/tools/application_caching.d2": [
+      "compiles"
+    ],
+    "/tech/tools/application_layer.d2": [
+      "compiles"
+    ],
+    "/tech/tools/asynchronism.d2": [
+      "compiles",
+      "styled"
+    ],
+    "/tech/tools/cdn.d2": [
+      "compiles"
+    ],
+    "/tech/tools/communication.d2": [
+      "compiles",
+      "styled"
+    ],
+    "/tech/tools/dns.d2": [
+      "compiles"
+    ],
+    "/tech/tools/load_balancer.d2": [
+      "compiles"
+    ],
+    "/tech/tools/rdbms.d2": [
+      "compiles"
+    ],
+    "/tech/tools/reverse_proxy.d2": [
+      "compiles"
+    ]
+  }
+}
