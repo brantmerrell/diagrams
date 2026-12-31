@@ -6,16 +6,12 @@ about:
   - ./app/business-value.d2
   - ./app/business-value.md
 blog:
+  - ./blog.md
   - ./blog/ai-and-profit.d2
   - ./blog/ai-and-profit.md
-classes:
-  - ./classes.d2
-  - ./classes.md
-  - ./class_legend.d2
-  - ./class_legend.md
-  - ./tags.d2
-  - ./tags.md
 design-patterns:
+  - ./tech.md
+  - ./tech/design-patterns.md
   - ./tech/design-patterns/adapter.d2
   - ./tech/design-patterns/adapter.md
   - ./tech/design-patterns/api-gateway.d2
@@ -42,28 +38,9 @@ design-patterns:
   - ./tech/design-patterns/service-discovery.md
   - ./tech/design-patterns/strategy.d2
   - ./tech/design-patterns/strategy.md
-dev/:
-  - ./tech/dev/clipboard.d2
-  - ./tech/dev/clipboard.md
-  - ./tech/dev/make.d2
-  - ./tech/dev/make.md
-  - ./tech/dev/ports.d2
-  - ./tech/dev/ports.md
-  - ./tech/dev/zombie-processes.d2
-  - ./tech/dev/zombie-processes.md
-my-chess/:
-  - ./tech/my-chess/ascii_chess_ts.d2
-  - ./tech/my-chess/ascii_chess_ts.md
-  - ./tech/my-chess/blender_renderer.d2
-  - ./tech/my-chess/blender_renderer.md
-  - ./tech/my-chess/connector.d2
-  - ./tech/my-chess/connector.md
-digital-extensions/:
-  - ./tech/digital-extensions/business-model.d2
-  - ./tech/digital-extensions/business-model.md
-  - ./tech/digital-extensions/corpus-code.d2
-  - ./tech/digital-extensions/corpus-code.md
-sd-notes/:
+tools/:
+  - ./tech.md
+  - ./tech/tools.md
   - ./tech/tools/application_caching.d2
   - ./tech/tools/application_caching.md
   - ./tech/tools/application_layer.d2
@@ -86,15 +63,20 @@ sd-notes/:
   - ./tech/tools/rdbms.md
   - ./tech/tools/reverse_proxy.d2
   - ./tech/tools/reverse_proxy.md
-chess:
-  - ./chess/chess_windmill.md
-  - ./chess/chess_windmill.d2
-  - ./chess/chessboard.d2
-  - ./chess/chessboard.md
-stories:
-  - ./stories/mahabharat/lineage.d2
-  - ./stories/mahabharat/lineage.md
+dev/:
+  - ./tech.md
+  - ./tech/dev.md
+  - ./tech/dev/clipboard.d2
+  - ./tech/dev/clipboard.md
+  - ./tech/dev/make.d2
+  - ./tech/dev/make.md
+  - ./tech/dev/ports.d2
+  - ./tech/dev/ports.md
+  - ./tech/dev/zombie-processes.d2
+  - ./tech/dev/zombie-processes.md
 exercises/:
+  - ./tech.md
+  - ./tech/exercises.md
   - ./tech/exercises/canPlaceSecurityCameras.d2
   - ./tech/exercises/canPlaceSecurityCameras.md
   - ./tech/exercises/minTasksToCancelForNoConflict.d2
@@ -105,16 +87,48 @@ exercises/:
   - ./tech/exercises/removeKthNodeFromEnd.md
   - ./tech/exercises/pantrypal.d2
   - ./tech/exercises/pantrypal.md
-cf:
-  - ./tech/cardforge/architecture.d2
-  - ./tech/cardforge/architecture.md
-  - ./tech/cardforge/automations.d2
-  - ./tech/cardforge/automations.md
-  - ./tech/cardforge/consent_deletion.d2
-  - ./tech/cardforge/consent_deletion.md
-  - ./tech/cardforge/data_model.d2
-  - ./tech/cardforge/data_model.md
-  - ./tech/cardforge/live_session.d2
-  - ./tech/cardforge/live_session.md
-  - ./tech/cardforge/testing.d2
-  - ./tech/cardforge/testing.md
+my-chess/:
+  - ./tech.md
+  - ./tech/my-chess.md
+  - ./tech/my-chess/ascii_chess_ts.d2
+  - ./tech/my-chess/ascii_chess_ts.md
+  - ./tech/my-chess/blender_renderer.d2
+  - ./tech/my-chess/blender_renderer.md
+  - ./tech/my-chess/connector.d2
+  - ./tech/my-chess/connector.md
+classes:
+  - ./classes.md
+  - ./class_legend.md
+  - ./tags.md
+clients/:
+  digital-extensions/:
+    - ./tech.md
+    - ./tech/digital-extensions.md
+    - ./tech/digital-extensions/business-model.d2
+    - ./tech/digital-extensions/business-model.md
+    - ./tech/digital-extensions/corpus-code.d2
+    - ./tech/digital-extensions/corpus-code.md
+  cf:
+    - ./tech.md
+    - ./tech/cardforge/architecture.d2
+    - ./tech/cardforge/architecture.md
+    - ./tech/cardforge/automations.d2
+    - ./tech/cardforge/automations.md
+    - ./tech/cardforge/consent_deletion.d2
+    - ./tech/cardforge/consent_deletion.md
+    - ./tech/cardforge/data_model.d2
+    - ./tech/cardforge/data_model.md
+    - ./tech/cardforge/live_session.d2
+    - ./tech/cardforge/live_session.md
+    - ./tech/cardforge/testing.d2
+    - ./tech/cardforge/testing.md
+chess:
+  - ./chess.md
+  - ./chess/chess_windmill.md
+  - ./chess/chess_windmill.d2
+  - ./chess/chessboard.d2
+  - ./chess/chessboard.md
+stories:
+  - ./stories.md
+  - ./stories/mahabharat/lineage.d2
+  - ./stories/mahabharat/lineage.md
