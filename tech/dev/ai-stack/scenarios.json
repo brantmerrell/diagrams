@@ -1,0 +1,16 @@
+{
+  "scenarios": [
+    {
+      "name": "1_stack",
+      "path": "/tech/dev/ai-stack/1_stack.svg"
+    },
+    {
+      "name": "2_where",
+      "path": "/tech/dev/ai-stack/2_where.svg"
+    },
+    {
+      "name": "3_confusions",
+      "path": "/tech/dev/ai-stack/3_confusions.svg"
+    }
+  ]
+}

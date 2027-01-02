@@ -1,0 +1,20 @@
+{
+  "scenarios": [
+    {
+      "name": "1_cache",
+      "path": "/tech/dev/agent-metrics/1_cache.svg"
+    },
+    {
+      "name": "2_cache_breaks",
+      "path": "/tech/dev/agent-metrics/2_cache_breaks.svg"
+    },
+    {
+      "name": "3_metrics",
+      "path": "/tech/dev/agent-metrics/3_metrics.svg"
+    },
+    {
+      "name": "4_parent_child",
+      "path": "/tech/dev/agent-metrics/4_parent_child.svg"
+    }
+  ]
+}

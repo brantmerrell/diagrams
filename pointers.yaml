@@ -1,7 +1,10 @@
 ---
 focus:
-  - ./tech/dev/ollama.d2
-  - ./tech/dev/ollama.md
+  - ./vars.d2
+  - ./tech/dev/ai-stack.d2
+  - ./tech/dev/ai-stack.md
+  - ./tech/dev/agent-metrics.d2
+  - ./tech/dev/agent-metrics.md
 about:
   - ./app.md
   - ./app/workflow.d2
@@ -70,6 +73,10 @@ tools/:
 dev/:
   - ./tech.md
   - ./tech/dev.md
+  - ./tech/dev/ai-stack.d2
+  - ./tech/dev/ai-stack.md
+  - ./tech/dev/agent-metrics.d2
+  - ./tech/dev/agent-metrics.md
   - ./tech/dev/clipboard.d2
   - ./tech/dev/clipboard.md
   - ./tech/dev/make.d2

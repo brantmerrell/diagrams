@@ -53,6 +53,12 @@
     "/tech/design-patterns/strategy.d2": [
       "styled"
     ],
+    "/tech/dev/agent-metrics.d2": [
+      "styled"
+    ],
+    "/tech/dev/ai-stack.d2": [
+      "styled"
+    ],
     "/tech/dev/clipboard.d2": [
       "compiles"
     ],

@@ -1,0 +1,287 @@
+**.style.text-transform: none
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk}
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  _markdown: {
+    class: [_pair_link]
+    label: ./agent-metrics.md
+    link: ./agent-metrics.md
+  }
+
+  # Cache hit rate is not a property of the cache. It is the ratio of two traffic
+  # sources: the repeated prefix (hit) and the new turn (miss). Most "low hit rate"
+  # complaints are really "the prefix kept changing".
+  1_cache: {
+    direction: right
+    _quality: {class: [styled]}
+    request: {
+      class: [generic_node]
+      label: "each API call"
+      system_prompt: {
+        class: [obj_proc]
+        label: "system prompt\n+ tool schemas"
+      }
+      history: {
+        class: [obj_proc]
+        label: "prior turns\n(grows each call)"
+      }
+      new_turn: {
+        class: [obj_proc]
+        label: "the new message"
+      }
+    }
+    prompt_assembly: {
+      class: [generic_node]
+      label: "prompt sent to the model"
+      prefix: {
+        class: [obj_proc]
+        label: "stable prefix\n(system + tools)"
+      }
+      suffix: {
+        class: [obj_proc]
+        label: "changing suffix\n(history + new)"
+      }
+    }
+    cache: {
+      class: [generic_node]
+      label: "prompt cache"
+      hit: {
+        class: [obj_db]
+        label: "HIT\nprefix matched\n(cheap, fast)"
+      }
+      miss: {
+        class: [obj_db]
+        label: "MISS\nrecomputed\n(expensive)"
+      }
+    }
+    rate: {
+      class: [generic_node]
+      label: "hit rate"
+      formula: {
+        class: [note]
+        label: |md
+          `hit rate = hits / (hits + misses)`
+
+          Measured per request. A rising
+          prefix that changes *every* call
+          can pin the rate near zero.
+        |
+      }
+    }
+
+    request.system_prompt -> prompt_assembly.prefix: {
+      class: [edge_call]
+      label: "unchanged"
+    }
+    request.history -> prompt_assembly.suffix: {
+      class: [edge_call]
+      label: "grows"
+    }
+    request.new_turn -> prompt_assembly.suffix: {
+      class: [edge_call]
+      label: "appended"
+    }
+    prompt_assembly.prefix -> cache.hit: {
+      class: [edge_call]
+      label: "matches"
+    }
+    prompt_assembly.suffix -> cache.miss: {
+      class: [edge_call]
+      label: "differs"
+    }
+    cache.hit -> rate: {
+      class: [edge_call]
+      label: "numerator"
+    }
+    cache.miss -> rate: {
+      class: [edge_call]
+      label: "denominator adds"
+    }
+  }
+
+  # Where cache breaks, and why it looks like a bug.
+  2_cache_breaks: {
+    direction: down
+    _quality: {class: [styled]}
+    good_prefix: {
+      class: [generic_node]
+      label: "cache-friendly"
+      note: |md
+        - system prompt first, **unchanged**
+        - tools listed in a **fixed order**
+        - timestamps and IDs **at the end**
+        - history appended, never rewritten
+      |
+    }
+    bad_prefix: {
+      class: [generic_node]
+      label: "cache-hostile"
+      note: |md
+        - a timestamp at the **top** of the prompt
+        - tools reordered between calls
+        - history edited, trimmed, or reformatted
+        - per-request UUIDs early in the text
+      |
+    }
+    symptom: {
+      class: [generic_node]
+      label: "the confusing part"
+      note: |md
+        A miss is **silent**. The request still
+        succeeds — it just costs more and runs
+        slower. Nothing in the response says
+        "I recomputed 40k tokens."
+
+        So a broken cache looks like "the agent
+        got expensive this week", not like an error.
+      |
+    }
+    good_prefix -> bad_prefix: {
+      class: [edge_call]
+      label: "one early change breaks it"
+    }
+    bad_prefix -> symptom: {
+      class: [edge_call]
+      label: "no visible failure"
+    }
+  }
+
+  # The metrics that cluster together, and the parent/child distinction
+  # that explains most of the surprising numbers.
+  3_metrics: {
+    direction: down
+    _quality: {class: [styled]}
+    latency: {
+      class: [generic_node]
+      label: "latency"
+      note: |md
+        - **TTFT:** time to first token — queue + prefill
+        - **total:** TTFT + generation + tool round-trips
+        - a long agent run is mostly **waiting**, not thinking
+      |
+    }
+    errors: {
+      class: [generic_node]
+      label: "error rate"
+      note: |md
+        - **transient:** 429 / 503 / timeout — retry with backoff
+        - **permanent:** 400 / auth / context overflow — retrying is futile
+        - **semantic:** it succeeded but the answer is wrong
+
+        These need different fixes; one blended
+        number hides which one you have.
+      |
+    }
+    tokens: {
+      class: [generic_node]
+      label: "tokens & cost"
+      note: |md
+        - **input** vs **output** are priced differently
+        - cached input is usually ~10x cheaper
+        - cost grows **superlinearly** with an
+          agent loop: each tool result is re-sent
+      |
+    }
+    parents: {
+      class: [generic_node]
+      label: "parent / child"
+      note: |md
+        A **parent** span is the whole request.
+        A **child** span is one step inside it.
+
+        Children share the parent's budget, so
+        their costs **add up** — one number
+        for the parent is not "the" cost.
+      |
+    }
+    budget_math: {
+      class: [generic_node]
+      label: "why the numbers surprise you"
+      note: |md
+        5 tool calls × 30k tokens of history
+        re-sent each time is **150k** input tokens
+        for what felt like one question.
+
+        Parent total ≠ one model call. It is the
+        sum of every child call the loop made.
+      |
+    }
+    latency -> errors: {
+      class: [edge_call]
+      label: "timeouts surface as errors"
+    }
+    errors -> tokens: {
+      class: [edge_call]
+      label: "retries multiply spend"
+    }
+    tokens -> parents: {
+      class: [edge_call]
+      label: "rolled up through"
+    }
+    parents -> budget_math: {
+      class: [edge_call]
+      label: "explains"
+    }
+  }
+
+  # Where a parent stops being one request and becomes a run.
+  4_parent_child: {
+    direction: down
+    _quality: {class: [styled]}
+    user_turn: {
+      class: [generic_node]
+      label: "user turn\n(parent)"
+    }
+    model_call_1: {
+      class: [obj_proc]
+      label: "child: model call 1"
+    }
+    tool_call: {
+      class: [obj_proc]
+      label: "child: tool call\n(shell, file, API)"
+    }
+    model_call_2: {
+      class: [obj_proc]
+      label: "child: model call 2\n(with tool result)"
+    }
+    final_answer: {
+      class: [generic_node]
+      label: "final answer\n(parent completes)"
+    }
+    user_turn -> model_call_1: {
+      class: [edge_call]
+      label: "spawns"
+    }
+    model_call_1 -> tool_call: {
+      class: [edge_call]
+      label: "asks for tool"
+    }
+    tool_call -> model_call_2: {
+      class: [edge_call]
+      label: "result fed back"
+    }
+    model_call_2 -> final_answer: {
+      class: [edge_call]
+      label: "answers"
+    }
+    note_span: {
+      class: [note]
+      label: |md
+        **Parent** = one user turn, however many
+        child calls it takes to answer.
+
+        **Child** = one model call or one tool call.
+
+        So "p50 latency" for the parent is not the
+        latency of any child — it is the whole run.
+        Tune the children; measure the parent.
+      |
+    }
+    user_turn -> note_span: {
+      class: [invis]
+    }
+  }
+}

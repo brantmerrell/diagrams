@@ -1,0 +1,197 @@
+**.style.text-transform: none
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk}
+classes: @"../../classes"
+classes: @"../../tags"
+
+layers: {
+  _markdown: {
+    class: [_pair_link]
+    label: ./ai-stack.md
+    link: ./ai-stack.md
+  }
+
+  # The vocabulary is a nested stack: each level is built out of the one below it,
+  # and the everyday words (chatbot, Copilot, MCP, RAG) name a combination of levels.
+  1_stack: {
+    direction: right
+    _quality: {class: [styled]}
+    _note: {
+      class: [note]
+      near: top-left
+      label: |md
+        Each layer is built from the layer below it.
+      |
+    }
+    model: {
+      class: [generic_node]
+      label: "model\nthe weights"
+      note: |md
+        - **tokens** — predicts the next token, given context
+        - **pretrained** — weights fixed after training
+        - **context window** — what it can see at once
+      |
+    }
+    agent: {
+      class: [generic_node]
+      label: "agent"
+      note: |md
+        The loop is the agent:
+
+        - observe → decide → act → observe
+        - calls tools (shell, files, APIs)
+        - keeps state (plan, history, files)
+        - stops when the goal is met
+      |
+    }
+    harness: {
+      class: [generic_node]
+      label: "harness / runtime"
+      note: |md
+        - assembles the prompt (system, context, history)
+        - runs the tool loop (parse, execute, feed back)
+        - enforces permissions (approvals, sandbox)
+        - tracks tokens, cost, time
+      |
+    }
+    interface: {
+      class: [generic_node]
+      label: "interface"
+      note: |md
+        - chat turn: one prompt, one answer
+        - tool protocol: MCP, function calling
+        - API: messages in, messages out
+      |
+    }
+
+    # Building up: model is the raw capability, the others wrap it.
+    model -> harness: {
+      class: [edge_call]
+      label: "driven by"
+    }
+    harness -> agent: {
+      class: [edge_call]
+      label: "gives the loop"
+    }
+    agent -> interface: {
+      class: [edge_call]
+      label: "exposed through"
+    }
+    interface -> agent: {
+      class: [edge_call]
+      label: "reaches back in"
+    }
+  }
+
+  # Named technologies sit on one specific rung. "Agent" is the overloaded word:
+  # the runtime does the agency, the model supplies judgment.
+  2_where: {
+    direction: down
+    _quality: {class: [styled]}
+    models: {
+      class: [generic_node]
+      label: "model"
+      note: |md
+        - GPT / Claude / Llama / Qwen — API or weights
+        - Ollama / llama.cpp — runs weights locally
+        - base vs instruct — no loop vs some loop
+      |
+    }
+    runtimes: {
+      class: [generic_node]
+      label: "harness / runtime"
+      note: |md
+        - OpenClaw — agent + channels + skills
+        - Claude Code / Copilot — agent + repo tools
+        - LangChain / CrewAI / AutoGen — frameworks
+      |
+    }
+    protocols: {
+      class: [generic_node]
+      label: "protocols"
+      note: |md
+        - MCP — tools + data to a model
+        - function calling — JSON tool requests
+        - agent-to-agent — agents calling agents
+      |
+    }
+    surfaces: {
+      class: [generic_node]
+      label: "user-facing"
+      note: |md
+        - ChatGPT / Claude app — chat + tools
+        - Copilot — inside the editor
+        - RAG — retrieve, then answer
+        - workflow engine — fixed steps, no model loop
+      |
+    }
+    models -> runtimes: {
+      class: [edge_call]
+      label: "loaded by"
+    }
+    runtimes -> protocols: {
+      class: [edge_call]
+      label: "speaks"
+    }
+    protocols -> surfaces: {
+      class: [edge_call]
+      label: "enables"
+    }
+  }
+
+  # The confusions that actually cost people time.
+  3_confusions: {
+    direction: down
+    _quality: {class: [styled]}
+    a_model: {
+      class: [generic_node]
+      label: "a model"
+      note: |md
+        Predicts the next token, then **stops**.
+
+        Does not remember you, run tools, or retry.
+      |
+    }
+    an_agent: {
+      class: [generic_node]
+      label: "an agent"
+      note: |md
+        The **runtime** that loops, plans, and calls tools.
+
+        Uses a model for judgment, not for the loop.
+      |
+    }
+    rag_vs_agent: {
+      class: [generic_node]
+      label: "RAG vs agent"
+      note: |md
+        - **RAG:** fetch once, then answer — no decisions
+        - **agent:** decide what to fetch, and when to stop
+      |
+    }
+    workflow_vs_agent: {
+      class: [generic_node]
+      label: "workflow vs agent"
+      note: |md
+        - **workflow:** you choose the steps
+        - **agent:** the model chooses the steps
+      |
+    }
+    chatbot_vs_assistant: {
+      class: [generic_node]
+      label: "chat vs assistant"
+      note: |md
+        - **chatbot:** answers once
+        - **assistant:** persists, has tools and memory
+      |
+    }
+    a_model -> an_agent: {
+      class: [edge_call]
+      label: "is not"
+    }
+    rag_vs_agent -> workflow_vs_agent: {
+      class: [edge_call]
+      label: "both look agentic"
+    }
+  }
+}
