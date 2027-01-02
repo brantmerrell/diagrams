@@ -22,7 +22,7 @@ import { walkD2Files, walkFiles } from './lib/tags.mjs'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 // Keys that configure a node rather than declare one.
-const RESERVED = new Set([
+export const RESERVED = new Set([
   'label', 'shape', 'style', 'class', 'icon', 'tooltip', 'link', 'near', 'direction',
   'width', 'height', 'constraint', 'desc', 'source-arrowhead', 'target-arrowhead',
   'font', 'font-size', 'font-color', 'opacity', 'stroke', 'fill', 'stroke-width',

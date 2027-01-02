@@ -58,5 +58,5 @@ Diagramming cannot _replace_ verbal communication, but it can _structure_ it, an
 
 Much of what we think about as visibility, objectivity, or analysis is actually the process of excluding what we see. 
 
-For example, consider 
+<!--For example, consider -->
 

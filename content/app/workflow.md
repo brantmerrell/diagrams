@@ -12,6 +12,7 @@ vars: {d2-config.layout-engine: elk; d2-config.dark-theme-id: 200}
 classes: @"../classes"
 classes: @"../tags"
 ...@"./workflow.d2".layers.1_superuser
+direction: right
 _markdown: null
 _quality: null
 ```

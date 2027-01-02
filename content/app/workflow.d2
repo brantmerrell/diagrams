@@ -6,7 +6,7 @@ classes: @"../tags"
 
 layers: {
   1_superuser: {
-    direction: right
+    direction: down
     _quality: {class: [coherent]}
     _markdown: {
       class: [_pair_link]
@@ -48,6 +48,10 @@ layers: {
       }
       label: Editor
     }
+    editor.content -- browser.viewer: {
+      class: [generic_node]
+      label: render
+    }
     tasks <- editor.agent: {
       class: [generic_node]
       label: 1a) query\n 3a) perform
@@ -59,10 +63,6 @@ layers: {
     developer -- editor.content: {
       class: [generic_node]
       label: 2b) edit
-    }
-    editor.content -- browser.viewer: {
-      class: [generic_node]
-      label: render
     }
   }
 }

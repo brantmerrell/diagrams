@@ -1,0 +1,86 @@
+**.style.text-transform: none
+vars: @"../../vars.d2"
+vars: {d2-config.layout-engine: elk}
+classes: @"../../classes"
+classes: @"../../tags"
+
+steps: {
+  basic: {
+    local: {
+      class: generic_node
+      label: Local
+      _obs: {
+        label: obs-recordings
+        class: generic_node
+      }
+      _cardforge: {
+        label: Cardforge
+        class: generic_node
+      }
+    }
+    remote: {
+      label: Remote
+      class: generic_node
+    }
+    local._obs -- account.personal: {
+      class: [to_add]
+      label: intend to exist
+    }
+    local._cardforge -- account.professional: {
+      class: [generic_edge]
+      label: exists\n intend to replace
+    }
+    local._cardforge -- account.client: {
+      class: [to_add]
+      label: intend to exist
+    }
+    account: {
+      professional: {
+        label: Professional\n josh.b.merrell@gmail.com
+        class: generic_node
+        note: |md
+          * unpaid; 15GB storage
+          * cardforge shares to this
+        | {
+          class: note
+        }
+      }
+      personal: {
+        label: Personal\n brant.merrell@gmail.com
+        class: generic_node
+        note: |md
+          * paid subscription, 1TB storage
+        | {
+          class: note
+        }
+      }
+      client: {
+        label: Client\n cardforge
+        class: generic_node
+        note: |md
+          * uses client domain
+          * powered by gmail
+          * full access to everything
+        | {
+          class: note
+        }
+      }
+    }
+  }
+  client_id: {
+    _client_id: {
+      label: Client ID
+      _rclone: {
+        label: "RClone's Client ID"
+        class: generic_node
+        note: |md
+          shared across users?\
+          can't be for auth.\
+          for configuration?
+        | {
+          class: note
+        }
+      }
+    }
+  }
+}

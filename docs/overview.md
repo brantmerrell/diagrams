@@ -20,7 +20,20 @@ A viewer for d2 and mermaid diagrams. A Vite + React frontend reads `content/`, 
 | `bun run lint:d2:fix` | Applies the d2 linter's fixes |
 | `bun run report` | Line counts for `.d2` and `.md`. See [bandwidth.md](bandwidth.md) |
 | `node scripts/build-tags-manifest.mjs` | Rebuilds `content/tags.json`. See [indexes.md](indexes.md) |
+| `bun run review:diagrams` | [Review diagram nodes and edges in Firefox](#reviewing-diagrams) |
 | `d2 validate <file>` | Checks one `.d2` file before committing |
+
+## Reviewing diagrams
+
+Start the viewer with `npm run start` in a separate terminal. If Playwright's Firefox isn't installed yet, run `bunx playwright install firefox` once. Then run:
+
+```sh
+bun run review:diagrams --node-seconds 2 --edge-seconds 1
+```
+
+The command opens Firefox and walks the `.d2` files listed in `content/pointers.yaml` in order. It temporarily adds the `bookmark` class to each node and edge declaration in source order. Both pauses default to 6 seconds; use `bun run review:diagrams --help` to see the options. Private and out-of-tree diagrams are skipped.
+
+Press Ctrl+C to stop. The review restores the original source after each highlight and leaves existing bookmarks alone. Don't edit the diagram being reviewed while the command is running.
 
 ## Layout
 

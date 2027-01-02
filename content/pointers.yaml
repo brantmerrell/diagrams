@@ -1,10 +1,14 @@
 ---
+focus:
+  - ./tech/dev/ollama.d2
+  - ./tech/dev/ollama.md
 about:
   - ./app.md
   - ./app/workflow.d2
   - ./app/workflow.md
   - ./app/business-value.d2
   - ./app/business-value.md
+  - ./app/pre-diagram.d2
 blog:
   - ./blog.md
   - ./blog/ai-and-profit.d2
