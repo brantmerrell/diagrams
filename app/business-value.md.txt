@@ -1,3 +1,23 @@
+# To Do:
+
+This splits into multiple pieces.
+
+* Information absorption
+    * step studying without diagrams
+    * step studying with diagrams
+* Single-Developer Workflow
+    * step developing without diagrams
+    * step developing with diagrams
+* Defining a Task
+    * step without diagrams
+    * step with diagrams
+* Team Workflow
+    * SDLC without diagrams
+    * SDLC with integrated diagrams
+* Consultant Workflow
+    * Without Diagrams
+    * With Diagrams
+
 # Diagrams Business Value
 
 [business-value.d2](./business-value.d2)
@@ -25,6 +45,7 @@ One of the reasons this is so necessary is that AI and the internet provide info
 ```render d2
 ...@"business-value.d2".steps.overload
 _markdown: null
+_quality: null
 vars: {d2-config.dark-theme-id: 200}
 ```
 

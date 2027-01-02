@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "name": "basic",
+      "path": "/tech/dev/rclone/basic.svg"
+    },
+    {
+      "name": "client_id",
+      "path": "/tech/dev/rclone/client_id.svg"
+    }
+  ]
+}

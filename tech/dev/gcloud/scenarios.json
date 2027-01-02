@@ -1,0 +1,8 @@
+{
+  "scenarios": [
+    {
+      "name": "basic",
+      "path": "/tech/dev/gcloud/basic.svg"
+    }
+  ]
+}

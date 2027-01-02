@@ -37,7 +37,7 @@ layers: {
       }
     }
     registers: {
-      class: [generic_node; bookmark]
+      class: [generic_node]
       label: "Vim Registers"
       style: {
         fill: "#f0e8f8"

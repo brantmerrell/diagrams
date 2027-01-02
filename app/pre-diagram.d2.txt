@@ -1,0 +1,28 @@
+**.style.text-transform: none
+vars: @"../vars.d2"
+vars: {d2-config.layout-engine: elk; d2-config.theme-id: 100}
+classes: @"../classes.d2"
+classes: @"../tags.d2"
+
+layers: {
+  info_absorb: {
+    "placeholder for information absorption": {
+      shape: text
+    }
+  }
+  dev_workflow: {
+    "placeholder for single-developer workflow": {
+      shape: text
+    }
+  }
+  architecting: {
+    "placeholder for defining an architecture": {
+      shape: text
+    }
+  }
+  consulting: {
+    "placeholder for providing consulting services": {
+      shape: text
+    }
+  }
+}

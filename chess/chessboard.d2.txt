@@ -39,11 +39,6 @@ classes: {
     }
   }
 }
-# Pieces are classes. Keep every square's class in [] so a later step can
-# replace the whole list, e.g. move the bookmark off one piece and onto another:
-#   a8.class: [blackpiece; rook]
-#   f6.class: [whitepiece; bishop; bookmark]
-# (A [] list over a bare `class: x` is silently ignored.)
 classes: {
   whitepiece: {style.font-color: White}
   blackpiece: {style.font-color: Black}

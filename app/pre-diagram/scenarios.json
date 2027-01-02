@@ -1,0 +1,20 @@
+{
+  "scenarios": [
+    {
+      "name": "info_absorb",
+      "path": "/app/pre-diagram/info_absorb.svg"
+    },
+    {
+      "name": "dev_workflow",
+      "path": "/app/pre-diagram/dev_workflow.svg"
+    },
+    {
+      "name": "architecting",
+      "path": "/app/pre-diagram/architecting.svg"
+    },
+    {
+      "name": "consulting",
+      "path": "/app/pre-diagram/consulting.svg"
+    }
+  ]
+}

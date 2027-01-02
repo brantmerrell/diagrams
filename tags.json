@@ -5,6 +5,9 @@
     "coherent"
   ],
   "tags": {
+    "/app/business-value.d2": [
+      "compiles"
+    ],
     "/app/workflow.d2": [
       "coherent"
     ],
